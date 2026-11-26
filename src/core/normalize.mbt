@@ -18,7 +18,7 @@ fn dashify(property : String) -> String {
   if property.has_prefix("--") {
     return property
   }
-  let output = StringBuilder(size_hint=property.length() + 4)
+  let output = StringBuilder(capacity=property.length() + 4)
   for i = 0; i < property.length(); i = i + 1 {
     let code = property.unsafe_get(i).to_int()
     if is_ascii_upper(code) {
@@ -61,7 +61,7 @@ fn is_url_open(value : String, index : Int32) -> Bool {
 /// URL payloads are opaque, including their whitespace and escaped parentheses.
 pub fn canonical_css_value(value : String) -> String {
   let trimmed = value.trim().to_owned()
-  let output = StringBuilder(size_hint=trimmed.length())
+  let output = StringBuilder(capacity=trimmed.length())
   let mut pending_space = false
   let mut has_output = false
   let mut last_output = 0

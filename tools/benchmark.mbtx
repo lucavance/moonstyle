@@ -1,6 +1,26 @@
 ----
-import { "moonbitlang/async@0.22.10", "moonbitlang/async@0.22.10/fs", "moonbitlang/async@0.22.10/shell", "moonbitlang/core/env" }
+import {
+  "moonbitlang/async@0.22.10",
+  "moonbitlang/async@0.22.10/fs",
+  "moonbitlang/async@0.22.10/shell",
+  "moonbitlang/core/env",
+}
 ----
+
+///|
 async fn main {
-  @shell.Cmd("moon", ["-C", "tooling/native", "run", "src/cmd/benchmark", "--target", "native", "--", @fs.realpath(".")] + @env.args()[1:].to_owned()).run()
+  @shell.Cmd(
+    "moon",
+    [
+      "-C",
+      "tooling/native",
+      "run",
+      "src/cmd/benchmark",
+      "--target",
+      "native",
+      "--",
+      @fs.realpath("."),
+    ] +
+    @env.args()[1:].to_owned(),
+  ).run()
 }

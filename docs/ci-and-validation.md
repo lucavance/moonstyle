@@ -9,6 +9,13 @@ moon update
 moon run tools/validate.mbtx
 ```
 
+When upgrading from Moon 0.10.22 to 1.0.0-rc1, run
+`moon run tools/check-toolchain.mbtx` to verify the CLI, compiler and installed
+core. Run `moon run tools/build-styles.mbtx` to regenerate the example.
+For a consuming project, run `moonstyle generate` with the rebuilt CLI.
+The extractor rebuilds cached mappings on first use so recipe enums use
+the new `#derive` syntax.
+
 ## Native validation
 
 The default command requires MoonBit, a native C toolchain, Git and gzip.
@@ -20,7 +27,7 @@ checks rejected authoring programs, tests independent component contracts, insta
 the CLI and exercises production builds, HTTP, watching and failure recovery.
 A second generation must preserve tracked output bytes.
 
-`moon run tools/verify-consumer.mbtx --snapshot` additionally checks an independent
+`moon run tools/verify-consumer.mbtx -- --snapshot` additionally checks an independent
 development snapshot. Without `--snapshot` it requires a clean commit, creates
 an independent Git remote, clones the exact revision, installs the CLI from that
 clone, and executes the [quickstart](quickstart.md). The report

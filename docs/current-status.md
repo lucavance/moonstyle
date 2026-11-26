@@ -39,10 +39,10 @@ The authoritative [toolchain contract](../toolchain.json) selects:
 
 | Tool | Version |
 | --- | --- |
-| Moon CLI | 0.1.20261119 |
-| Moon revision | 738607b |
-| Moon compiler | 0.10.22+124d61d05 |
-| Moon core | 0.10.22+124d61d05 |
+| Moon CLI | 0.1.20261126 |
+| Moon revision | ccd306a |
+| Moon compiler | 1.0.0-rc1+3c0520448 |
+| Moon core | 1.0.0-rc1+3c0520448 |
 | Vite+ | 1.8.0 |
 | Bun | 1.4.5 |
 | Node | 26.13.1 |

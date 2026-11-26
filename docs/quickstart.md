@@ -124,7 +124,7 @@ import {
   "moonbit-community/rabbita/html",
 }
 supported_targets = "js"
-options("is-main": true)
+pkgtype(kind: "executable")
 ```
 
 <!-- consumer-file: app/src/demo/main.mbt -->

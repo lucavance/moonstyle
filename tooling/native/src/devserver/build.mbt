@@ -21,7 +21,7 @@ async fn client(root : String, cache : String) -> String {
   )
   @support.write(
     temporary + "/moon.pkg",
-    "import { \"moonbitlang/core/json\" }\noptions(\"is-main\": true)\nsupported_targets = \"js\"\n",
+    "import { \"moonbitlang/core/json\" }\npkgtype(kind: \"executable\")\nsupported_targets = \"js\"\n",
   )
   @support.write(temporary + "/main.mbt", browser_source)
   let (paths, diagnostics) = @project.build(temporary, ".", target="js")

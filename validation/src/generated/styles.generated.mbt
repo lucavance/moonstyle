@@ -2500,10 +2500,11 @@ pub let badge_recipe__compound__0_0 : BadgeRecipeCompound00Style = BadgeRecipeCo
 ) }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum BadgeRecipeSize {
   BadgeRecipeSizeCompact
   BadgeRecipeSizeRoomy
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend BadgeRecipeSize with Eq::{equal, not_equal}

@@ -36,8 +36,8 @@ jobs:
       - name: Set up MoonBit
         uses: ./.github/actions/setup-moonbit
         with:
-          version: '0.10.19+97801ee1b'
-          core-version: '0.10.19+97801ee1b'
+          version: '1.0.0-rc1+3c0520448'
+          core-version: '1.0.0-rc1+3c0520448'
 
       - name: Initialize MoonBit registry
         run: moon update

@@ -414,7 +414,7 @@ pub fn migrate_v3_to_v4(
 
 ///|
 fn moon_string(value : String) -> String {
-  let output = StringBuilder(size_hint=value.length() + 2)
+  let output = StringBuilder(capacity=value.length() + 2)
   output.write_char('"')
   for i = 0; i < value.length(); i = i + 1 {
     let code = value.unsafe_get(i).to_int()
@@ -517,7 +517,7 @@ fn dynamic_moon_type(category : String) -> String {
 
 ///|
 fn generated_pascal_name(value : String) -> String {
-  let output = StringBuilder(size_hint=value.length() + 8)
+  let output = StringBuilder(capacity=value.length() + 8)
   let mut capitalize = true
   let mut wrote = false
   for index = 0; index < value.length(); index = index + 1 {
@@ -958,11 +958,11 @@ fn render_recipe_axis_enum(
   let constructors = axis.choices.map(choice => {
     "  " + recipe_choice_constructor(recipe, axis, choice.value)
   })
-  "///|\npub(all) enum " +
+  "///|\n#derive(Eq, Debug)\npub(all) enum " +
   recipe_axis_type(recipe, axis) +
   " {\n" +
   constructors.join("\n") +
-  "\n} derive(Eq, Debug)\n\n///|\npub extend " +
+  "\n}\n\n///|\npub extend " +
   recipe_axis_type(recipe, axis) +
   " with Eq::{equal, not_equal}\n\n///|\npub extend " +
   recipe_axis_type(recipe, axis) +

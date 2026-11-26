@@ -1,6 +1,13 @@
 ----
-import { "moonbitlang/async@0.22.10", "moonbitlang/async@0.22.10/shell" }
+import {
+  "moonbitlang/async@0.22.10",
+  "moonbitlang/async@0.22.10/shell",
+}
 ----
+
+///|
 async fn main {
-  @shell.Cmd("moon", ["-C", "tooling/native", "run", "src/cmd/codegen", "--target", "native"]).run()
+  @shell.Cmd("moon", [
+    "-C", "tooling/native", "run", "src/cmd/codegen", "--target", "native",
+  ]).run()
 }

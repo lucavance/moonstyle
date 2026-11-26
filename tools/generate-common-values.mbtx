@@ -24,7 +24,7 @@ async fn main {
       ("LineHeight", "line_height_value"),
     ] {
     values.write_string(
-      "\n///|\npub struct \{family} { expression : Expression } derive(Eq, Debug)\n",
+      "\n///|\n#derive(Eq, Debug)\npub struct \{family} { expression : Expression }\n",
     )
     values.write_string(
       "\n///|\npub trait \{family}ValueInput { fn value_expression(Self) -> Expression }\n",

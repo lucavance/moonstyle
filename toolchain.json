@@ -6,10 +6,10 @@
     "architecture": "x64"
   },
   "tools": {
-    "moonCli": "0.1.20261119",
-    "moonRevision": "738607b",
-    "moonCompiler": "0.10.22+124d61d05",
-    "moonCore": "0.10.22+124d61d05",
+    "moonCli": "0.1.20261126",
+    "moonRevision": "ccd306a",
+    "moonCompiler": "1.0.0-rc1+3c0520448",
+    "moonCore": "1.0.0-rc1+3c0520448",
     "vitePlus": "1.8.0",
     "bun": "1.4.5",
     "node": "26.13.1",

@@ -28,8 +28,8 @@ jobs:
       - name: Set up MoonBit
         uses: ./.github/actions/setup-moonbit
         with:
-          version: '0.10.19+97801ee1b'
-          core-version: '0.10.19+97801ee1b'
+          version: '1.0.0-rc1+3c0520448'
+          core-version: '1.0.0-rc1+3c0520448'
 
       - name: Initialize MoonBit registry
         run: moon update
@@ -62,16 +62,16 @@ jobs:
       - name: Set up VitePlus and Node
         uses: voidzero-dev/setup-vp@68f39c78aaf39be468cabd2afb09c162574c84af # v1.21.2
         with:
-          version: '1.4.0'
-          node-version: '26.12.1'
+          version: '1.8.0'
+          node-version: '26.13.1'
           cache: true
           run-install: false
 
       - name: Set up MoonBit
         uses: ./.github/actions/setup-moonbit
         with:
-          version: '0.10.19+97801ee1b'
-          core-version: '0.10.19+97801ee1b'
+          version: '1.0.0-rc1+3c0520448'
+          core-version: '1.0.0-rc1+3c0520448'
 
       - name: Initialize MoonBit registry
         run: |

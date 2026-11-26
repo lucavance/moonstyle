@@ -67,12 +67,12 @@ fn render_enum(definition : Json) -> String raise {
   let name = @support.text(definition, "name")
   let values = @support.fields(@support.get(definition, "values"))
   guard !values.is_empty() else { fail("empty enum " + name) }
-  let lines = ["///|", "pub(all) enum \{name} {"]
+  let lines = ["///|", "#derive(Eq, Debug)", "pub(all) enum \{name} {"]
   for key in values.keys() {
     lines.push("  " + key)
   }
   lines.append([
-    "} derive(Eq, Debug)",
+    "}",
     "",
     "///|",
     "pub extend \{name} with Eq::{equal, not_equal}",

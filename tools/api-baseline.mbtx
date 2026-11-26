@@ -1,4 +1,15 @@
 ----
-import { "moonbitlang/async@0.22.10", "moonbitlang/async@0.22.10/shell", "moonbitlang/core/env" }
+import {
+  "moonbitlang/async@0.22.10",
+  "moonbitlang/async@0.22.10/shell",
+  "moonbitlang/core/env",
+}
 ----
-async fn main { @shell.Cmd("moon", ["run", "tools/maint.mbtx", "api"] + @env.args()[1:].to_owned()).run() }
+
+///|
+async fn main {
+  @shell.Cmd(
+    "moon",
+    ["run", "tools/maint.mbtx", "api"] + @env.args()[1:].to_owned(),
+  ).run()
+}

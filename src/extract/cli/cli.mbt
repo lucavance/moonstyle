@@ -6,7 +6,7 @@ fn abort_diagnostics(diagnostics : Array[@core.Diagnostic]) -> Unit {
     @extract.render_diagnostics_text(diagnostics)
   }
   println(rendered.trim())
-  @sys.exit(1)
+  @env.exit(1)
 }
 
 ///|

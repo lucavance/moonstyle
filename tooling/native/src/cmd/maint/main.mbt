@@ -6,11 +6,11 @@ async fn main {
   @maintenance.run(task, root, write=args.contains("--write")) catch {
     @support.ToolError(code, message) => {
       println(code + ": " + message)
-      @sys.exit(1)
+      @env.exit(1)
     }
     error => {
       println(error.to_string())
-      @sys.exit(1)
+      @env.exit(1)
     }
   }
 }
