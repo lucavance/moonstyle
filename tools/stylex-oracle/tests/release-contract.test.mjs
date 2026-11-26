@@ -30,9 +30,9 @@ function compile(source, options = {}) {
 
 describe(`StyleX ${STYLEX_RELEASE_TAG} release contract`, () => {
   test('pins the published release, Babel compiler, and provenance', () => {
-    expect(STYLEX_RELEASE_VERSION).toBe('0.19.1');
-    expect(STYLEX_RELEASE_COMMIT).toBe('1fcb9a51cbecad2c82255e0f4b45cc072fa1a95a');
-    expect(BABEL_VERSION).toBe('8.0.9');
+    expect(STYLEX_RELEASE_VERSION).toBe('0.19.2');
+    expect(STYLEX_RELEASE_COMMIT).toBe('d7e6174c5384c64b87bc5fde1f57eedd7c11c5aa');
+    expect(BABEL_VERSION).toBe('8.1.3');
     expect(oracleReleaseContractIssues({ manifest, lockText })).toEqual([]);
     expect(assertOracleReleaseContract({ manifest, lockText })).toEqual({
       stylexVersion: STYLEX_RELEASE_VERSION,

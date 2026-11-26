@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum ColorSpace {
   Srgb
   SrgbLinear
@@ -14,7 +15,7 @@ pub(all) enum ColorSpace {
   Oklch
   Hsl
   Hwb
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ColorSpace with Eq::{equal, not_equal}
@@ -43,12 +44,13 @@ pub fn ColorSpace::to_css(self : ColorSpace) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum HueInterpolation {
   Shorter
   Longer
   Increasing
   Decreasing
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend HueInterpolation with Eq::{equal, not_equal}

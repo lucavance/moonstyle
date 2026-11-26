@@ -1,73 +1,82 @@
 ///|
+#derive(Eq, Debug)
 struct BundleDependency {
   module_name : String
   semantic_digest : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct BundleNamespace {
   name : String
   entries : Array[(String, String?)]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct BundleContract {
   module_name : String
   name : String
   mappings_package : String
   trait_name : String
   properties : Array[@ir.ContractProperty]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct BundleContractV6 {
   module_name : String
   name : String
   mappings_package : String
   trait_name : String
   properties : Array[String]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct BundleRule {
   property : String
   class_name : String
   ltr : String
   rtl : String?
   priority100 : Int32
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct BundleGlobal {
   kind : String
   name : String
   css : String
   digest : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct BundleRecipe {
   module_name : String
   mappings_package : String
   recipe : @ir.Recipe
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct BundleMarker {
   module_name : String
   mappings_package : String
   name : String
   class_name : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct BundleViewTransitionClass {
   module_name : String
   mappings_package : String
   name : String
   css_name : String
   styles : Array[@core.ViewTransitionBlock]
-} derive(Eq, Debug)
+}
 
 ///|
 pub struct DependencyBundle {

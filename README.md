@@ -39,7 +39,7 @@ moon run tools/validate.mbtx
 Production output is `validation/dist/`. It contains `index.html`, `app.js` and
 `styles.css`, without the inspector or development source maps.
 Fresh installations need `moon update` before the first `.mbtx` script;
-standalone scripts pin `moonbitlang/async` to 0.22.5.
+standalone scripts pin `moonbitlang/async` to 0.22.10.
 
 ## Author and apply styles
 

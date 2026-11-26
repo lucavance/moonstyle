@@ -1,5 +1,5 @@
 ----
-import { "moonbitlang/async@0.22.5", "moonbitlang/async@0.22.5/fs" }
+import { "moonbitlang/async@0.22.10", "moonbitlang/async@0.22.10/fs" }
 ----
 async fn main {
   let source = @fs.read_file("tooling/browser/src/main.mbt").text()

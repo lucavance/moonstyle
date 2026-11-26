@@ -1,8 +1,9 @@
 ///|
 /// The `auto` keyword or a case-sensitive CSS named page.
+#derive(Eq, Debug)
 pub struct PageValue {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend PageValue with Eq::{equal, not_equal}

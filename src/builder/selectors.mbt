@@ -107,21 +107,23 @@ pub fn MarkerDefinition::to_ir(self : MarkerDefinition) -> @ir.MarkerDefinition 
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ContainerAxis {
   ContainerWidth
   ContainerHeight
   ContainerInlineSize
   ContainerBlockSize
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ContainerOperator {
   ContainerMin
   ContainerMax
   ContainerEqual
   ContainerLessThan
   ContainerGreaterThan
-} derive(Eq, Debug)
+}
 
 ///|
 pub struct ContainerName {

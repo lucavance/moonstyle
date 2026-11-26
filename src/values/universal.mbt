@@ -1,11 +1,12 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum CssWideKeyword {
   Initial
   Inherit
   Unset
   Revert
   RevertLayer
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend CssWideKeyword with Eq::{equal, not_equal}
@@ -81,6 +82,7 @@ fn length_suffixes() -> Array[String] {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum EnvironmentLength {
   SafeAreaTop
   SafeAreaRight
@@ -96,7 +98,7 @@ pub(all) enum EnvironmentLength {
   ViewportSegmentRight(Int32, Int32)
   ViewportSegmentBottom(Int32, Int32)
   ViewportSegmentLeft(Int32, Int32)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend EnvironmentLength with Eq::{equal, not_equal}

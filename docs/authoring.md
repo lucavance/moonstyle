@@ -180,7 +180,7 @@ see the [artifact contract](artifact-schema-v14.md).
 Scalar profile `stable-scalar-v2` uses Length inputs for the six logical-size
 methods and Percentage inputs for `font_width`, with typed fallbacks, Clear,
 and exact contracts. The semantic lock is schema v4 under
-`stylex-0.19.1-application-order+font-aliases-v1`; its local extension makes
+`stylex-0.19.2-application-order+font-aliases-v1`; its local extension makes
 `fontWidth` and `fontStretch` share a composition slot. `font_width` rejects
 negative and non-finite values; the shared Percentage type still allows negative
 values where other properties permit them. Logical-size methods preserve their

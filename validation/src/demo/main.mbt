@@ -2,15 +2,17 @@
 using @html {button, div, h1, p, text}
 
 ///|
+#derive(Eq)
 pub(all) enum Message {
   Toggle
-} derive(Eq)
+}
 
 ///|
+#derive(Eq)
 struct Model {
   active : Bool
   progress : Int32
-} derive(Eq)
+}
 
 ///|
 fn update(msg : Message, model : Model) -> Model {

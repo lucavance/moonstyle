@@ -1,8 +1,8 @@
 # StyleX compatibility
 
-Reviewed on 2026-11-03 against the published
-[StyleX 0.19.1 release](https://github.com/meta/stylex/releases/tag/0.19.1),
-commit `1fcb9a51cbecad2c82255e0f4b45cc072fa1a95a`. The isolated oracle pins this
+Reviewed on 2026-11-26 against the published
+[StyleX 0.19.2 release](https://github.com/meta/stylex/releases/tag/0.19.2),
+commit `d7e6174c5384c64b87bc5fde1f57eedd7c11c5aa`. The isolated oracle pins this
 release. Upstream main changes are reviewed separately and do not silently
 change the compiler baseline, semantic lock or CSS data dependencies.
 
@@ -36,8 +36,8 @@ of the thirteen syntax categories currently listed in the
 
 ## CSS and resolution boundaries
 
-The generated metadata covers **392 of 822 WebRef properties (47.7%)**.
-The remaining classifications are 190 unsupported grammars, 233 unsafe-only
+The generated metadata covers **392 of 823 WebRef properties (47.6%)**.
+The remaining classifications are 198 unsupported grammars, 226 unsafe-only
 properties and seven deprecated properties. This measures property names,
 not the fraction of all valid CSS values or browser support.
 

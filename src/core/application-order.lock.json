@@ -2,10 +2,10 @@
   "schemaVersion": 4,
   "priorityScale": 100,
   "profile": {
-    "name": "stylex-0.19.1-application-order+font-aliases-v1",
-    "stylexVersion": "0.19.1",
-    "babelPluginVersion": "0.19.1",
-    "sharedVersion": "0.19.1",
+    "name": "stylex-0.19.2-application-order+font-aliases-v1",
+    "stylexVersion": "0.19.2",
+    "babelPluginVersion": "0.19.2",
+    "sharedVersion": "0.19.2",
     "options": {
       "dev": false,
       "enableLegacyValueFlipping": false,
@@ -15,7 +15,7 @@
       "useLayers": false
     }
   },
-  "inputDigest": "sha256:a04e835fff156cd39777b2bc8e3f3eb80f3ccacfd441064c8ee3f468ddefca85",
+  "inputDigest": "sha256:ba6c7f273bb539c79c607b971efd39536fc16daaa17eaa93bead2f3151733ae1",
   "conditionPriorities": {
     "pseudoClasses": {
       ":is": 40,
@@ -10519,5 +10519,5 @@
       "fontWidth": "fontStretch"
     }
   },
-  "semanticsDigest": "sha256:797d7d12c376d41210208bbe5431214379f9a10f4fcdacefc2f0bb0682d9b473"
+  "semanticsDigest": "sha256:f49a27381de7edd88577b614c364b2fdf0eb05fe66773cc915302fc01243307a"
 }

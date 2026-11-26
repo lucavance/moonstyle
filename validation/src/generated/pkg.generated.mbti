@@ -207,10 +207,11 @@ pub fn BadgeRecipeMutedTrue0Style::to_compiled(Self) -> @runtime.CompiledStyle
 pub impl @runtime.StaticStyleInput for BadgeRecipeMutedTrue0Style
 pub impl @runtime.StyleInput for BadgeRecipeMutedTrue0Style
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BadgeRecipeSize {
   BadgeRecipeSizeCompact
   BadgeRecipeSizeRoomy
-} derive(Eq, @debug.Debug)
+}
 pub fn BadgeRecipeSize::equal(Self, Self) -> Bool
 pub fn BadgeRecipeSize::not_equal(Self, Self) -> Bool
 pub fn BadgeRecipeSize::to_repr(Self) -> @debug.Repr

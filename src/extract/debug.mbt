@@ -1,10 +1,11 @@
 ///|
+#derive(Eq)
 priv struct DebugOrigin {
   module_name : String
   export_name : String?
   namespace_name : String?
   source : @ir.SourceSpan?
-} derive(Eq)
+}
 
 ///|
 priv struct DebugRuleOrigin {

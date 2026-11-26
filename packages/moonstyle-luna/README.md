@@ -42,11 +42,11 @@ both standalone consumers and this workspace:
 | `mizchi/signals` | 0.6.6 |
 | `mizchi/js_web` | 0.13.1 |
 | `mizchi/npm_typed` | 0.1.18 |
-| `moonbitlang/parser` | 0.4.6 |
-| `moonbitlang/lexer` | 0.4.4 |
-| `moonbitlang/moon_config` | 0.4.5 |
-| `moonbit-community/prettyprinter` | 0.4.11 |
-| `moonbitlang/regexp` | 0.3.6 |
+| `moonbitlang/parser` | 0.4.9 |
+| `moonbitlang/lexer` | 0.4.5 |
+| `moonbitlang/moon_config` | 0.4.6 |
+| `moonbit-community/prettyprinter` | 0.4.12 |
+| `moonbitlang/regexp` | 0.3.7 |
 
 The explicit parser/configuration constraints avoid older dependency manifests
 unsupported by the pinned toolchain. See [current status](../../docs/current-status.md)

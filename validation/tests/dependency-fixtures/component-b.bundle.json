@@ -2,21 +2,20 @@
   "schemaVersion": 14,
   "module": "fixture/component-b",
   "mappingsPackage": "lampclaw/moonstyle-validation/tests/component_b_generated",
-  "semanticDigest": "sha256:0aa981f900208f94599ad3511f815a97136b714a871195d64a51cc5b665e342e",
   "semantics": {
-    "profile": "stylex-0.19.1-application-order+font-aliases-v1",
-    "digest": "sha256:797d7d12c376d41210208bbe5431214379f9a10f4fcdacefc2f0bb0682d9b473"
+    "profile": "stylex-0.19.2-application-order+font-aliases-v1",
+    "digest": "sha256:f49a27381de7edd88577b614c364b2fdf0eb05fe66773cc915302fc01243307a"
   },
   "directDependencies": [
     {
       "module": "fixture/component-a",
-      "semanticDigest": "sha256:965fd081fac3ca2994ad3e7e3fc4aaeaf3b5337a12ae8b273c9c76ad6de15339"
+      "semanticDigest": "sha256:9121e01c234ed3958b95c935eb766f8c87d4cf2d7174ca4345eff721c179ff53"
     }
   ],
   "dependencyClosure": [
     {
       "module": "fixture/component-a",
-      "semanticDigest": "sha256:965fd081fac3ca2994ad3e7e3fc4aaeaf3b5337a12ae8b273c9c76ad6de15339"
+      "semanticDigest": "sha256:9121e01c234ed3958b95c935eb766f8c87d4cf2d7174ca4345eff721c179ff53"
     }
   ],
   "contracts": [
@@ -55,7 +54,9 @@
         {
           "name": "backgroundColor",
           "policy": "exact",
-          "values": ["rgb(210 235 220)"],
+          "values": [
+            "rgb(210 235 220)"
+          ],
           "tokens": [
             {
               "variable": "--component-button-surface",
@@ -72,15 +73,42 @@
     {
       "name": "badge",
       "entries": [
-        ["ksu8eU", "dep-b"],
-        ["kJRH4f", null],
-        ["kVhnKS", null],
-        ["k4WBpm", null],
-        ["k8ry5P", null],
-        ["kSWEuD", null],
-        ["kDUl1X", null],
-        ["kPef9Z", null],
-        ["kfdmCh", null]
+        [
+          "ksu8eU",
+          "dep-b"
+        ],
+        [
+          "kJRH4f",
+          null
+        ],
+        [
+          "kVhnKS",
+          null
+        ],
+        [
+          "k4WBpm",
+          null
+        ],
+        [
+          "k8ry5P",
+          null
+        ],
+        [
+          "kSWEuD",
+          null
+        ],
+        [
+          "kDUl1X",
+          null
+        ],
+        [
+          "kPef9Z",
+          null
+        ],
+        [
+          "kfdmCh",
+          null
+        ]
       ]
     }
   ],
@@ -96,5 +124,6 @@
   "globals": [],
   "recipes": [],
   "markers": [],
-  "viewTransitionClasses": []
+  "viewTransitionClasses": [],
+  "semanticDigest": "sha256:72621540bf0b463f510cfe648546ca4f3a1a5d0e983891a8c82574fa7d996993"
 }

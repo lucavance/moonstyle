@@ -1,39 +1,45 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum Condition {
   Pseudo(String)
   AtRule(String)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ConditionalBranch {
   condition : Condition
   value : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum StyleValue {
   Static(String)
   Conditional(String, Array[ConditionalBranch])
   Dynamic(String)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Declaration {
   property : String
   value : StyleValue
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Namespace {
   name : String
   declarations : Array[Declaration]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct StyleSet {
   export_name : String
   namespaces : Array[Namespace]
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn decl(property : String, value : String) -> Declaration {

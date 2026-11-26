@@ -3,16 +3,16 @@
   "version": "0.2.0",
   "modules": {
     "lampclaw/moonstyle": {
-      "builder/pkg.generated.mbti": "sha256:c9d79834bf379f568a951a6dd71c95c2d3ed918801c507c85c412bf32f216275",
-      "core/pkg.generated.mbti": "sha256:8f6e72a0d9048a77a18e86724e755ba9f9af91d2f8a2a762046e8e49a7d34388",
+      "ir/pkg.generated.mbti": "sha256:7c1a58e1732a3b531c2d818acc242fbf0b16218fd1182840e14ac12ebcd171bb",
+      "core/pkg.generated.mbti": "sha256:26fa0d2ad7eca9633500f0cfcc5ce7400898a4dd0976ba4cfebf6c5ed7e0b377",
+      "values/pkg.generated.mbti": "sha256:c04372b571513218676929773f47437d635f8cff863faca3ab446b001c501d65",
+      "builder/pkg.generated.mbti": "sha256:295f297c697cc025084f1fc79af486889140bf54fb938b0144e8003587ccb29a",
       "extract/cli/pkg.generated.mbti": "sha256:e85196bd51095349bcb970a35bb486c9e8901d4535f7c1b031ec0d5d51234143",
-      "extract/pkg.generated.mbti": "sha256:e7e6f79b64f34ca93561e8f43fd80753ab3b9d9d93dbab9df3531675f9f0444a",
-      "ir/pkg.generated.mbti": "sha256:c26c7025fee25ccffe78eb3db64c2099635c0ffbb56b13c24596a8a898399a36",
-      "pkg.generated.mbti": "sha256:6531c41ef995e06aa268f57de9614fb9dceda4f465d91dd38acd1aba48e4a5c3",
-      "properties/pkg.generated.mbti": "sha256:f80eed0ec2028895622cd3aeeab30628cf1a654a76e3be38160d69afcb7de92a",
+      "extract/pkg.generated.mbti": "sha256:63254a42f57722a44feea4415f42ec2aa57edd973fc73758f69badea721b4644",
       "rabbita/pkg.generated.mbti": "sha256:1a62640acc64f1f5fb49b9f49101c070d1a728fee00cbff734b0c7229d86eb25",
-      "runtime/pkg.generated.mbti": "sha256:b0383e1128becf6dd73872022037a0fb4208a3075f237b985a47dedb2657e13b",
-      "values/pkg.generated.mbti": "sha256:0d6b52597aa6db49e9c45b67e73f06c22e8f30615daf833b44be25c9013181ac"
+      "runtime/pkg.generated.mbti": "sha256:0ebad7fea2ef908eb53a72ed115a77ab1de2638939fd448099782eaf4523fb91",
+      "properties/pkg.generated.mbti": "sha256:5638adee8c088b94f44d2c1d70e436cd40a5ff84e5f0a39c73f4aaad848ed6e9",
+      "pkg.generated.mbti": "sha256:6531c41ef995e06aa268f57de9614fb9dceda4f465d91dd38acd1aba48e4a5c3"
     },
     "lampclaw/moonstyle-luna": {
       "pkg.generated.mbti": "sha256:c276bcaa822d5921b7d36a9379eb7cf3eac83369c1a70c1f9230b2c6df60a2d6"

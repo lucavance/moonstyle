@@ -1,23 +1,27 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum LayerAttachment {
   LayerScroll
   LayerFixed
   LayerLocal
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum LayerBox {
   LayerBorderBox
   LayerPaddingBox
   LayerContentBox
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct LayerSize {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct BackgroundLayer {
   image : Expression
   position : GradientPosition
@@ -26,12 +30,13 @@ pub struct BackgroundLayer {
   attachment : LayerAttachment
   origin : LayerBox
   clip : LayerBox
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct BackgroundLayers {
   layers : Array[BackgroundLayer]
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn layer_size(value : BackgroundSize) -> LayerSize {

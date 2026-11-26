@@ -4,22 +4,25 @@ pub struct When {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum PreferredColorScheme {
   ColorSchemeLight
   ColorSchemeDark
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum MotionPreference {
   MotionReduce
   MotionNoPreference
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ViewportOrientation {
   OrientationPortrait
   OrientationLandscape
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn when(conditions : Array[@ir.Condition]) -> When {

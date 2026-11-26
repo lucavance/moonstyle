@@ -6,11 +6,13 @@ package "lampclaw/moonstyle-validation/src/demo"
 // Errors
 
 // Types and methods
+#derive(Eq)
 pub(all) enum Message {
   Toggle
-} derive(Eq)
+}
 
-type Model derive(Eq)
+#derive(Eq)
+type Model
 
 // Type aliases
 

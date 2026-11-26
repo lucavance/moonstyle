@@ -1,7 +1,7 @@
 # Application-order semantics
 
-The implementation freezes style composition against StyleX 0.19.1 using
-`stylex-0.19.1-application-order+font-aliases-v1`. The upstream oracle uses
+The implementation freezes style composition against StyleX 0.19.2 using
+`stylex-0.19.2-application-order+font-aliases-v1`. The upstream oracle uses
 these exact options:
 
 ```json
@@ -46,14 +46,14 @@ dependencies of the independently installed `tools/stylex-oracle` package.
 It has its own frozen `bun.lock` and is not part of the root workspace. Refresh and live
 differential testing require `vp -C tools/stylex-oracle install --frozen-lockfile` first. They fail clearly
 when those dependencies are absent; normal generation does not install them.
-The release contract records the published StyleX 0.19.1 tag and source commit
-`1fcb9a51cbecad2c82255e0f4b45cc072fa1a95a` as provenance. Before live tests,
+The release contract records the published StyleX 0.19.2 tag and source commit
+`d7e6174c5384c64b87bc5fde1f57eedd7c11c5aa` as provenance. Before live tests,
 `node tools/stylex-oracle/generate-application-order.mjs --check-release` checks exact manifest and installed versions,
 lockfile identities and integrity hashes, and the committed profile and digests.
 The oracle regression fixtures cover quoted
 `content`, pixel `defineConsts` ordering, generated max-width boundaries, and
 stable class identifiers after debug metadata changes. Upstream `main` fixes
-that are not in 0.19.1, plus atoms, unplugin, DevTools, and JS/TS authoring,
+that are not in 0.19.2, plus atoms, unplugin, DevTools, and JS/TS authoring,
 remain outside this MoonBit-only compatibility surface.
 These release fixtures characterize the maintenance oracle. The MoonBit core
 preserves its canonical condition serialization and CSS-ready raw values; the

@@ -5,8 +5,8 @@ Its inputs are pinned in the isolated [verification manifest](../verification/pa
 
 | Dataset | Version | Role |
 | --- | --- | --- |
-| `@webref/css` | 8.7.8 | Standards definitions and CSS grammars |
-| `@mdn/browser-compat-data` | 8.1.7 | Compatibility annotations |
+| `@webref/css` | 8.7.10 | Standards definitions and CSS grammars |
+| `@mdn/browser-compat-data` | 8.1.10 | Compatibility annotations |
 | `css-tree` | 3.2.1 | Snapshot export and independent grammar validation |
 
 Generated MoonBit sources are committed; consuming the library does not require
@@ -22,10 +22,10 @@ exact contract methods, metadata and exhaustive coverage.
 
 | Coverage | Count |
 | --- | --- |
-| WebRef properties | 822 |
+| WebRef properties | 823 |
 | Typed properties | 392 |
-| Unsupported grammar | 190 |
-| Unsafe-only | 233 |
+| Unsupported grammar | 198 |
+| Unsafe-only | 226 |
 | Deprecated | 7 |
 
 The typed surface covers primitives, keyword enums, composites, themes, paint,
@@ -67,10 +67,10 @@ options, input digest and semantic digest, then renders its MoonBit table.
 It does not execute Babel or refresh upstream observations. A stale/missing
 lock fails with explicit maintenance instructions.
 
-The test-only oracle is published StyleX 0.19.1 at recorded source commit
-`1fcb9a51cbecad2c82255e0f4b45cc072fa1a95a`. Semantic-lock schema v4 separates raw
+The test-only oracle is published StyleX 0.19.2 at recorded source commit
+`d7e6174c5384c64b87bc5fde1f57eedd7c11c5aa`. Semantic-lock schema v4 separates raw
 upstream observations from `font-aliases-v1` under
-`stylex-0.19.1-application-order+font-aliases-v1`. This local extension makes
+`stylex-0.19.2-application-order+font-aliases-v1`. This local extension makes
 font-width/stretch share a conflict slot. It is not an upstream parity claim.
 See [application order](application-order-semantics.md) and the
 [isolated oracle guide](../tools/stylex-oracle/README.md).

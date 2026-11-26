@@ -1,32 +1,38 @@
 ///|
+#derive(Eq, Debug)
 pub struct Image {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct GradientStop[T] {
   expression : Expression
   hint : Bool
   marker : T?
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct ConicPosition {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct GradientPosition {
   x : Expression
   y : Expression
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct GradientDirection {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum GradientSide {
   ToTop
   ToBottom
@@ -36,27 +42,30 @@ pub(all) enum GradientSide {
   ToTopRight
   ToBottomLeft
   ToBottomRight
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum RadialShape {
   Circle
   Ellipse
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum RadialExtent {
   ClosestSide
   FarthestSide
   ClosestCorner
   FarthestCorner
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct RadialSize {
   expression : Expression
   shape : RadialShape?
-} derive(Eq, Debug)
+}
 
 ///|
 pub trait GradientColorInput {

@@ -1,28 +1,32 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "lampclaw/moonstyle-tooling/support"
 
-// Values
-pub fn array(Json) -> Array[Json] raise
+import {
+  "moonbitlang/core/json",
+}
 
-pub fn canonical(Json) -> String
+// Values
+pub fn array(@json.Json) -> Array[@json.Json] raise
+
+pub fn canonical(@json.Json) -> String
 
 pub async fn changed_write(String, String) -> Bool
 
 pub async fn command(String, Array[String], String) -> String
 
-pub fn copy(Json) -> Map[String, Json] raise
+pub fn copy(@json.Json) -> Map[String, @json.Json] raise
 
-pub fn exact(Json, Array[String], String) -> Unit raise
+pub fn exact(@json.Json, Array[String], String) -> Unit raise
 
-pub fn fields(Json) -> Map[String, Json] raise
+pub fn fields(@json.Json) -> Map[String, @json.Json] raise
 
 pub async fn file_hash(String) -> String
 
 pub async fn files(String) -> Array[String]
 
-pub fn flag(Json, String) -> Bool
+pub fn flag(@json.Json, String) -> Bool
 
-pub fn get(Json, String) -> Json
+pub fn get(@json.Json, String) -> @json.Json
 
 pub fn hash(String) -> String
 
@@ -30,7 +34,7 @@ pub fn hash_bytes(Bytes) -> String
 
 pub fn join(String, String) -> String
 
-pub async fn json(String) -> Json
+pub async fn json(String) -> @json.Json
 
 pub fn normalize(String) -> String
 
@@ -44,9 +48,9 @@ pub async fn read(String) -> String
 
 pub fn[T] reject(String, String) -> T raise ToolError
 
-pub fn string(Json) -> String raise
+pub fn string(@json.Json) -> String raise
 
-pub fn text(Json, String) -> String raise
+pub fn text(@json.Json, String) -> String raise
 
 pub async fn write(String, String) -> Unit
 

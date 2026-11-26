@@ -370,12 +370,12 @@ pub fn registry() -> @moonstyle.Registry {
   .view_transition_class(demo_transition)
   .dependency(
     @moonstyle.dependency_ref(
-      "fixture/component-a", "sha256:965fd081fac3ca2994ad3e7e3fc4aaeaf3b5337a12ae8b273c9c76ad6de15339",
+      "fixture/component-a", "sha256:9121e01c234ed3958b95c935eb766f8c87d4cf2d7174ca4345eff721c179ff53",
     ),
   )
   .dependency(
     @moonstyle.dependency_ref(
-      "fixture/component-b", "sha256:0aa981f900208f94599ad3511f815a97136b714a871195d64a51cc5b665e342e",
+      "fixture/component-b", "sha256:72621540bf0b463f510cfe648546ca4f3a1a5d0e983891a8c82574fa7d996993",
     ),
   )
   .build()

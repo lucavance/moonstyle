@@ -548,12 +548,13 @@ pub fn ContainFallbacks::fallback_inputs(Self) -> Array[PropertyInput]
 pub fn ContainFallbacks::new() -> Self
 pub impl ContainInputFallbacks for ContainFallbacks
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ContainerAxis {
   ContainerWidth
   ContainerHeight
   ContainerInlineSize
   ContainerBlockSize
-} derive(Eq, @debug.Debug)
+}
 pub fn ContainerAxis::equal(Self, Self) -> Bool
 pub fn ContainerAxis::not_equal(Self, Self) -> Bool
 pub fn ContainerAxis::to_repr(Self) -> @debug.Repr
@@ -576,13 +577,14 @@ pub fn ContainerNamesFallbacks::fallback_inputs(Self) -> Array[PropertyInput]
 pub fn ContainerNamesFallbacks::new() -> Self
 pub impl ContainerNamesInputFallbacks for ContainerNamesFallbacks
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ContainerOperator {
   ContainerMin
   ContainerMax
   ContainerEqual
   ContainerLessThan
   ContainerGreaterThan
-} derive(Eq, @debug.Debug)
+}
 pub fn ContainerOperator::equal(Self, Self) -> Bool
 pub fn ContainerOperator::not_equal(Self, Self) -> Bool
 pub fn ContainerOperator::to_repr(Self) -> @debug.Repr
@@ -2692,10 +2694,11 @@ pub fn MotionPathFallbacks::fallback_inputs(Self) -> Array[PropertyInput]
 pub fn MotionPathFallbacks::new() -> Self
 pub impl MotionPathInputFallbacks for MotionPathFallbacks
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MotionPreference {
   MotionReduce
   MotionNoPreference
-} derive(Eq, @debug.Debug)
+}
 pub fn MotionPreference::equal(Self, Self) -> Bool
 pub fn MotionPreference::not_equal(Self, Self) -> Bool
 pub fn MotionPreference::to_repr(Self) -> @debug.Repr
@@ -2961,10 +2964,11 @@ pub fn PositionVisibilityValueFallbacks::fallback_inputs(Self) -> Array[Property
 pub fn PositionVisibilityValueFallbacks::new() -> Self
 pub impl PositionVisibilityValueInputFallbacks for PositionVisibilityValueFallbacks
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PreferredColorScheme {
   ColorSchemeLight
   ColorSchemeDark
-} derive(Eq, @debug.Debug)
+}
 pub fn PreferredColorScheme::equal(Self, Self) -> Bool
 pub fn PreferredColorScheme::not_equal(Self, Self) -> Bool
 pub fn PreferredColorScheme::to_repr(Self) -> @debug.Repr
@@ -6235,10 +6239,11 @@ pub fn ViewTransitionNameFallbacks::fallback_inputs(Self) -> Array[PropertyInput
 pub fn ViewTransitionNameFallbacks::new() -> Self
 pub impl ViewTransitionNameInputFallbacks for ViewTransitionNameFallbacks
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ViewportOrientation {
   OrientationPortrait
   OrientationLandscape
-} derive(Eq, @debug.Debug)
+}
 pub fn ViewportOrientation::equal(Self, Self) -> Bool
 pub fn ViewportOrientation::not_equal(Self, Self) -> Bool
 pub fn ViewportOrientation::to_repr(Self) -> @debug.Repr

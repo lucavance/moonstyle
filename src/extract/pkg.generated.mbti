@@ -59,47 +59,56 @@ pub fn validate_debug_manifest_outputs(String, String, String) -> Bool
 // Errors
 
 // Types and methods
-type BundleContract derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type BundleContract
 pub fn BundleContract::equal(Self, Self) -> Bool
 pub fn BundleContract::not_equal(Self, Self) -> Bool
 pub fn BundleContract::to_repr(Self) -> @debug.Repr
 
-type BundleContractV6 derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type BundleContractV6
 pub fn BundleContractV6::equal(Self, Self) -> Bool
 pub fn BundleContractV6::not_equal(Self, Self) -> Bool
 pub fn BundleContractV6::to_repr(Self) -> @debug.Repr
 
-type BundleDependency derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type BundleDependency
 pub fn BundleDependency::equal(Self, Self) -> Bool
 pub fn BundleDependency::not_equal(Self, Self) -> Bool
 pub fn BundleDependency::to_repr(Self) -> @debug.Repr
 
-type BundleGlobal derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type BundleGlobal
 pub fn BundleGlobal::equal(Self, Self) -> Bool
 pub fn BundleGlobal::not_equal(Self, Self) -> Bool
 pub fn BundleGlobal::to_repr(Self) -> @debug.Repr
 
-type BundleMarker derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type BundleMarker
 pub fn BundleMarker::equal(Self, Self) -> Bool
 pub fn BundleMarker::not_equal(Self, Self) -> Bool
 pub fn BundleMarker::to_repr(Self) -> @debug.Repr
 
-type BundleNamespace derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type BundleNamespace
 pub fn BundleNamespace::equal(Self, Self) -> Bool
 pub fn BundleNamespace::not_equal(Self, Self) -> Bool
 pub fn BundleNamespace::to_repr(Self) -> @debug.Repr
 
-type BundleRecipe derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type BundleRecipe
 pub fn BundleRecipe::equal(Self, Self) -> Bool
 pub fn BundleRecipe::not_equal(Self, Self) -> Bool
 pub fn BundleRecipe::to_repr(Self) -> @debug.Repr
 
-type BundleRule derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type BundleRule
 pub fn BundleRule::equal(Self, Self) -> Bool
 pub fn BundleRule::not_equal(Self, Self) -> Bool
 pub fn BundleRule::to_repr(Self) -> @debug.Repr
 
-type BundleViewTransitionClass derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type BundleViewTransitionClass
 pub fn BundleViewTransitionClass::equal(Self, Self) -> Bool
 pub fn BundleViewTransitionClass::not_equal(Self, Self) -> Bool
 pub fn BundleViewTransitionClass::to_repr(Self) -> @debug.Repr
@@ -111,6 +120,7 @@ pub struct CachedOutputs {
   manifest : String
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CompiledBundle {
   schema_version : Int32
   module_name : String
@@ -120,7 +130,7 @@ pub(all) struct CompiledBundle {
   mappings_manifest : String
   manifest : String
   diagnostics : Array[@core.Diagnostic]
-} derive(Eq, @debug.Debug)
+}
 pub fn CompiledBundle::equal(Self, Self) -> Bool
 pub fn CompiledBundle::not_equal(Self, Self) -> Bool
 pub fn CompiledBundle::to_repr(Self) -> @debug.Repr

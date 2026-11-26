@@ -1,4 +1,4 @@
 ----
-import { "moonbitlang/async@0.22.5", "moonbitlang/async@0.22.5/shell" }
+import { "moonbitlang/async@0.22.10", "moonbitlang/async@0.22.10/shell" }
 ----
 async fn main { @shell.Cmd("moon", ["run", "tools/benchmark.mbtx", "--", "--dx"]).run() }

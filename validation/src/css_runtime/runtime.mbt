@@ -1,14 +1,16 @@
 ///|
+#derive(Eq, Debug)
 pub(all) struct CompiledStyle {
   entries : Array[(String, String)]
   inline_vars : Array[(String, String)]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct AppliedStyle {
   class_name : String
   inline_vars : Array[(String, String)]
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn compiled(

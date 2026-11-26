@@ -39,20 +39,20 @@ The authoritative [toolchain contract](../toolchain.json) selects:
 
 | Tool | Version |
 | --- | --- |
-| Moon CLI | 0.1.20261029 |
-| Moon revision | ee2274c |
-| Moon compiler | 0.10.19+97801ee1b |
-| Moon core | 0.10.19+97801ee1b |
-| Vite+ | 1.4.0 |
-| Bun | 1.4.4 |
-| Node | 26.12.1 |
-| Playwright | 1.64.1 |
+| Moon CLI | 0.1.20261119 |
+| Moon revision | 738607b |
+| Moon compiler | 0.10.22+124d61d05 |
+| Moon core | 0.10.22+124d61d05 |
+| Vite+ | 1.8.0 |
+| Bun | 1.4.5 |
+| Node | 26.13.1 |
+| Playwright | 1.65.1 |
 | Release platform | Ubuntu 26.04 x64 |
 
 CSS inputs and coverage are defined in [data sources](data-sources.md).
-Module manifests pin MoonBit dependencies. StyleX 0.19.1 is an isolated,
-test-only oracle under `stylex-0.19.1-application-order+font-aliases-v1`.
-Standalone `.mbtx` scripts pin `moonbitlang/async` to 0.22.5. Initialize the
+Module manifests pin MoonBit dependencies. StyleX 0.19.2 is an isolated,
+test-only oracle under `stylex-0.19.2-application-order+font-aliases-v1`.
+Standalone `.mbtx` scripts pin `moonbitlang/async` to 0.22.10. Initialize the
 registry with `moon update` before running them on a fresh installation.
 
 ## Validation and delivery

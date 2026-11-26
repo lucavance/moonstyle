@@ -128,13 +128,14 @@ pub fn MotionPath::in_box(self : MotionPath, box : GeometryBox) -> MotionPath {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum RaySize {
   RayClosestSide
   RayClosestCorner
   RayFarthestSide
   RayFarthestCorner
   RaySides
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend RaySize with Eq::{equal, not_equal}

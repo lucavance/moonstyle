@@ -1,5 +1,5 @@
 ----
-import { "moonbitlang/async@0.22.5", "moonbitlang/async@0.22.5/fs", "moonbitlang/async@0.22.5/shell", "moonbitlang/async@0.22.5/http", "moonbitlang/async@0.22.5/socket", "moonbitlang/core/env", "moonbitlang/core/json" }
+import { "moonbitlang/async@0.22.10", "moonbitlang/async@0.22.10/fs", "moonbitlang/async@0.22.10/shell", "moonbitlang/async@0.22.10/http", "moonbitlang/async@0.22.10/socket", "moonbitlang/core/env", "moonbitlang/core/json" }
 ----
 fn field(value : Json, key : String) -> Json { match value { Object(fields) => fields.get(key).unwrap_or(Json::null()); _ => Json::null() } }
 

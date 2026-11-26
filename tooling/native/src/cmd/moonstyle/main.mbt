@@ -4,5 +4,5 @@ async fn main {
   let status = @async.handle_cancellation(async fn() {
     @cli.run(@env.args()[1:].to_owned())
   })
-  @sys.exit(status.unwrap_or(0))
+  @env.exit(status.unwrap_or(0))
 }

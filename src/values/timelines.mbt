@@ -118,12 +118,13 @@ pub fn timeline_none() -> AnimationTimeline {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum TimelineAxis {
   BlockAxis
   InlineAxis
   XAxis
   YAxis
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend TimelineAxis with Eq::{equal, not_equal}
@@ -142,11 +143,12 @@ pub fn TimelineAxis::to_css(self : TimelineAxis) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum TimelineScroller {
   NearestScroller
   RootScroller
   SelfScroller
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend TimelineScroller with Eq::{equal, not_equal}
@@ -207,6 +209,7 @@ pub fn animation_timelines(
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum TimelineRangeName {
   Cover
   ContainRange
@@ -214,7 +217,7 @@ pub(all) enum TimelineRangeName {
   Exit
   EntryCrossing
   ExitCrossing
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend TimelineRangeName with Eq::{equal, not_equal}

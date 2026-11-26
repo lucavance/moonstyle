@@ -661,6 +661,7 @@ pub fn will_change_auto() -> WillChange
 pub fn zero() -> Length
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub(all) suberror ValueError {
   NonFinite(String)
   OutOfRange(String)
@@ -669,30 +670,33 @@ pub(all) suberror ValueError {
   EmptyValue(String)
   InvalidValue(String)
   InvalidCustomPropertyName(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn ValueError::equal(Self, Self) -> Bool
 pub fn ValueError::not_equal(Self, Self) -> Bool
 pub fn ValueError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct AnchorName {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn AnchorName::equal(Self, Self) -> Bool
 pub fn AnchorName::not_equal(Self, Self) -> Bool
 pub fn AnchorName::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct AnchorNames {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn AnchorNames::equal(Self, Self) -> Bool
 pub fn AnchorNames::not_equal(Self, Self) -> Bool
 pub fn AnchorNames::to_css(Self) -> String
 pub fn AnchorNames::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct Angle {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Angle::angle_math(Self) -> MathExpr[Self]
 pub fn Angle::css_value(Self) -> String
 pub fn Angle::equal(Self, Self) -> Bool
@@ -718,6 +722,7 @@ pub struct AnimationTimelines {
 pub fn AnimationTimelines::expression(Self) -> Expression
 pub fn AnimationTimelines::to_css(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub struct BackgroundLayer {
   image : Expression
   position : GradientPosition
@@ -726,31 +731,34 @@ pub struct BackgroundLayer {
   attachment : LayerAttachment
   origin : LayerBox
   clip : LayerBox
-} derive(Eq, @debug.Debug)
+}
 pub fn BackgroundLayer::equal(Self, Self) -> Bool
 pub fn BackgroundLayer::not_equal(Self, Self) -> Bool
 pub fn BackgroundLayer::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct BackgroundLayers {
   layers : Array[BackgroundLayer]
-} derive(Eq, @debug.Debug)
+}
 pub fn BackgroundLayers::equal(Self, Self) -> Bool
 pub fn BackgroundLayers::longhands(Self) -> Array[(String, Expression)]
 pub fn BackgroundLayers::not_equal(Self, Self) -> Bool
 pub fn BackgroundLayers::property_expression(Self, String) -> Expression
 pub fn BackgroundLayers::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct BackgroundSize {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn BackgroundSize::equal(Self, Self) -> Bool
 pub fn BackgroundSize::not_equal(Self, Self) -> Bool
 pub fn BackgroundSize::to_css(Self) -> String
 pub fn BackgroundSize::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct BackgroundSizeList {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn BackgroundSizeList::equal(Self, Self) -> Bool
 pub fn BackgroundSizeList::not_equal(Self, Self) -> Bool
 pub fn BackgroundSizeList::to_css(Self) -> String
@@ -763,17 +771,19 @@ pub fn BasicShape::expression(Self) -> Expression
 pub fn BasicShape::in_box(Self, GeometryBox) -> Self
 pub fn BasicShape::to_css(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub struct BorderColors {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn BorderColors::equal(Self, Self) -> Bool
 pub fn BorderColors::not_equal(Self, Self) -> Bool
 pub fn BorderColors::to_css(Self) -> String
 pub fn BorderColors::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct BorderRadii {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn BorderRadii::box_size_contract_expression(Self) -> String
 pub fn BorderRadii::equal(Self, Self) -> Bool
 pub fn BorderRadii::expression(Self) -> Expression
@@ -782,42 +792,47 @@ pub fn BorderRadii::to_css(Self) -> String
 pub fn BorderRadii::to_repr(Self) -> @debug.Repr
 pub impl BoxSizeContractExpression for BorderRadii
 
+#derive(Eq, @debug.Debug)
 pub struct BorderSide {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn BorderSide::equal(Self, Self) -> Bool
 pub fn BorderSide::not_equal(Self, Self) -> Bool
 pub fn BorderSide::to_css(Self) -> String
 pub fn BorderSide::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct BorderStyles {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn BorderStyles::equal(Self, Self) -> Bool
 pub fn BorderStyles::not_equal(Self, Self) -> Bool
 pub fn BorderStyles::to_css(Self) -> String
 pub fn BorderStyles::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct BorderWidths {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn BorderWidths::equal(Self, Self) -> Bool
 pub fn BorderWidths::not_equal(Self, Self) -> Bool
 pub fn BorderWidths::to_css(Self) -> String
 pub fn BorderWidths::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct BoxShadowList {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn BoxShadowList::equal(Self, Self) -> Bool
 pub fn BoxShadowList::expression(Self) -> Expression
 pub fn BoxShadowList::not_equal(Self, Self) -> Bool
 pub fn BoxShadowList::to_css(Self) -> String
 pub fn BoxShadowList::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct BoxSize {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn BoxSize::box_size_contract_expression(Self) -> String
 pub fn BoxSize::equal(Self, Self) -> Bool
 pub fn BoxSize::expression(Self) -> Expression
@@ -834,28 +849,31 @@ pub impl BoxSizeValueInput for BoxSize
 pub impl FlexBasisContractExpression for BoxSize
 pub impl FlexBasisValueInput for BoxSize
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BoxSizeKeyword {
   SizeAuto
   SizeNone
   SizeMinContent
   SizeMaxContent
   SizeFitContent
-} derive(Eq, @debug.Debug)
+}
 pub fn BoxSizeKeyword::equal(Self, Self) -> Bool
 pub fn BoxSizeKeyword::not_equal(Self, Self) -> Bool
 pub fn BoxSizeKeyword::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct ClipPath {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ClipPath::equal(Self, Self) -> Bool
 pub fn ClipPath::not_equal(Self, Self) -> Bool
 pub fn ClipPath::to_css(Self) -> String
 pub fn ClipPath::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct Color {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Color::as_outline_color(Self) -> OutlineColor
 pub fn Color::css_value(Self) -> String
 pub fn Color::equal(Self, Self) -> Bool
@@ -880,23 +898,26 @@ pub struct ColorInterpolation {
   css : String
 }
 
+#derive(Eq, @debug.Debug)
 pub struct ColorScheme {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn ColorScheme::equal(Self, Self) -> Bool
 pub fn ColorScheme::expression(Self) -> Expression
 pub fn ColorScheme::not_equal(Self, Self) -> Bool
 pub fn ColorScheme::to_css(Self) -> String
 pub fn ColorScheme::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ColorSchemeName {
   SchemeLight
   SchemeDark
-} derive(Eq, @debug.Debug)
+}
 pub fn ColorSchemeName::equal(Self, Self) -> Bool
 pub fn ColorSchemeName::not_equal(Self, Self) -> Bool
 pub fn ColorSchemeName::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ColorSpace {
   Srgb
   SrgbLinear
@@ -912,58 +933,64 @@ pub(all) enum ColorSpace {
   Oklch
   Hsl
   Hwb
-} derive(Eq, @debug.Debug)
+}
 pub fn ColorSpace::equal(Self, Self) -> Bool
 pub fn ColorSpace::not_equal(Self, Self) -> Bool
 pub fn ColorSpace::to_css(Self) -> String
 pub fn ColorSpace::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct ConicPosition {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn ConicPosition::equal(Self, Self) -> Bool
 pub fn ConicPosition::not_equal(Self, Self) -> Bool
 pub fn ConicPosition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct Contain {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Contain::equal(Self, Self) -> Bool
 pub fn Contain::not_equal(Self, Self) -> Bool
 pub fn Contain::to_css(Self) -> String
 pub fn Contain::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ContainPart {
   Size
   InlineSize
   Layout
   Style
   Paint
-} derive(Eq, @debug.Debug)
+}
 pub fn ContainPart::equal(Self, Self) -> Bool
 pub fn ContainPart::not_equal(Self, Self) -> Bool
 pub fn ContainPart::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct ContainerNames {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ContainerNames::equal(Self, Self) -> Bool
 pub fn ContainerNames::not_equal(Self, Self) -> Bool
 pub fn ContainerNames::to_css(Self) -> String
 pub fn ContainerNames::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct ContentValue {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ContentValue::equal(Self, Self) -> Bool
 pub fn ContentValue::not_equal(Self, Self) -> Bool
 pub fn ContentValue::to_css(Self) -> String
 pub fn ContentValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct CornerRadius {
   expression : Expression
   horizontal : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn CornerRadius::box_size_contract_expression(Self) -> String
 pub fn CornerRadius::equal(Self, Self) -> Bool
 pub fn CornerRadius::expression(Self) -> Expression
@@ -986,6 +1013,7 @@ pub struct CounterName {
   css : String
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CounterStyle {
   Decimal
   DecimalLeadingZero
@@ -993,7 +1021,7 @@ pub(all) enum CounterStyle {
   UpperAlpha
   LowerRoman
   UpperRoman
-} derive(Eq, @debug.Debug)
+}
 pub fn CounterStyle::equal(Self, Self) -> Bool
 pub fn CounterStyle::not_equal(Self, Self) -> Bool
 pub fn CounterStyle::to_repr(Self) -> @debug.Repr
@@ -1009,13 +1037,14 @@ pub fn[T] CssVar::default_css(Self[T]) -> String
 pub fn[T] CssVar::definition(Self[T]) -> VarDefinition
 pub fn[T] CssVar::name(Self[T]) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CssWideKeyword {
   Initial
   Inherit
   Unset
   Revert
   RevertLayer
-} derive(Eq, @debug.Debug)
+}
 pub fn CssWideKeyword::equal(Self, Self) -> Bool
 pub fn CssWideKeyword::not_equal(Self, Self) -> Bool
 pub fn CssWideKeyword::to_css(Self) -> String
@@ -1071,14 +1100,16 @@ pub impl PercentageMathInput for DynamicSlot[Percentage]
 pub impl ResolutionMathInput for DynamicSlot[Resolution]
 pub impl TimeMathInput for DynamicSlot[Time]
 
+#derive(Eq, @debug.Debug)
 pub struct EasingFunction {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn EasingFunction::equal(Self, Self) -> Bool
 pub fn EasingFunction::not_equal(Self, Self) -> Bool
 pub fn EasingFunction::to_css(Self) -> String
 pub fn EasingFunction::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum EnvironmentLength {
   SafeAreaTop
   SafeAreaRight
@@ -1094,15 +1125,16 @@ pub(all) enum EnvironmentLength {
   ViewportSegmentRight(Int32, Int32)
   ViewportSegmentBottom(Int32, Int32)
   ViewportSegmentLeft(Int32, Int32)
-} derive(Eq, @debug.Debug)
+}
 pub fn EnvironmentLength::equal(Self, Self) -> Bool
 pub fn EnvironmentLength::not_equal(Self, Self) -> Bool
 pub fn EnvironmentLength::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct Expression {
   node : ValueNode
   category : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Expression::equal(Self, Self) -> Bool
 pub fn Expression::identity(Self) -> String
 pub fn Expression::is_dynamic(Self) -> Bool
@@ -1114,41 +1146,46 @@ pub fn Expression::to_repr(Self) -> @debug.Repr
 pub fn Expression::value_category(Self) -> String
 pub fn Expression::variables(Self) -> Array[ExpressionVariable]
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ExpressionVariable {
   variable : VariableUse
   constraints : Array[String]
-} derive(Eq, @debug.Debug)
+}
 pub fn ExpressionVariable::equal(Self, Self) -> Bool
 pub fn ExpressionVariable::not_equal(Self, Self) -> Bool
 pub fn ExpressionVariable::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FillRule {
   Nonzero
   Evenodd
-} derive(Eq, @debug.Debug)
+}
 pub fn FillRule::equal(Self, Self) -> Bool
 pub fn FillRule::not_equal(Self, Self) -> Bool
 pub fn FillRule::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct FilterFunction {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn FilterFunction::equal(Self, Self) -> Bool
 pub fn FilterFunction::not_equal(Self, Self) -> Bool
 pub fn FilterFunction::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct FilterList {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn FilterList::equal(Self, Self) -> Bool
 pub fn FilterList::expression(Self) -> Expression
 pub fn FilterList::not_equal(Self, Self) -> Bool
 pub fn FilterList::to_css(Self) -> String
 pub fn FilterList::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct FlexBasis {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn FlexBasis::equal(Self, Self) -> Bool
 pub fn FlexBasis::expression(Self) -> Expression
 pub fn FlexBasis::flex_basis_contract_expression(Self) -> String
@@ -1160,9 +1197,10 @@ pub fn FlexBasis::to_repr(Self) -> @debug.Repr
 pub impl FlexBasisContractExpression for FlexBasis
 pub impl FlexBasisValueInput for FlexBasis
 
+#derive(Eq, @debug.Debug)
 pub struct FontSize {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn FontSize::equal(Self, Self) -> Bool
 pub fn FontSize::expression(Self) -> Expression
 pub fn FontSize::font_size_contract_expression(Self) -> String
@@ -1174,6 +1212,7 @@ pub fn FontSize::to_repr(Self) -> @debug.Repr
 pub impl FontSizeContractExpression for FontSize
 pub impl FontSizeValueInput for FontSize
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontSizeKeyword {
   FontXXSmall
   FontXSmall
@@ -1185,19 +1224,21 @@ pub(all) enum FontSizeKeyword {
   FontXXXLarge
   FontSmaller
   FontLarger
-} derive(Eq, @debug.Debug)
+}
 pub fn FontSizeKeyword::equal(Self, Self) -> Bool
 pub fn FontSizeKeyword::not_equal(Self, Self) -> Bool
 pub fn FontSizeKeyword::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct FontVariantNumeric {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn FontVariantNumeric::equal(Self, Self) -> Bool
 pub fn FontVariantNumeric::not_equal(Self, Self) -> Bool
 pub fn FontVariantNumeric::to_css(Self) -> String
 pub fn FontVariantNumeric::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontVariantNumericPart {
   LiningNums
   OldstyleNums
@@ -1207,7 +1248,7 @@ pub(all) enum FontVariantNumericPart {
   StackedFractions
   Ordinal
   SlashedZero
-} derive(Eq, @debug.Debug)
+}
 pub fn FontVariantNumericPart::equal(Self, Self) -> Bool
 pub fn FontVariantNumericPart::not_equal(Self, Self) -> Bool
 pub fn FontVariantNumericPart::to_repr(Self) -> @debug.Repr
@@ -1216,14 +1257,16 @@ pub struct FontVariationAxis {
   css : String
 }
 
+#derive(Eq, @debug.Debug)
 pub struct FontVariationSettings {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn FontVariationSettings::equal(Self, Self) -> Bool
 pub fn FontVariationSettings::not_equal(Self, Self) -> Bool
 pub fn FontVariationSettings::to_css(Self) -> String
 pub fn FontVariationSettings::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum GeometryBox {
   BorderBox
   PaddingBox
@@ -1232,27 +1275,30 @@ pub(all) enum GeometryBox {
   FillBox
   StrokeBox
   ViewBox
-} derive(Eq, @debug.Debug)
+}
 pub fn GeometryBox::equal(Self, Self) -> Bool
 pub fn GeometryBox::not_equal(Self, Self) -> Bool
 pub fn GeometryBox::to_css(Self) -> String
 pub fn GeometryBox::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GradientDirection {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn GradientDirection::equal(Self, Self) -> Bool
 pub fn GradientDirection::not_equal(Self, Self) -> Bool
 pub fn GradientDirection::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GradientPosition {
   x : Expression
   y : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn GradientPosition::equal(Self, Self) -> Bool
 pub fn GradientPosition::not_equal(Self, Self) -> Bool
 pub fn GradientPosition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum GradientSide {
   ToTop
   ToBottom
@@ -1262,51 +1308,56 @@ pub(all) enum GradientSide {
   ToTopRight
   ToBottomLeft
   ToBottomRight
-} derive(Eq, @debug.Debug)
+}
 pub fn GradientSide::equal(Self, Self) -> Bool
 pub fn GradientSide::not_equal(Self, Self) -> Bool
 pub fn GradientSide::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GradientStop[T] {
   expression : Expression
   hint : Bool
   marker : T?
-} derive(Eq, @debug.Debug)
+}
 pub fn[T : Eq] GradientStop::equal(Self[T], Self[T]) -> Bool
 pub fn[T : Eq] GradientStop::not_equal(Self[T], Self[T]) -> Bool
 pub fn[T : @debug.Debug] GradientStop::to_repr(Self[T]) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GridLine {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn GridLine::equal(Self, Self) -> Bool
 pub fn GridLine::not_equal(Self, Self) -> Bool
 pub fn GridLine::to_css(Self) -> String
 pub fn GridLine::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GridTemplateAreas {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn GridTemplateAreas::equal(Self, Self) -> Bool
 pub fn GridTemplateAreas::not_equal(Self, Self) -> Bool
 pub fn GridTemplateAreas::to_css(Self) -> String
 pub fn GridTemplateAreas::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GridTrack {
   css : String
   expression : Expression
   kind : TrackKind
-} derive(Eq, @debug.Debug)
+}
 pub fn GridTrack::equal(Self, Self) -> Bool
 pub fn GridTrack::not_equal(Self, Self) -> Bool
 pub fn GridTrack::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GridTrackList {
   css : String
   expression : Expression
   tracks : Array[GridTrack]
   subgrid : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn GridTrackList::auto_tracks_allowed(Self) -> Bool
 pub fn GridTrackList::equal(Self, Self) -> Bool
 pub fn GridTrackList::expression(Self) -> Expression
@@ -1314,19 +1365,21 @@ pub fn GridTrackList::not_equal(Self, Self) -> Bool
 pub fn GridTrackList::to_css(Self) -> String
 pub fn GridTrackList::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum HueInterpolation {
   Shorter
   Longer
   Increasing
   Decreasing
-} derive(Eq, @debug.Debug)
+}
 pub fn HueInterpolation::equal(Self, Self) -> Bool
 pub fn HueInterpolation::not_equal(Self, Self) -> Bool
 pub fn HueInterpolation::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct Image {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn Image::equal(Self, Self) -> Bool
 pub fn Image::expression(Self) -> Expression
 pub fn Image::image_expression(Self) -> Expression
@@ -1339,9 +1392,10 @@ pub struct ImageCandidate {
   expression : Expression
 }
 
+#derive(Eq, @debug.Debug)
 pub struct Integer {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Integer::css_value(Self) -> String
 pub fn Integer::equal(Self, Self) -> Bool
 pub fn Integer::not_equal(Self, Self) -> Bool
@@ -1350,34 +1404,38 @@ pub fn Integer::to_repr(Self) -> @debug.Repr
 pub fn Integer::value_category(Self) -> ValueCategory
 pub impl CssValue for Integer
 
+#derive(Eq, @debug.Debug)
 pub(all) enum LayerAttachment {
   LayerScroll
   LayerFixed
   LayerLocal
-} derive(Eq, @debug.Debug)
+}
 pub fn LayerAttachment::equal(Self, Self) -> Bool
 pub fn LayerAttachment::not_equal(Self, Self) -> Bool
 pub fn LayerAttachment::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum LayerBox {
   LayerBorderBox
   LayerPaddingBox
   LayerContentBox
-} derive(Eq, @debug.Debug)
+}
 pub fn LayerBox::equal(Self, Self) -> Bool
 pub fn LayerBox::not_equal(Self, Self) -> Bool
 pub fn LayerBox::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct LayerSize {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn LayerSize::equal(Self, Self) -> Bool
 pub fn LayerSize::not_equal(Self, Self) -> Bool
 pub fn LayerSize::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct Length {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Length::as_length_percentage(Self) -> LengthPercentage
 pub fn Length::as_line_width(Self) -> LineWidth
 pub fn Length::box_size_contract_expression(Self) -> String
@@ -1416,9 +1474,10 @@ pub impl LineHeightDimension for Length
 pub impl LineHeightValueInput for Length
 pub impl RegisterableValue for Length
 
+#derive(Eq, @debug.Debug)
 pub struct LengthPercentage {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn LengthPercentage::box_size_contract_expression(Self) -> String
 pub fn LengthPercentage::css_value(Self) -> String
 pub fn LengthPercentage::equal(Self, Self) -> Bool
@@ -1454,6 +1513,7 @@ pub impl LineHeightContractExpression for LengthPercentage
 pub impl LineHeightDimension for LengthPercentage
 pub impl LineHeightValueInput for LengthPercentage
 
+#derive(Eq, @debug.Debug)
 pub(all) enum LengthUnit {
   Px
   Rem
@@ -1504,14 +1564,15 @@ pub(all) enum LengthUnit {
   Cqb
   Cqmin
   Cqmax
-} derive(Eq, @debug.Debug)
+}
 pub fn LengthUnit::equal(Self, Self) -> Bool
 pub fn LengthUnit::not_equal(Self, Self) -> Bool
 pub fn LengthUnit::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct LineHeight {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn LineHeight::equal(Self, Self) -> Bool
 pub fn LineHeight::expression(Self) -> Expression
 pub fn LineHeight::line_height_contract_expression(Self) -> String
@@ -1523,6 +1584,7 @@ pub fn LineHeight::to_repr(Self) -> @debug.Repr
 pub impl LineHeightContractExpression for LineHeight
 pub impl LineHeightValueInput for LineHeight
 
+#derive(Eq, @debug.Debug)
 pub(all) enum LineStyle {
   LineStyleNone
   LineStyleHidden
@@ -1534,29 +1596,32 @@ pub(all) enum LineStyle {
   LineStyleRidge
   LineStyleInset
   LineStyleOutset
-} derive(Eq, @debug.Debug)
+}
 pub fn LineStyle::equal(Self, Self) -> Bool
 pub fn LineStyle::not_equal(Self, Self) -> Bool
 pub fn LineStyle::to_css(Self) -> String
 pub fn LineStyle::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct LineWidth {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn LineWidth::equal(Self, Self) -> Bool
 pub fn LineWidth::not_equal(Self, Self) -> Bool
 pub fn LineWidth::to_css(Self) -> String
 pub fn LineWidth::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum LineWidthKeyword {
   LineWidthThin
   LineWidthMedium
   LineWidthThick
-} derive(Eq, @debug.Debug)
+}
 pub fn LineWidthKeyword::equal(Self, Self) -> Bool
 pub fn LineWidthKeyword::not_equal(Self, Self) -> Bool
 pub fn LineWidthKeyword::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MaskBox {
   MaskBorderBox
   MaskPaddingBox
@@ -1564,42 +1629,46 @@ pub(all) enum MaskBox {
   MaskFillBox
   MaskStrokeBox
   MaskViewBox
-} derive(Eq, @debug.Debug)
+}
 pub fn MaskBox::equal(Self, Self) -> Bool
 pub fn MaskBox::not_equal(Self, Self) -> Bool
 pub fn MaskBox::to_css(Self) -> String
 pub fn MaskBox::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MaskClip {
   ClipBox(MaskBox)
   NoClip
-} derive(Eq, @debug.Debug)
+}
 pub fn MaskClip::equal(Self, Self) -> Bool
 pub fn MaskClip::not_equal(Self, Self) -> Bool
 pub fn MaskClip::to_css(Self) -> String
 pub fn MaskClip::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MaskComposite {
   MaskAdd
   MaskSubtract
   MaskIntersect
   MaskExclude
-} derive(Eq, @debug.Debug)
+}
 pub fn MaskComposite::equal(Self, Self) -> Bool
 pub fn MaskComposite::not_equal(Self, Self) -> Bool
 pub fn MaskComposite::to_css(Self) -> String
 pub fn MaskComposite::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct MaskImage {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn MaskImage::equal(Self, Self) -> Bool
 pub fn MaskImage::not_equal(Self, Self) -> Bool
 pub fn MaskImage::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct MaskImageList {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn MaskImageList::equal(Self, Self) -> Bool
 pub fn MaskImageList::not_equal(Self, Self) -> Bool
 pub fn MaskImageList::to_css(Self) -> String
@@ -1621,20 +1690,22 @@ pub struct MaskLayers {
 }
 pub fn MaskLayers::longhands(Self) -> Array[(String, Expression)]
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MaskMode {
   MatchSource
   Alpha
   Luminance
-} derive(Eq, @debug.Debug)
+}
 pub fn MaskMode::equal(Self, Self) -> Bool
 pub fn MaskMode::not_equal(Self, Self) -> Bool
 pub fn MaskMode::to_css(Self) -> String
 pub fn MaskMode::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct MathExpr[T] {
   expression : Expression
   marker : T?
-} derive(Eq, @debug.Debug)
+}
 pub fn[T] MathExpr::add(Self[T], Self[T]) -> Self[T]
 pub fn MathExpr::angle_math(Self[Angle]) -> Self[Angle]
 pub fn MathExpr::as_length_percentage(Self[Length]) -> Self[LengthPercentage]
@@ -1692,9 +1763,10 @@ pub fn MotionPath::expression(Self) -> Expression
 pub fn MotionPath::in_box(Self, GeometryBox) -> Self
 pub fn MotionPath::to_css(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub struct Number {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Number::css_value(Self) -> String
 pub fn Number::equal(Self, Self) -> Bool
 #deprecated
@@ -1734,22 +1806,25 @@ pub struct OffsetRotate {
 pub fn OffsetRotate::expression(Self) -> Expression
 pub fn OffsetRotate::to_css(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub struct Outline {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Outline::equal(Self, Self) -> Bool
 pub fn Outline::not_equal(Self, Self) -> Bool
 pub fn Outline::to_css(Self) -> String
 pub fn Outline::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct OutlineColor {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn OutlineColor::equal(Self, Self) -> Bool
 pub fn OutlineColor::not_equal(Self, Self) -> Bool
 pub fn OutlineColor::to_css(Self) -> String
 pub fn OutlineColor::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OutlineStyle {
   OutlineStyleNone
   OutlineStyleAuto
@@ -1761,15 +1836,16 @@ pub(all) enum OutlineStyle {
   OutlineStyleRidge
   OutlineStyleInset
   OutlineStyleOutset
-} derive(Eq, @debug.Debug)
+}
 pub fn OutlineStyle::equal(Self, Self) -> Bool
 pub fn OutlineStyle::not_equal(Self, Self) -> Bool
 pub fn OutlineStyle::to_css(Self) -> String
 pub fn OutlineStyle::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct PageValue {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn PageValue::equal(Self, Self) -> Bool
 pub fn PageValue::not_equal(Self, Self) -> Bool
 pub fn PageValue::to_css(Self) -> String
@@ -1780,9 +1856,10 @@ pub struct PathData {
 }
 pub fn PathData::to_string(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub struct Percentage {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Percentage::as_length_percentage(Self) -> LengthPercentage
 pub fn Percentage::box_size_contract_expression(Self) -> String
 pub fn Percentage::css_value(Self) -> String
@@ -1822,156 +1899,174 @@ pub impl LineHeightDimension for Percentage
 pub impl LineHeightValueInput for Percentage
 pub impl PercentageMathInput for Percentage
 
+#derive(Eq, @debug.Debug)
 pub struct Position {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Position::equal(Self, Self) -> Bool
 pub fn Position::not_equal(Self, Self) -> Bool
 pub fn Position::to_css(Self) -> String
 pub fn Position::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct PositionAnchor {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionAnchor::equal(Self, Self) -> Bool
 pub fn PositionAnchor::not_equal(Self, Self) -> Bool
 pub fn PositionAnchor::to_css(Self) -> String
 pub fn PositionAnchor::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct PositionArea {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionArea::equal(Self, Self) -> Bool
 pub fn PositionArea::not_equal(Self, Self) -> Bool
 pub fn PositionArea::to_css(Self) -> String
 pub fn PositionArea::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PositionAreaHorizontal {
   AreaLeft
   AreaCenter
   AreaRight
   AreaInlineStart
   AreaInlineEnd
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionAreaHorizontal::equal(Self, Self) -> Bool
 pub fn PositionAreaHorizontal::not_equal(Self, Self) -> Bool
 pub fn PositionAreaHorizontal::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PositionAreaVertical {
   AreaTop
   AreaCenterVertical
   AreaBottom
   AreaBlockStart
   AreaBlockEnd
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionAreaVertical::equal(Self, Self) -> Bool
 pub fn PositionAreaVertical::not_equal(Self, Self) -> Bool
 pub fn PositionAreaVertical::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct PositionList {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionList::equal(Self, Self) -> Bool
 pub fn PositionList::not_equal(Self, Self) -> Bool
 pub fn PositionList::to_css(Self) -> String
 pub fn PositionList::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct PositionTryFallback {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionTryFallback::equal(Self, Self) -> Bool
 pub fn PositionTryFallback::not_equal(Self, Self) -> Bool
 pub fn PositionTryFallback::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct PositionTryFallbacks {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionTryFallbacks::equal(Self, Self) -> Bool
 pub fn PositionTryFallbacks::not_equal(Self, Self) -> Bool
 pub fn PositionTryFallbacks::to_css(Self) -> String
 pub fn PositionTryFallbacks::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PositionTryOrder {
   TryOrderNormal
   TryOrderMostWidth
   TryOrderMostHeight
   TryOrderMostBlockSize
   TryOrderMostInlineSize
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionTryOrder::equal(Self, Self) -> Bool
 pub fn PositionTryOrder::not_equal(Self, Self) -> Bool
 pub fn PositionTryOrder::to_css(Self) -> String
 pub fn PositionTryOrder::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PositionTryTactic {
   TryFlipBlock
   TryFlipInline
   TryFlipStart
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionTryTactic::equal(Self, Self) -> Bool
 pub fn PositionTryTactic::not_equal(Self, Self) -> Bool
 pub fn PositionTryTactic::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct PositionTryValue {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionTryValue::equal(Self, Self) -> Bool
 pub fn PositionTryValue::not_equal(Self, Self) -> Bool
 pub fn PositionTryValue::to_css(Self) -> String
 pub fn PositionTryValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct PropertyRegistration {
   inherits : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn PropertyRegistration::equal(Self, Self) -> Bool
 pub fn PropertyRegistration::not_equal(Self, Self) -> Bool
 pub fn PropertyRegistration::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RadialExtent {
   ClosestSide
   FarthestSide
   ClosestCorner
   FarthestCorner
-} derive(Eq, @debug.Debug)
+}
 pub fn RadialExtent::equal(Self, Self) -> Bool
 pub fn RadialExtent::not_equal(Self, Self) -> Bool
 pub fn RadialExtent::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RadialShape {
   Circle
   Ellipse
-} derive(Eq, @debug.Debug)
+}
 pub fn RadialShape::equal(Self, Self) -> Bool
 pub fn RadialShape::not_equal(Self, Self) -> Bool
 pub fn RadialShape::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct RadialSize {
   expression : Expression
   shape : RadialShape?
-} derive(Eq, @debug.Debug)
+}
 pub fn RadialSize::equal(Self, Self) -> Bool
 pub fn RadialSize::not_equal(Self, Self) -> Bool
 pub fn RadialSize::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct Ratio {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Ratio::equal(Self, Self) -> Bool
 pub fn Ratio::not_equal(Self, Self) -> Bool
 pub fn Ratio::to_css(Self) -> String
 pub fn Ratio::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RaySize {
   RayClosestSide
   RayClosestCorner
   RayFarthestSide
   RayFarthestCorner
   RaySides
-} derive(Eq, @debug.Debug)
+}
 pub fn RaySize::equal(Self, Self) -> Bool
 pub fn RaySize::not_equal(Self, Self) -> Bool
 pub fn RaySize::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RepeatStyle {
   Repeat
   NoRepeat
@@ -1979,23 +2074,25 @@ pub(all) enum RepeatStyle {
   RepeatY
   Space
   Round
-} derive(Eq, @debug.Debug)
+}
 pub fn RepeatStyle::equal(Self, Self) -> Bool
 pub fn RepeatStyle::not_equal(Self, Self) -> Bool
 pub fn RepeatStyle::to_css(Self) -> String
 pub fn RepeatStyle::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct RepeatStyleList {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn RepeatStyleList::equal(Self, Self) -> Bool
 pub fn RepeatStyleList::not_equal(Self, Self) -> Bool
 pub fn RepeatStyleList::to_css(Self) -> String
 pub fn RepeatStyleList::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct Resolution {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Resolution::css_value(Self) -> String
 pub fn Resolution::equal(Self, Self) -> Bool
 pub fn Resolution::not_equal(Self, Self) -> Bool
@@ -2006,15 +2103,17 @@ pub fn Resolution::value_category(Self) -> ValueCategory
 pub impl CssValue for Resolution
 pub impl ResolutionMathInput for Resolution
 
+#derive(Eq, @debug.Debug)
 pub struct ScrollbarColor {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn ScrollbarColor::equal(Self, Self) -> Bool
 pub fn ScrollbarColor::expression(Self) -> Expression
 pub fn ScrollbarColor::not_equal(Self, Self) -> Bool
 pub fn ScrollbarColor::to_css(Self) -> String
 pub fn ScrollbarColor::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct Shadow {
   x : Expression
   y : Expression
@@ -2022,7 +2121,7 @@ pub struct Shadow {
   spread_value : Expression?
   color_value : Expression?
   inset_value : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn[T : LengthMathInput] Shadow::blur(Self, T) -> Self
 pub fn[T : GradientColorInput] Shadow::color(Self, T) -> Self
 pub fn Shadow::equal(Self, Self) -> Bool
@@ -2032,27 +2131,30 @@ pub fn Shadow::not_equal(Self, Self) -> Bool
 pub fn[T : LengthMathInput] Shadow::spread(Self, T) -> Self
 pub fn Shadow::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct SvgPaint {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn SvgPaint::equal(Self, Self) -> Bool
 pub fn SvgPaint::expression(Self) -> Expression
 pub fn SvgPaint::not_equal(Self, Self) -> Bool
 pub fn SvgPaint::to_css(Self) -> String
 pub fn SvgPaint::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct TextShadowList {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn TextShadowList::equal(Self, Self) -> Bool
 pub fn TextShadowList::expression(Self) -> Expression
 pub fn TextShadowList::not_equal(Self, Self) -> Bool
 pub fn TextShadowList::to_css(Self) -> String
 pub fn TextShadowList::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct Time {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Time::css_value(Self) -> String
 pub fn Time::equal(Self, Self) -> Bool
 pub fn Time::not_equal(Self, Self) -> Bool
@@ -2071,12 +2173,13 @@ pub fn TimeList::expression(Self) -> Expression
 pub fn TimeList::new() -> Self
 pub fn TimeList::to_css(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TimelineAxis {
   BlockAxis
   InlineAxis
   XAxis
   YAxis
-} derive(Eq, @debug.Debug)
+}
 pub fn TimelineAxis::equal(Self, Self) -> Bool
 pub fn TimelineAxis::not_equal(Self, Self) -> Bool
 pub fn TimelineAxis::to_css(Self) -> String
@@ -2097,6 +2200,7 @@ pub struct TimelineRange {
 pub fn TimelineRange::expression(Self) -> Expression
 pub fn TimelineRange::to_css(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TimelineRangeName {
   Cover
   ContainRange
@@ -2104,7 +2208,7 @@ pub(all) enum TimelineRangeName {
   Exit
   EntryCrossing
   ExitCrossing
-} derive(Eq, @debug.Debug)
+}
 pub fn TimelineRangeName::equal(Self, Self) -> Bool
 pub fn TimelineRangeName::not_equal(Self, Self) -> Bool
 pub fn TimelineRangeName::to_repr(Self) -> @debug.Repr
@@ -2114,11 +2218,12 @@ pub struct TimelineScope {
 }
 pub fn TimelineScope::to_css(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TimelineScroller {
   NearestScroller
   RootScroller
   SelfScroller
-} derive(Eq, @debug.Debug)
+}
 pub fn TimelineScroller::equal(Self, Self) -> Bool
 pub fn TimelineScroller::not_equal(Self, Self) -> Bool
 pub fn TimelineScroller::to_repr(Self) -> @debug.Repr
@@ -2176,64 +2281,72 @@ pub impl PercentageMathInput for Token[Percentage]
 pub impl ResolutionMathInput for Token[Resolution]
 pub impl TimeMathInput for Token[Time]
 
+#derive(Eq, @debug.Debug)
 pub(all) struct TokenOverride {
   variable : VariableUse
   override_ : VarOverride
-} derive(Eq, @debug.Debug)
+}
 pub fn TokenOverride::equal(Self, Self) -> Bool
 pub fn TokenOverride::not_equal(Self, Self) -> Bool
 pub fn TokenOverride::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct TouchAction {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn TouchAction::equal(Self, Self) -> Bool
 pub fn TouchAction::not_equal(Self, Self) -> Bool
 pub fn TouchAction::to_css(Self) -> String
 pub fn TouchAction::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TouchActionPart {
   PanX
   PanY
   PinchZoom
-} derive(Eq, @debug.Debug)
+}
 pub fn TouchActionPart::equal(Self, Self) -> Bool
 pub fn TouchActionPart::not_equal(Self, Self) -> Bool
 pub fn TouchActionPart::to_repr(Self) -> @debug.Repr
 
-type TrackKind derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type TrackKind
 pub fn TrackKind::equal(Self, Self) -> Bool
 pub fn TrackKind::not_equal(Self, Self) -> Bool
 pub fn TrackKind::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct TransformFunction {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn TransformFunction::equal(Self, Self) -> Bool
 pub fn TransformFunction::not_equal(Self, Self) -> Bool
 pub fn TransformFunction::to_css(Self) -> String
 pub fn TransformFunction::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct TransformList {
   expression : Expression
-} derive(Eq, @debug.Debug)
+}
 pub fn TransformList::equal(Self, Self) -> Bool
 pub fn TransformList::expression(Self) -> Expression
 pub fn TransformList::not_equal(Self, Self) -> Bool
 pub fn TransformList::to_css(Self) -> String
 pub fn TransformList::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct TransformOrigin {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn TransformOrigin::equal(Self, Self) -> Bool
 pub fn TransformOrigin::not_equal(Self, Self) -> Bool
 pub fn TransformOrigin::to_css(Self) -> String
 pub fn TransformOrigin::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct Url {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Url::css_value(Self) -> String
 pub fn Url::equal(Self, Self) -> Bool
 pub fn Url::image_expression(Self) -> Expression
@@ -2244,6 +2357,7 @@ pub fn Url::value_category(Self) -> ValueCategory
 pub impl CssValue for Url
 pub impl ImageInput for Url
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ValueCategory {
   LengthCategory
   ColorCategory
@@ -2255,49 +2369,54 @@ pub(all) enum ValueCategory {
   AngleCategory
   ResolutionCategory
   UrlCategory
-} derive(Eq, @debug.Debug)
+}
 pub fn ValueCategory::equal(Self, Self) -> Bool
 pub fn ValueCategory::name(Self) -> String
 pub fn ValueCategory::not_equal(Self, Self) -> Bool
 pub fn ValueCategory::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ValueIssue {
   code : String
   label : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ValueIssue::equal(Self, Self) -> Bool
 pub fn ValueIssue::not_equal(Self, Self) -> Bool
 pub fn ValueIssue::to_repr(Self) -> @debug.Repr
 
-type ValueNode derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type ValueNode
 pub fn ValueNode::equal(Self, Self) -> Bool
 pub fn ValueNode::not_equal(Self, Self) -> Bool
 pub fn ValueNode::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct VarDefinition {
   name : String
   default_css : String
   category : ValueCategory
   registration : PropertyRegistration?
-} derive(Eq, @debug.Debug)
+}
 pub fn VarDefinition::equal(Self, Self) -> Bool
 pub fn VarDefinition::not_equal(Self, Self) -> Bool
 pub fn VarDefinition::registration_issue(Self) -> ValueIssue?
 pub fn VarDefinition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct VarOverride {
   name : String
   value_css : String
   category : ValueCategory
-} derive(Eq, @debug.Debug)
+}
 pub fn VarOverride::equal(Self, Self) -> Bool
 pub fn VarOverride::not_equal(Self, Self) -> Bool
 pub fn VarOverride::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum VariableRole {
   TokenRole
   DynamicSlotRole
-} derive(Eq, @debug.Debug)
+}
 pub fn VariableRole::equal(Self, Self) -> Bool
 pub fn VariableRole::not_equal(Self, Self) -> Bool
 pub fn VariableRole::to_repr(Self) -> @debug.Repr
@@ -2326,24 +2445,27 @@ pub fn VariableScope::time_token(Self, String, Time) -> Token[Time]
 pub fn VariableScope::url_slot(Self, String, Url) -> DynamicSlot[Url]
 pub fn VariableScope::url_token(Self, String, Url) -> Token[Url]
 
+#derive(Eq, @debug.Debug)
 pub(all) struct VariableUse {
   scope : String
   local_name : String
   definition : VarDefinition
   role : VariableRole
-} derive(Eq, @debug.Debug)
+}
 pub fn VariableUse::equal(Self, Self) -> Bool
 pub fn VariableUse::not_equal(Self, Self) -> Bool
 pub fn VariableUse::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct VerticalAlign {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn VerticalAlign::equal(Self, Self) -> Bool
 pub fn VerticalAlign::not_equal(Self, Self) -> Bool
 pub fn VerticalAlign::to_css(Self) -> String
 pub fn VerticalAlign::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum VerticalAlignKeyword {
   AlignBaseline
   AlignSub
@@ -2353,35 +2475,39 @@ pub(all) enum VerticalAlignKeyword {
   AlignMiddle
   AlignTop
   AlignBottom
-} derive(Eq, @debug.Debug)
+}
 pub fn VerticalAlignKeyword::equal(Self, Self) -> Bool
 pub fn VerticalAlignKeyword::not_equal(Self, Self) -> Bool
 pub fn VerticalAlignKeyword::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct ViewTransitionClass {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ViewTransitionClass::equal(Self, Self) -> Bool
 pub fn ViewTransitionClass::not_equal(Self, Self) -> Bool
 pub fn ViewTransitionClass::to_css(Self) -> String
 pub fn ViewTransitionClass::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct ViewTransitionName {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ViewTransitionName::equal(Self, Self) -> Bool
 pub fn ViewTransitionName::not_equal(Self, Self) -> Bool
 pub fn ViewTransitionName::to_css(Self) -> String
 pub fn ViewTransitionName::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct WillChange {
   css : String
-} derive(Eq, @debug.Debug)
+}
 pub fn WillChange::equal(Self, Self) -> Bool
 pub fn WillChange::not_equal(Self, Self) -> Bool
 pub fn WillChange::to_css(Self) -> String
 pub fn WillChange::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum WillChangeFeature {
   ChangeScrollPosition
   ChangeContents
@@ -2394,7 +2520,7 @@ pub(all) enum WillChangeFeature {
   ChangeHeight
   ChangeLeft
   ChangeTop
-} derive(Eq, @debug.Debug)
+}
 pub fn WillChangeFeature::equal(Self, Self) -> Bool
 pub fn WillChangeFeature::not_equal(Self, Self) -> Bool
 pub fn WillChangeFeature::to_repr(Self) -> @debug.Repr

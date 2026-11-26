@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Debug)
 enum TrackKind {
   Fixed
   Flexible
@@ -7,7 +8,7 @@ enum TrackKind {
   FitContent
   Named
   Repeat(Bool, Bool)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend TrackKind with Eq::{equal, not_equal}

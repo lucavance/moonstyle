@@ -1,24 +1,27 @@
 ///|
 /// A structured authored value. Nodes are private; consumers can inspect its
 /// stable identity and variable uses without manufacturing untyped CSS.
+#derive(Eq, Debug)
 pub struct Expression {
   node : ValueNode
   category : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 enum ValueNode {
   Literal(String)
   Reference(VariableUse)
   Group(String, Array[ValueNode], String, String)
   Constrained(String, ValueNode)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct MathExpr[T] {
   expression : Expression
   marker : T?
-} derive(Eq, Debug)
+}
 
 ///|
 pub trait LengthMathDimension {}
@@ -49,10 +52,11 @@ pub extend ValueNode with Eq::{equal, not_equal}
 pub extend ValueNode with @debug.Debug::{to_repr}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ExpressionVariable {
   variable : VariableUse
   constraints : Array[String]
-} derive(Eq, Debug)
+}
 
 ///|
 fn literal_expression(css : String, category : String) -> Expression {

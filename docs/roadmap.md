@@ -7,7 +7,7 @@ concepts from implemented subsets. These milestones assign no release date.
 ## 0.2.0 delivered capabilities
 
 - Maintain a source-backed compatibility matrix and review relevant upstream
-  main fixes without changing the pinned 0.19.1 release oracle implicitly.
+  main fixes without changing the pinned 0.19.2 release oracle implicitly.
 - Add six reviewed CSS properties: isolation, vertical alignment, white-space,
   text wrapping, will-change hints and variable-font axes. Preserve ordered
   fallbacks, Clear, typed conditions and exact component contracts.

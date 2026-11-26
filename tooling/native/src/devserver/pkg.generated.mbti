@@ -1,16 +1,20 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "lampclaw/moonstyle-tooling/devserver"
 
-// Values
-pub async fn build(String, main_package? : String, out_dir? : String, development? : Bool) -> Json
+import {
+  "moonbitlang/core/json",
+}
 
-pub async fn debug_manifest(String, String) -> Json
+// Values
+pub async fn build(String, main_package? : String, out_dir? : String, development? : Bool) -> @json.Json
+
+pub async fn debug_manifest(String, String) -> @json.Json
 
 pub fn request_path(String) -> String?
 
 pub async fn serve(String, main_package? : String, port? : Int32, host? : String) -> Unit
 
-pub fn source_map(String, Json) -> Json raise
+pub fn source_map(String, @json.Json) -> @json.Json raise
 
 // Errors
 

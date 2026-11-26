@@ -88,22 +88,25 @@ pub fn unsafe_pseudo_element(String) -> Condition
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct AnimationName {
   keyframes : Keyframes
-} derive(Eq, @debug.Debug)
+}
 pub fn AnimationName::equal(Self, Self) -> Bool
 pub fn AnimationName::not_equal(Self, Self) -> Bool
 pub fn AnimationName::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum AttributeCase {
   DefaultCase
   Insensitive
   Sensitive
-} derive(Eq, @debug.Debug)
+}
 pub fn AttributeCase::equal(Self, Self) -> Bool
 pub fn AttributeCase::not_equal(Self, Self) -> Bool
 pub fn AttributeCase::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum AttributeOperator {
   Present
   Equals
@@ -112,21 +115,23 @@ pub(all) enum AttributeOperator {
   Prefix
   Suffix
   Substring
-} derive(Eq, @debug.Debug)
+}
 pub fn AttributeOperator::equal(Self, Self) -> Bool
 pub fn AttributeOperator::not_equal(Self, Self) -> Bool
 pub fn AttributeOperator::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct AttributeSelector {
   name : String
   operator : AttributeOperator
   value : String
   case_mode : AttributeCase
-} derive(Eq, @debug.Debug)
+}
 pub fn AttributeSelector::equal(Self, Self) -> Bool
 pub fn AttributeSelector::not_equal(Self, Self) -> Bool
 pub fn AttributeSelector::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Condition {
   Pseudo(PseudoClass)
   PseudoElement(PseudoElement)
@@ -139,54 +144,60 @@ pub(all) enum Condition {
   ContainerStyle(ContainerStyleCondition)
   Relational(SelectorMarkerRef, MarkerRelation)
   Layer(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn Condition::equal(Self, Self) -> Bool
 pub fn Condition::not_equal(Self, Self) -> Bool
 pub fn Condition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ContainerQuery {
   name : String?
   features : Array[MediaFeature]
-} derive(Eq, @debug.Debug)
+}
 pub fn ContainerQuery::equal(Self, Self) -> Bool
 pub fn ContainerQuery::not_equal(Self, Self) -> Bool
 pub fn ContainerQuery::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ContainerStyleCondition {
   StyleEquals(@values.VariableUse, String)
   StyleNot(ContainerStyleCondition)
   StyleAll(Array[ContainerStyleCondition])
   StyleAny(Array[ContainerStyleCondition])
-} derive(Eq, @debug.Debug)
+}
 pub fn ContainerStyleCondition::equal(Self, Self) -> Bool
 pub fn ContainerStyleCondition::not_equal(Self, Self) -> Bool
 pub fn ContainerStyleCondition::to_repr(Self) -> @debug.Repr
 pub fn ContainerStyleCondition::variables(Self) -> Array[@values.VariableUse]
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ContractProperty {
   name : String
   policy : ContractValuePolicy
-} derive(Eq, @debug.Debug)
+}
 pub fn ContractProperty::equal(Self, Self) -> Bool
 pub fn ContractProperty::not_equal(Self, Self) -> Bool
 pub fn ContractProperty::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ContractValuePolicy {
   AnySafe
   Exact(Array[String], Array[ContractVariable], Array[ContractVariable], Array[String])
-} derive(Eq, @debug.Debug)
+}
 pub fn ContractValuePolicy::equal(Self, Self) -> Bool
 pub fn ContractValuePolicy::not_equal(Self, Self) -> Bool
 pub fn ContractValuePolicy::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ContractVariable {
   variable : String
   category : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ContractVariable::equal(Self, Self) -> Bool
 pub fn ContractVariable::not_equal(Self, Self) -> Bool
 pub fn ContractVariable::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Declaration {
   property : String
   atomic_properties : Array[String]
@@ -196,12 +207,13 @@ pub(all) struct Declaration {
   conditions : Array[Condition]
   source : SourceSpan?
   keyframe_allowed : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn Declaration::equal(Self, Self) -> Bool
 pub fn Declaration::not_equal(Self, Self) -> Bool
 pub fn Declaration::to_repr(Self) -> @debug.Repr
 pub fn Declaration::with_source(Self, SourceSpan) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum DeclarationValueOrigin {
   LiteralOrigin(Array[String])
   TokenOrigin(ContractVariable)
@@ -212,21 +224,23 @@ pub(all) enum DeclarationValueOrigin {
   AnimationOrigin
   ClearOrigin
   UnsafeOrigin
-} derive(Eq, @debug.Debug)
+}
 pub fn DeclarationValueOrigin::equal(Self, Self) -> Bool
 pub fn DeclarationValueOrigin::not_equal(Self, Self) -> Bool
 pub fn DeclarationValueOrigin::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct DependencyRef {
   module_name : String
   semantic_digest : String
-} derive(Eq, @debug.Debug)
+}
 pub fn DependencyRef::equal(Self, Self) -> Bool
 pub fn DependencyRef::module_name(Self) -> String
 pub fn DependencyRef::not_equal(Self, Self) -> Bool
 pub fn DependencyRef::semantic_digest(Self) -> String
 pub fn DependencyRef::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct KeyframeDeclaration {
   expressions : Array[@values.Expression]
   property : String
@@ -235,117 +249,130 @@ pub(all) struct KeyframeDeclaration {
   dynamic : Bool
   keyframe_allowed : Bool
   source : SourceSpan?
-} derive(Eq, @debug.Debug)
+}
 pub fn KeyframeDeclaration::equal(Self, Self) -> Bool
 pub fn KeyframeDeclaration::not_equal(Self, Self) -> Bool
 pub fn KeyframeDeclaration::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct KeyframeFrame {
   step : KeyframeStep
   declarations : Array[KeyframeDeclaration]
-} derive(Eq, @debug.Debug)
+}
 pub fn KeyframeFrame::equal(Self, Self) -> Bool
 pub fn KeyframeFrame::not_equal(Self, Self) -> Bool
 pub fn KeyframeFrame::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum KeyframeStep {
   From
   To
   Percent(Int32)
-} derive(Eq, @debug.Debug)
+}
 pub fn KeyframeStep::equal(Self, Self) -> Bool
 pub fn KeyframeStep::not_equal(Self, Self) -> Bool
 pub fn KeyframeStep::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Keyframes {
   name_hint : String
   frames : Array[KeyframeFrame]
-} derive(Eq, @debug.Debug)
+}
 pub fn Keyframes::equal(Self, Self) -> Bool
 pub fn Keyframes::not_equal(Self, Self) -> Bool
 pub fn Keyframes::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MarkerDefinition {
   name : String
-} derive(Eq, @debug.Debug)
+}
 pub fn MarkerDefinition::equal(Self, Self) -> Bool
 pub fn MarkerDefinition::not_equal(Self, Self) -> Bool
 pub fn MarkerDefinition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MarkerRelation {
   MarkerAncestor
   MarkerDescendant
   MarkerSiblingBefore
   MarkerSiblingAfter
   MarkerAnySibling
-} derive(Eq, @debug.Debug)
+}
 pub fn MarkerRelation::equal(Self, Self) -> Bool
 pub fn MarkerRelation::not_equal(Self, Self) -> Bool
 pub fn MarkerRelation::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MediaFeature {
   name : String
   operator : MediaFeatureOperator
   value : String
-} derive(Eq, @debug.Debug)
+}
 pub fn MediaFeature::equal(Self, Self) -> Bool
 pub fn MediaFeature::not_equal(Self, Self) -> Bool
 pub fn MediaFeature::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MediaFeatureOperator {
   Min
   Max
   Equal
   LessThan
   GreaterThan
-} derive(Eq, @debug.Debug)
+}
 pub fn MediaFeatureOperator::equal(Self, Self) -> Bool
 pub fn MediaFeatureOperator::not_equal(Self, Self) -> Bool
 pub fn MediaFeatureOperator::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MediaQuery {
   negated : Bool
   media_type : MediaType?
   features : Array[MediaFeature]
-} derive(Eq, @debug.Debug)
+}
 pub fn MediaQuery::equal(Self, Self) -> Bool
 pub fn MediaQuery::not_equal(Self, Self) -> Bool
 pub fn MediaQuery::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MediaType {
   All
   Screen
   Print
   Speech
-} derive(Eq, @debug.Debug)
+}
 pub fn MediaType::equal(Self, Self) -> Bool
 pub fn MediaType::not_equal(Self, Self) -> Bool
 pub fn MediaType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Namespace {
   name : String
   declarations : Array[Declaration]
-} derive(Eq, @debug.Debug)
+}
 pub fn Namespace::equal(Self, Self) -> Bool
 pub fn Namespace::not_equal(Self, Self) -> Bool
 pub fn Namespace::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct PositionTryDefinition {
   name : String
   descriptors : Array[PositionTryDescriptor]
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionTryDefinition::equal(Self, Self) -> Bool
 pub fn PositionTryDefinition::not_equal(Self, Self) -> Bool
 pub fn PositionTryDefinition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct PositionTryDescriptor {
   name : String
   value : String
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionTryDescriptor::equal(Self, Self) -> Bool
 pub fn PositionTryDescriptor::not_equal(Self, Self) -> Bool
 pub fn PositionTryDescriptor::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PseudoClass {
   Hover
   Focus
@@ -381,11 +408,12 @@ pub(all) enum PseudoClass {
   Not(Array[SelectorState])
   Where(Array[SelectorState])
   MatchAttribute(AttributeSelector)
-} derive(Eq, @debug.Debug)
+}
 pub fn PseudoClass::equal(Self, Self) -> Bool
 pub fn PseudoClass::not_equal(Self, Self) -> Bool
 pub fn PseudoClass::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PseudoElement {
   Before
   After
@@ -396,56 +424,62 @@ pub(all) enum PseudoElement {
   FirstLine
   Backdrop
   FileSelectorButton
-} derive(Eq, @debug.Debug)
+}
 pub fn PseudoElement::equal(Self, Self) -> Bool
 pub fn PseudoElement::not_equal(Self, Self) -> Bool
 pub fn PseudoElement::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Recipe {
   name : String
   base : Array[String]
   variants : Array[RecipeVariantAxis]
   compounds : Array[RecipeCompound]
   contract : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn Recipe::equal(Self, Self) -> Bool
 pub fn Recipe::not_equal(Self, Self) -> Bool
 pub fn Recipe::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct RecipeCompound {
   matches : Array[RecipeVariantMatch]
   rules : Array[String]
-} derive(Eq, @debug.Debug)
+}
 pub fn RecipeCompound::equal(Self, Self) -> Bool
 pub fn RecipeCompound::not_equal(Self, Self) -> Bool
 pub fn RecipeCompound::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct RecipeVariantAxis {
   name : String
   choices : Array[RecipeVariantChoice]
   default_value : String?
   boolean : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn RecipeVariantAxis::equal(Self, Self) -> Bool
 pub fn RecipeVariantAxis::not_equal(Self, Self) -> Bool
 pub fn RecipeVariantAxis::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct RecipeVariantChoice {
   value : String
   rules : Array[String]
-} derive(Eq, @debug.Debug)
+}
 pub fn RecipeVariantChoice::equal(Self, Self) -> Bool
 pub fn RecipeVariantChoice::not_equal(Self, Self) -> Bool
 pub fn RecipeVariantChoice::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct RecipeVariantMatch {
   axis : String
   value : String
-} derive(Eq, @debug.Debug)
+}
 pub fn RecipeVariantMatch::equal(Self, Self) -> Bool
 pub fn RecipeVariantMatch::not_equal(Self, Self) -> Bool
 pub fn RecipeVariantMatch::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Registry {
   module_name : String
   styles : Array[StyleSet]
@@ -457,31 +491,34 @@ pub(all) struct Registry {
   position_tries : Array[PositionTryDefinition]
   view_transition_classes : Array[ViewTransitionClassDefinition]
   direct_dependencies : Array[DependencyRef]
-} derive(Eq, @debug.Debug)
+}
 pub fn Registry::equal(Self, Self) -> Bool
 pub fn Registry::not_equal(Self, Self) -> Bool
 pub fn Registry::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SelectorMarkerRef {
   module_name : String
   name : String
   class_name : String
   states : Array[SelectorState]
-} derive(Eq, @debug.Debug)
+}
 pub fn SelectorMarkerRef::equal(Self, Self) -> Bool
 pub fn SelectorMarkerRef::not_equal(Self, Self) -> Bool
 pub fn SelectorMarkerRef::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SelectorState {
   SelectorPseudo(PseudoClass)
   SelectorAttribute(String)
   SelectorAttributeEquals(String, String)
   SelectorAttributeMatch(AttributeSelector)
-} derive(Eq, @debug.Debug)
+}
 pub fn SelectorState::equal(Self, Self) -> Bool
 pub fn SelectorState::not_equal(Self, Self) -> Bool
 pub fn SelectorState::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SourceSpan {
   file : String
   line : Int32
@@ -489,27 +526,30 @@ pub(all) struct SourceSpan {
   end_line : Int32
   end_column : Int32
   symbol : String
-} derive(Eq, @debug.Debug)
+}
 pub fn SourceSpan::equal(Self, Self) -> Bool
 pub fn SourceSpan::not_equal(Self, Self) -> Bool
 pub fn SourceSpan::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct StyleContract {
   name : String
   properties : Array[ContractProperty]
-} derive(Eq, @debug.Debug)
+}
 pub fn StyleContract::equal(Self, Self) -> Bool
 pub fn StyleContract::not_equal(Self, Self) -> Bool
 pub fn StyleContract::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct StyleSet {
   export_name : String
   namespaces : Array[Namespace]
-} derive(Eq, @debug.Debug)
+}
 pub fn StyleSet::equal(Self, Self) -> Bool
 pub fn StyleSet::not_equal(Self, Self) -> Bool
 pub fn StyleSet::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum StyleValue {
   Text(String)
   Fallbacks(Array[String])
@@ -519,51 +559,56 @@ pub(all) enum StyleValue {
   Animation(AnimationName)
   AnimationList(Array[AnimationName?])
   Clear
-} derive(Eq, @debug.Debug)
+}
 pub fn StyleValue::animations(Self) -> Array[AnimationName]
 pub fn StyleValue::equal(Self, Self) -> Bool
 pub fn StyleValue::not_equal(Self, Self) -> Bool
 pub fn StyleValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SupportsCondition {
   Declaration(String, String)
   Not(SupportsCondition)
   All(Array[SupportsCondition])
   Any(Array[SupportsCondition])
-} derive(Eq, @debug.Debug)
+}
 pub fn SupportsCondition::equal(Self, Self) -> Bool
 pub fn SupportsCondition::not_equal(Self, Self) -> Bool
 pub fn SupportsCondition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Theme {
   name : String
   base : VariableSet
   overrides : Array[@values.VarOverride]
-} derive(Eq, @debug.Debug)
+}
 pub fn Theme::equal(Self, Self) -> Bool
 pub fn Theme::not_equal(Self, Self) -> Bool
 pub fn Theme::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct VariableSet {
   scope : String
   definitions : Array[@values.VarDefinition]
-} derive(Eq, @debug.Debug)
+}
 pub fn VariableSet::equal(Self, Self) -> Bool
 pub fn VariableSet::not_equal(Self, Self) -> Bool
 pub fn VariableSet::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ViewTransitionClassDefinition {
   name : String
   styles : Array[ViewTransitionStyle]
-} derive(Eq, @debug.Debug)
+}
 pub fn ViewTransitionClassDefinition::equal(Self, Self) -> Bool
 pub fn ViewTransitionClassDefinition::not_equal(Self, Self) -> Bool
 pub fn ViewTransitionClassDefinition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ViewTransitionStyle {
   group : String
   declarations : Array[Declaration]
-} derive(Eq, @debug.Debug)
+}
 pub fn ViewTransitionStyle::equal(Self, Self) -> Bool
 pub fn ViewTransitionStyle::not_equal(Self, Self) -> Bool
 pub fn ViewTransitionStyle::to_repr(Self) -> @debug.Repr

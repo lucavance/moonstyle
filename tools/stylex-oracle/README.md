@@ -7,12 +7,12 @@ the oracle graph; `verification/` has the other isolated Node lockfile.
 Vite+'s extended test graph may include Babel runtime and diagnostic helpers;
 the compiler and StyleX packages belong to this isolated package.
 
-The package pins Babel core 8.0.9 and `@stylexjs/babel-plugin`,
-`@stylexjs/shared`, and `@stylexjs/stylex` 0.19.1. It uses the repository's
+The package pins Babel core 8.1.3 and `@stylexjs/babel-plugin`,
+`@stylexjs/shared`, and `@stylexjs/stylex` 0.19.2. It uses the repository's
 [pinned Bun and Node environment](../../toolchain.json). The current profile is
-`stylex-0.19.1-application-order+font-aliases-v1` with semantic-lock schema v4.
-The release contract records the published tag `0.19.1` and source commit
-`1fcb9a51cbecad2c82255e0f4b45cc072fa1a95a`. It checks the package manifest,
+`stylex-0.19.2-application-order+font-aliases-v1` with semantic-lock schema v4.
+The release contract records the published tag `0.19.2` and source commit
+`d7e6174c5384c64b87bc5fde1f57eedd7c11c5aa`. It checks the package manifest,
 installed versions, frozen lockfile identities and integrity hashes, and the
 committed semantic profile and digests before live tests run. The commit is
 recorded provenance; validation uses the frozen package graph without requiring

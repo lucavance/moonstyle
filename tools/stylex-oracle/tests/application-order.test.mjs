@@ -90,7 +90,7 @@ function compileMoonBitOracle() {
   );
 }
 
-describe('StyleX 0.19.1 application-order oracle and local font alias policy', () => {
+describe('StyleX 0.19.2 application-order oracle and local font alias policy', () => {
   test('refresh reproduces the committed semantic lock and generated native table', async () => {
     const generated = await generateApplicationOrder({ write: false });
     expect(generated).toEqual(lock);

@@ -16,11 +16,11 @@ import {
   "mizchi/js_web@0.13.1",
   "mizchi/npm_typed@0.1.18",
   "mizchi/signals@0.6.6",
-  "moonbit-community/prettyprinter@0.4.11",
-  "moonbitlang/lexer@0.4.4",
-  "moonbitlang/moon_config@0.4.5",
-  "moonbitlang/parser@0.4.6",
-  "moonbitlang/regexp@0.3.6",
+  "moonbit-community/prettyprinter@0.4.12",
+  "moonbitlang/lexer@0.4.5",
+  "moonbitlang/moon_config@0.4.6",
+  "moonbitlang/parser@0.4.9",
+  "moonbitlang/regexp@0.3.7",
 }
 
 preferred_target = "js"

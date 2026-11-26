@@ -83,7 +83,7 @@ consumes a committed, content-addressed standards snapshot and reviewed grammar
 policies. The isolated css-tree exporter refreshes that snapshot explicitly;
 ordinary generation needs no Node installation. See [data sources](data-sources.md).
 
-Application-order lock schema v4 freezes StyleX 0.19.1 observations and the
+Application-order lock schema v4 freezes StyleX 0.19.2 observations and the
 separate local `font-aliases-v1` extension. Native generation validates and
 renders this lock without executing Babel. Live oracle refresh and differential
 tests run only in the separate extended graph; see [application order](application-order-semantics.md).

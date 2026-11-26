@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Debug)
 pub(all) struct CompiledBundle {
   schema_version : Int32
   module_name : String
@@ -8,7 +9,7 @@ pub(all) struct CompiledBundle {
   mappings_manifest : String
   manifest : String
   diagnostics : Array[@core.Diagnostic]
-} derive(Eq, Debug)
+}
 
 ///|
 priv struct MappingContract {
@@ -303,7 +304,7 @@ pub fn migrate_v2(input : String) -> Result[String, Array[@core.Diagnostic]] {
         "namespaces": namespaces,
         "rules": rules,
         ..
-      }
+      },
     ) if version == 2.0 => {
       let semantic_manifest : Json = {
         "schemaVersion": 3,

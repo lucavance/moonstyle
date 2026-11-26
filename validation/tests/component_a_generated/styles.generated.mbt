@@ -109,4 +109,4 @@ pub let badge : BadgeStyle = BadgeStyle::{ compiled: @runtime.compiled_v5(
 ) }
 
 ///|
-pub let bundle_ref : @moonstyle.DependencyRef = @moonstyle.dependency_ref("fixture/component-a", "sha256:965fd081fac3ca2994ad3e7e3fc4aaeaf3b5337a12ae8b273c9c76ad6de15339")
+pub let bundle_ref : @moonstyle.DependencyRef = @moonstyle.dependency_ref("fixture/component-a", "sha256:9121e01c234ed3958b95c935eb766f8c87d4cf2d7174ca4345eff721c179ff53")

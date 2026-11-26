@@ -12,8 +12,8 @@ description = "MoonStyle — Typed atomic CSS for MoonBit."
 
 import {
   "moonbit-community/rabbita@0.17.0",
-  "moonbitlang/moonback@0.8.9",
-  "moonbitlang/x@0.5.6",
+  "moonbitlang/moonback@0.8.11",
+  "moonbitlang/x@0.5.9",
 }
 
 preferred_target = "js"

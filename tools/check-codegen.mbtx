@@ -1,5 +1,5 @@
 ----
-import { "moonbitlang/async@0.22.5", "moonbitlang/async@0.22.5/fs", "moonbitlang/async@0.22.5/shell", "moonbitlang/core/json" }
+import { "moonbitlang/async@0.22.10", "moonbitlang/async@0.22.10/fs", "moonbitlang/async@0.22.10/shell", "moonbitlang/core/json" }
 ----
 async fn main {
   let temporary = @fs.tmpdir(prefix="moonstyle-codegen-rejection-")
@@ -19,7 +19,7 @@ async fn main {
   let snapshot = @fs.read_file(temporary + "/tools/data/css-inputs.json").text()
   @fs.write_file(temporary + "/tools/data/css-inputs.json", snapshot.replace_all(old="\"schemaVersion\": 1", new="\"schemaVersion\": 2"))
   run()
-  @fs.write_file(temporary + "/tools/data/css-inputs.json", snapshot.replace_all(old="8.7.8", new="8.7.9"))
+  @fs.write_file(temporary + "/tools/data/css-inputs.json", snapshot.replace_all(old="8.7.10", new="8.7.11"))
   run()
   @fs.write_file(temporary + "/tools/data/css-inputs.json", snapshot)
   let api = @fs.read_file(temporary + "/src/properties/property-api.json").text()

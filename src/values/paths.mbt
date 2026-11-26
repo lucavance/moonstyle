@@ -154,10 +154,11 @@ pub fn PathData::to_string(self : PathData) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum FillRule {
   Nonzero
   Evenodd
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend FillRule with Eq::{equal, not_equal}
@@ -174,6 +175,7 @@ fn FillRule::css(self : FillRule) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum GeometryBox {
   BorderBox
   PaddingBox
@@ -182,7 +184,7 @@ pub(all) enum GeometryBox {
   FillBox
   StrokeBox
   ViewBox
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend GeometryBox with Eq::{equal, not_equal}

@@ -1,9 +1,10 @@
 ///|
 /// Explicit CSS registration metadata. Unregistered variables retain ordinary
 /// custom-property inheritance and substitution behavior.
+#derive(Eq, Debug)
 pub(all) struct PropertyRegistration {
   inherits : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 /// Value categories supported by the reviewed @property registration API.

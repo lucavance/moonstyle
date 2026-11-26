@@ -1,17 +1,17 @@
 {
-  "digest": "sha256:6a433b2283f24fd856d5b9c3a5d9b9c6260042dc63ffe323a0b6ee19b7980786",
+  "digest": "sha256:03e284cd3975cf46570aa2d2350f6d7960e9cf4a68d4178fc72ab300e1f60009",
   "payload": {
     "schemaVersion": 1,
     "sources": {
       "@webref/css": {
-        "version": "8.7.8",
+        "version": "8.7.10",
         "license": "MIT",
-        "digest": "sha256:30cb8daa786d6c27a1f74c5d413311c785ee0eec1dd34c65e8a4e6681c86baca"
+        "digest": "sha256:f9461c26f87a064fbadb00e9bf4be8be20d97c652d5e63cb70ac9d39f6d155b4"
       },
       "@mdn/browser-compat-data": {
-        "version": "8.1.7",
+        "version": "8.1.10",
         "license": "CC0-1.0",
-        "digest": "sha256:176cb1ea97c70f2ab8271e65f50643426932d9495e488b7e64925c8febe980f9"
+        "digest": "sha256:3a3c921203de46636dea075d95616bee650463c0b3e1184df0c4e3b6d2c8cc27"
       },
       "css-tree": {
         "version": "3.2.1",
@@ -3161,7 +3161,7 @@
         "appliesTo": "all elements",
         "inherited": "yes",
         "percentages": "N/A",
-        "computedValue": "an RGBA color",
+        "computedValue": "computed color",
         "canonicalOrder": "per grammar",
         "animationType": "by computed value type",
         "media": "visual",
@@ -3341,7 +3341,7 @@
         "appliesTo": "all elements",
         "inherited": "yes",
         "percentages": "N/A",
-        "computedValue": "an RGBA color",
+        "computedValue": "computed color",
         "canonicalOrder": "per grammar",
         "animationType": "by computed value type",
         "media": "visual",
@@ -8928,7 +8928,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -9343,7 +9347,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -9939,7 +9947,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -11482,7 +11494,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -11897,7 +11913,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -12438,7 +12458,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -13092,7 +13116,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -13885,7 +13913,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -15861,7 +15893,7 @@
           "color-interpolation",
           "colorInterpolation"
         ],
-        "syntax": "auto | sRGB | linearRGB",
+        "syntax": "auto | sRGB | linearRGB | <color-interpolation-method>",
         "extended": [],
         "ast": {
           "combinator": "|",
@@ -15879,6 +15911,11 @@
             {
               "name": "linearRGB",
               "type": "Keyword"
+            },
+            {
+              "name": "color-interpolation-method",
+              "opts": null,
+              "type": "Type"
             }
           ],
           "type": "Group"
@@ -17137,7 +17174,7 @@
         "name": "column-rule-visibility-items",
         "href": "https://drafts.csswg.org/css-gaps-1/#propdef-column-rule-visibility-items",
         "initial": "normal",
-        "appliesTo": "grid containers and multicol containers",
+        "appliesTo": "grid containers, multicol containers, and grid lanes containers",
         "inherited": "no",
         "percentages": "n/a",
         "computedValue": "as specified",
@@ -18843,7 +18880,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -18963,7 +19000,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -19132,7 +19169,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -19244,7 +19281,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -19307,7 +19344,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -19419,7 +19456,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -19531,7 +19568,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -19651,7 +19688,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -19771,7 +19808,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -19891,7 +19928,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -20011,7 +20048,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -20076,7 +20113,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -20188,7 +20225,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -20300,7 +20337,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -20469,7 +20506,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -20581,7 +20618,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -20644,7 +20681,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -30184,7 +30221,7 @@
       },
       {
         "name": "interpolate-size",
-        "href": "https://drafts.csswg.org/css-values-5/#propdef-interpolate-size",
+        "href": "https://drafts.csswg.org/css-sizing-4/#propdef-interpolate-size",
         "initial": "numeric-only",
         "appliesTo": "all elements",
         "inherited": "yes",
@@ -30936,7 +30973,7 @@
           "block-ellipsis",
           "continue"
         ],
-        "syntax": "none | [<'max-lines'> || <'block-ellipsis'>] -webkit-legacy?",
+        "syntax": "none | [<integer [1,∞]> || auto || <'block-ellipsis'>] -webkit-legacy?",
         "extended": [],
         "ast": {
           "combinator": "|",
@@ -30958,8 +30995,17 @@
                   "explicit": true,
                   "terms": [
                     {
-                      "name": "max-lines",
-                      "type": "Property"
+                      "name": "integer",
+                      "opts": {
+                        "max": null,
+                        "min": 1,
+                        "type": "Range"
+                      },
+                      "type": "Type"
+                    },
+                    {
+                      "name": "auto",
+                      "type": "Keyword"
                     },
                     {
                       "name": "block-ellipsis",
@@ -31004,6 +31050,7 @@
           "1px solid #000": false,
           "1px thin": false,
           "1s": false,
+          "auto": false,
           "none": true,
           "red": false,
           "solid": false,
@@ -34284,17 +34331,13 @@
           "max-lines",
           "maxLines"
         ],
-        "syntax": "auto || <integer [1,∞]>",
+        "syntax": "<integer [1,∞]> || auto",
         "extended": [],
         "ast": {
           "combinator": "||",
           "disallowEmpty": false,
           "explicit": false,
           "terms": [
-            {
-              "name": "auto",
-              "type": "Keyword"
-            },
             {
               "name": "integer",
               "opts": {
@@ -34303,6 +34346,10 @@
                 "type": "Range"
               },
               "type": "Type"
+            },
+            {
+              "name": "auto",
+              "type": "Keyword"
             }
           ],
           "type": "Group"
@@ -35477,7 +35524,7 @@
         },
         "status": {
           "deprecated": false,
-          "experimental": true,
+          "experimental": false,
           "standard_track": true
         },
         "matches": {
@@ -36255,17 +36302,17 @@
         "appliesTo": "all elements",
         "inherited": "no",
         "percentages": "N/A",
-        "computedValue": "absolute length",
+        "computedValue": "absolute length or inset keyword.",
         "canonicalOrder": "per grammar",
         "animationType": "by computed value",
         "styleDeclaration": [
           "outline-offset",
           "outlineOffset"
         ],
-        "syntax": "<length>",
+        "syntax": "<length> | inset",
         "extended": [],
         "ast": {
-          "combinator": " ",
+          "combinator": "|",
           "disallowEmpty": false,
           "explicit": false,
           "terms": [
@@ -36273,6 +36320,10 @@
               "name": "length",
               "opts": null,
               "type": "Type"
+            },
+            {
+              "name": "inset",
+              "type": "Keyword"
             }
           ],
           "type": "Group"
@@ -36296,6 +36347,7 @@
           "1px solid #000": false,
           "1px thin": false,
           "1s": false,
+          "inset": false,
           "red": false,
           "solid": false,
           "solid dotted": false,
@@ -40481,7 +40533,7 @@
         "styleDeclaration": [
           "quotes"
         ],
-        "syntax": "auto | none | bikeshed-this | [ <string> <string> ]+",
+        "syntax": "auto | none | [ <string> <string> ]+",
         "extended": [],
         "ast": {
           "combinator": "|",
@@ -40494,10 +40546,6 @@
             },
             {
               "name": "none",
-              "type": "Keyword"
-            },
-            {
-              "name": "bikeshed-this",
               "type": "Keyword"
             },
             {
@@ -40547,7 +40595,6 @@
           "1px thin": false,
           "1s": false,
           "auto": true,
-          "bikeshed-this": false,
           "none": true,
           "red": false,
           "solid": false,
@@ -40568,7 +40615,7 @@
         "styleDeclaration": [
           "r"
         ],
-        "syntax": "<length-percentage>",
+        "syntax": "<length-percentage [0,∞]>",
         "extended": [],
         "ast": {
           "combinator": " ",
@@ -40577,7 +40624,11 @@
           "terms": [
             {
               "name": "length-percentage",
-              "opts": null,
+              "opts": {
+                "max": null,
+                "min": 0,
+                "type": "Range"
+              },
               "type": "Type"
             }
           ],
@@ -42154,7 +42205,7 @@
         "name": "row-rule-visibility-items",
         "href": "https://drafts.csswg.org/css-gaps-1/#propdef-row-rule-visibility-items",
         "initial": "normal",
-        "appliesTo": "grid containers and multicol containers",
+        "appliesTo": "grid containers, multicol containers, and grid lanes containers",
         "inherited": "no",
         "percentages": "n/a",
         "computedValue": "as specified",
@@ -42793,7 +42844,8 @@
           "ruleInsetCap"
         ],
         "longhands": [
-          "column-rule-inset-cap"
+          "column-rule-inset-cap",
+          "row-rule-inset-cap"
         ],
         "syntax": "<'column-rule-inset-cap'>",
         "extended": [],
@@ -42906,7 +42958,8 @@
           "ruleInsetJunction"
         ],
         "longhands": [
-          "column-rule-inset-junction"
+          "column-rule-inset-junction",
+          "row-rule-inset-junction"
         ],
         "syntax": "<'column-rule-inset-junction'>",
         "extended": [],
@@ -43135,7 +43188,8 @@
           "ruleVisibilityItems"
         ],
         "longhands": [
-          "column-rule-visibility-items"
+          "column-rule-visibility-items",
+          "row-rule-visibility-items"
         ],
         "syntax": "<'column-rule-visibility-items'>",
         "extended": [],
@@ -43246,7 +43300,7 @@
         "styleDeclaration": [
           "rx"
         ],
-        "syntax": "<length-percentage> | auto",
+        "syntax": "<length-percentage [0,∞]> | auto",
         "extended": [],
         "ast": {
           "combinator": "|",
@@ -43255,7 +43309,11 @@
           "terms": [
             {
               "name": "length-percentage",
-              "opts": null,
+              "opts": {
+                "max": null,
+                "min": 0,
+                "type": "Range"
+              },
               "type": "Type"
             },
             {
@@ -43304,7 +43362,7 @@
         "styleDeclaration": [
           "ry"
         ],
-        "syntax": "<length-percentage> | auto",
+        "syntax": "<length-percentage [0,∞]> | auto",
         "extended": [],
         "ast": {
           "combinator": "|",
@@ -43313,7 +43371,11 @@
           "terms": [
             {
               "name": "length-percentage",
-              "opts": null,
+              "opts": {
+                "max": null,
+                "min": 0,
+                "type": "Range"
+              },
               "type": "Type"
             },
             {
@@ -48814,6 +48876,60 @@
         }
       },
       {
+        "name": "text-autospace-size",
+        "href": "https://drafts.csswg.org/css-text-4/#propdef-text-autospace-size",
+        "initial": "0.125",
+        "appliesTo": "text",
+        "inherited": "yes",
+        "percentages": "N/A",
+        "computedValue": "the specified number",
+        "canonicalOrder": "per grammar",
+        "animationType": "by computed value type",
+        "styleDeclaration": [
+          "text-autospace-size",
+          "textAutospaceSize"
+        ],
+        "syntax": "<number [0,∞]>",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "number",
+              "opts": {
+                "max": null,
+                "min": 0,
+                "type": "Range"
+              },
+              "type": "Type"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
         "name": "text-box",
         "href": "https://drafts.csswg.org/css-inline-3/#propdef-text-box",
         "initial": "normal",
@@ -51051,7 +51167,7 @@
         "appliesTo": "text",
         "inherited": "yes",
         "percentages": "N/A",
-        "computedValue": "specified keyword(s)",
+        "computedValue": "the keyword auto, the keyword trim-all, or three keywords, one per controlled position (start, adjacent, end)",
         "canonicalOrder": "per grammar",
         "animationType": "discrete",
         "styleDeclaration": [
@@ -59857,7 +59973,7 @@
       },
       {
         "name": "calc-size-basis",
-        "href": "https://drafts.csswg.org/css-values-5/#typedef-calc-size-basis",
+        "href": "https://drafts.csswg.org/css-sizing-4/#typedef-calc-size-basis",
         "syntax": "[ <size-keyword> | <calc-sum> | <calc-size()> | any ]",
         "extended": [],
         "ast": {
@@ -61506,6 +61622,31 @@
         }
       },
       {
+        "name": "container-query-list",
+        "href": "https://drafts.csswg.org/css-conditional-5/#typedef-container-query-list",
+        "syntax": "<container-condition>#",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "comma": true,
+              "max": 0,
+              "min": 1,
+              "term": {
+                "name": "container-condition",
+                "opts": null,
+                "type": "Type"
+              },
+              "type": "Multiplier"
+            }
+          ],
+          "type": "Group"
+        }
+      },
+      {
         "name": "content-distribution",
         "href": "https://drafts.csswg.org/css-align-3/#typedef-content-distribution",
         "syntax": "space-between | space-around | space-evenly | stretch",
@@ -62572,53 +62713,14 @@
       },
       {
         "name": "dasharray",
+        "prose": "<dasharray>",
         "href": "https://w3c.github.io/svgwg/svg2-draft/painting.html#DataTypeDasharray",
-        "syntax": "[ [ <length-percentage> | <number> ]+ ]#",
         "extended": [],
         "ast": {
           "combinator": " ",
           "disallowEmpty": false,
           "explicit": false,
-          "terms": [
-            {
-              "comma": true,
-              "max": 0,
-              "min": 1,
-              "term": {
-                "combinator": " ",
-                "disallowEmpty": false,
-                "explicit": true,
-                "terms": [
-                  {
-                    "comma": false,
-                    "max": 0,
-                    "min": 1,
-                    "term": {
-                      "combinator": "|",
-                      "disallowEmpty": false,
-                      "explicit": true,
-                      "terms": [
-                        {
-                          "name": "length-percentage",
-                          "opts": null,
-                          "type": "Type"
-                        },
-                        {
-                          "name": "number",
-                          "opts": null,
-                          "type": "Type"
-                        }
-                      ],
-                      "type": "Group"
-                    },
-                    "type": "Multiplier"
-                  }
-                ],
-                "type": "Group"
-              },
-              "type": "Multiplier"
-            }
-          ],
+          "terms": [],
           "type": "Group"
         }
       },
@@ -62738,7 +62840,7 @@
       {
         "name": "default-value",
         "href": "https://drafts.csswg.org/css-mixins-1/#typedef-default-value",
-        "syntax": "<declaration-value>",
+        "syntax": "<declaration-value>?",
         "extended": [],
         "ast": {
           "combinator": " ",
@@ -62746,9 +62848,15 @@
           "explicit": false,
           "terms": [
             {
-              "name": "declaration-value",
-              "opts": null,
-              "type": "Type"
+              "comma": false,
+              "max": 1,
+              "min": 0,
+              "term": {
+                "name": "declaration-value",
+                "opts": null,
+                "type": "Type"
+              },
+              "type": "Multiplier"
             }
           ],
           "type": "Group"
@@ -67650,20 +67758,14 @@
       },
       {
         "name": "marker-ref",
+        "prose": "<marker-ref>",
         "href": "https://w3c.github.io/svgwg/svg2-draft/painting.html#DataTypeMarkerRef",
-        "syntax": "<url>",
         "extended": [],
         "ast": {
           "combinator": " ",
           "disallowEmpty": false,
           "explicit": false,
-          "terms": [
-            {
-              "name": "url",
-              "opts": null,
-              "type": "Type"
-            }
-          ],
+          "terms": [],
           "type": "Group"
         }
       },
@@ -75426,7 +75528,7 @@
         ],
         "name": "size-keyword",
         "prose": "Indicates that the calc-size() is basing its size off of the specified keyword. Represents any sizing keywords allowed in the context where the function is used. For example, in width, it matches auto, min-content, stretch, etc. Also allows any related sizing functions, like the fit-content() function in width/etc., which is a variation of the fit-content keyword. For all purposes other than actually resolving the size, the calc-size() acts like this keyword. The calc-size calculation will use the corresponding size as the value of its size keyword.",
-        "href": "https://drafts.csswg.org/css-values-5/#typedef-calc-size-size-keyword",
+        "href": "https://drafts.csswg.org/css-sizing-4/#typedef-calc-size-size-keyword",
         "extended": [],
         "ast": {
           "combinator": " ",
@@ -75690,7 +75792,7 @@
       {
         "name": "spacing-trim",
         "href": "https://drafts.csswg.org/css-text-4/#typedef-spacing-trim",
-        "syntax": "space-all | normal | space-first | trim-start | trim-both | trim-all",
+        "syntax": "[ trim-start | space-start | space-first ] || [ trim-adjacent | space-adjacent ] || [ trim-end | space-end | allow-end ] | trim-both | space-all | trim-all",
         "extended": [],
         "ast": {
           "combinator": "|",
@@ -75698,23 +75800,75 @@
           "explicit": false,
           "terms": [
             {
-              "name": "space-all",
-              "type": "Keyword"
-            },
-            {
-              "name": "normal",
-              "type": "Keyword"
-            },
-            {
-              "name": "space-first",
-              "type": "Keyword"
-            },
-            {
-              "name": "trim-start",
-              "type": "Keyword"
+              "combinator": "||",
+              "disallowEmpty": false,
+              "explicit": false,
+              "terms": [
+                {
+                  "combinator": "|",
+                  "disallowEmpty": false,
+                  "explicit": true,
+                  "terms": [
+                    {
+                      "name": "trim-start",
+                      "type": "Keyword"
+                    },
+                    {
+                      "name": "space-start",
+                      "type": "Keyword"
+                    },
+                    {
+                      "name": "space-first",
+                      "type": "Keyword"
+                    }
+                  ],
+                  "type": "Group"
+                },
+                {
+                  "combinator": "|",
+                  "disallowEmpty": false,
+                  "explicit": true,
+                  "terms": [
+                    {
+                      "name": "trim-adjacent",
+                      "type": "Keyword"
+                    },
+                    {
+                      "name": "space-adjacent",
+                      "type": "Keyword"
+                    }
+                  ],
+                  "type": "Group"
+                },
+                {
+                  "combinator": "|",
+                  "disallowEmpty": false,
+                  "explicit": true,
+                  "terms": [
+                    {
+                      "name": "trim-end",
+                      "type": "Keyword"
+                    },
+                    {
+                      "name": "space-end",
+                      "type": "Keyword"
+                    },
+                    {
+                      "name": "allow-end",
+                      "type": "Keyword"
+                    }
+                  ],
+                  "type": "Group"
+                }
+              ],
+              "type": "Group"
             },
             {
               "name": "trim-both",
+              "type": "Keyword"
+            },
+            {
+              "name": "space-all",
               "type": "Keyword"
             },
             {
@@ -79351,7 +79505,7 @@
       {
         "name": "calc-size()",
         "prose": "The calc-size() function allows math and transition/animation to be performed on these sizes in a safe, well-defined way. Its syntax is as follows:",
-        "href": "https://drafts.csswg.org/css-values-5/#funcdef-calc-size",
+        "href": "https://drafts.csswg.org/css-sizing-4/#funcdef-calc-size",
         "syntax": "calc-size( <calc-size-basis>, <calc-sum> )",
         "extended": [],
         "ast": {
@@ -83663,7 +83817,7 @@
         "name": "param()",
         "prose": "All three methods of setting link parameters share the same syntax for defining a parameter, using the param() function:",
         "href": "https://drafts.csswg.org/css-link-params-1/#funcdef-param",
-        "syntax": "param( <param-spec> , <declaration-value>? )",
+        "syntax": "param( <param-spec> [ ':' <declaration-value>? ]? )",
         "extended": [],
         "ast": {
           "combinator": " ",
@@ -83680,16 +83834,31 @@
               "type": "Type"
             },
             {
-              "type": "Comma"
-            },
-            {
               "comma": false,
               "max": 1,
               "min": 0,
               "term": {
-                "name": "declaration-value",
-                "opts": null,
-                "type": "Type"
+                "combinator": " ",
+                "disallowEmpty": false,
+                "explicit": true,
+                "terms": [
+                  {
+                    "type": "String",
+                    "value": "':'"
+                  },
+                  {
+                    "comma": false,
+                    "max": 1,
+                    "min": 0,
+                    "term": {
+                      "name": "declaration-value",
+                      "opts": null,
+                      "type": "Type"
+                    },
+                    "type": "Multiplier"
+                  }
+                ],
+                "type": "Group"
               },
               "type": "Multiplier"
             },

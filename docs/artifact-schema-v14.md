@@ -34,7 +34,7 @@ The complete top-level field set, in encoder order, is:
   "mappingsPackage": "example/app/generated",
   "semanticDigest": "sha256:<lowercase-hex>",
   "semantics": {
-    "profile": "stylex-0.19.1-application-order+font-aliases-v1",
+    "profile": "stylex-0.19.2-application-order+font-aliases-v1",
     "digest": "sha256:<current-lock-digest>"
   },
   "directDependencies": [],

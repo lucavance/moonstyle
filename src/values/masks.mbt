@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum MaskBox {
   MaskBorderBox
   MaskPaddingBox
@@ -6,7 +7,7 @@ pub(all) enum MaskBox {
   MaskFillBox
   MaskStrokeBox
   MaskViewBox
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MaskBox with Eq::{equal, not_equal}
@@ -27,10 +28,11 @@ pub fn MaskBox::to_css(self : MaskBox) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum MaskClip {
   ClipBox(MaskBox)
   NoClip
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MaskClip with Eq::{equal, not_equal}
@@ -47,11 +49,12 @@ pub fn MaskClip::to_css(self : MaskClip) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum MaskMode {
   MatchSource
   Alpha
   Luminance
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MaskMode with Eq::{equal, not_equal}
@@ -69,12 +72,13 @@ pub fn MaskMode::to_css(self : MaskMode) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum MaskComposite {
   MaskAdd
   MaskSubtract
   MaskIntersect
   MaskExclude
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MaskComposite with Eq::{equal, not_equal}

@@ -1,20 +1,24 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "lampclaw/moonstyle-tooling/benchmark"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
 pub async fn audit(String) -> Unit
 
-pub fn budget(String, Json) -> Json raise
+pub fn budget(String, @json.Json) -> @json.Json raise
 
 pub async fn dx(String) -> Unit
 
-pub fn dx_budget(Double, Double, Double, Double, Double, Bool) -> Json
+pub fn dx_budget(Double, Double, Double, Double, Double, Bool) -> @json.Json
 
 pub async fn measure(String, String?) -> Unit
 
-pub fn paired(Array[Double], Array[Double]) -> Json raise
+pub fn paired(Array[Double], Array[Double]) -> @json.Json raise
 
-pub fn summary(Array[Double]) -> Json raise
+pub fn summary(Array[Double]) -> @json.Json raise
 
 // Errors
 

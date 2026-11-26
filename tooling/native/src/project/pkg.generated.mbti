@@ -1,42 +1,46 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "lampclaw/moonstyle-tooling/project"
 
-// Values
-pub async fn build(String, String, target? : String, release? : Bool) -> (Array[String], Array[Json])
+import {
+  "moonbitlang/core/json",
+}
 
-pub fn build_records(String, String) -> (Array[String], Array[Json])
+// Values
+pub async fn build(String, String, target? : String, release? : Bool) -> (Array[String], Array[@json.Json])
+
+pub fn build_records(String, String) -> (Array[String], Array[@json.Json])
 
 pub fn configuration(String) -> String
 
-pub async fn dependency_bundles(String, Json) -> Array[String]
+pub async fn dependency_bundles(String, @json.Json) -> Array[String]
 
-pub fn diagnostic(String, String, severity? : String, file? : Json) -> Json
+pub fn diagnostic(String, String, severity? : String, file? : @json.Json) -> @json.Json
 
-pub async fn doctor(String, strict? : Bool) -> Json
+pub async fn doctor(String, strict? : Bool) -> @json.Json
 
-pub async fn extract(String, check? : Bool, debug? : Bool, profile? : String) -> Json
+pub async fn extract(String, check? : Bool, debug? : Bool, profile? : String) -> @json.Json
 
-pub fn failed_report(String, Error) -> Json
+pub fn failed_report(String, Error) -> @json.Json
 
-pub async fn initialize(String, styles? : String?, extractor? : String?, upgrade? : Bool, dry_run? : Bool) -> Json
+pub async fn initialize(String, styles? : String?, extractor? : String?, upgrade? : Bool, dry_run? : Bool) -> @json.Json
 
-pub async fn input_identity(String, Json) -> String
+pub async fn input_identity(String, @json.Json) -> String
 
-pub async fn manifest(String, allow_v1? : Bool) -> Json
+pub async fn manifest(String, allow_v1? : Bool) -> @json.Json
 
-pub async fn module_info(String) -> Json
+pub async fn module_info(String) -> @json.Json
 
 pub let output_kinds : Array[String]
 
 pub fn package_name(String) -> Bool
 
-pub fn relevant(String, String, Json) -> Bool
+pub fn relevant(String, String, @json.Json) -> Bool
 
-pub fn render(Json, json? : Bool, verbose? : Bool) -> String raise
+pub fn render(@json.Json, json? : Bool, verbose? : Bool) -> String raise
 
-pub fn report(String, Array[Json], changed? : Array[String], dry_run? : Bool, extraction? : Json) -> Json
+pub fn report(String, Array[@json.Json], changed? : Array[String], dry_run? : Bool, extraction? : @json.Json) -> @json.Json
 
-pub async fn style_config(String) -> Json
+pub async fn style_config(String) -> @json.Json
 
 pub fn supported_version(String) -> Bool
 
@@ -46,7 +50,7 @@ pub async fn transact_data(String, Map[String, Bytes], dry_run? : Bool, remove? 
 
 pub let version : String
 
-pub async fn watch(String, async (Json) -> Unit) -> Unit
+pub async fn watch(String, async (@json.Json) -> Unit) -> Unit
 
 pub async fn watch_roots(String) -> Array[String]
 

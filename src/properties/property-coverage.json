@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "sources": {
-    "@webref/css": "8.7.8",
-    "@mdn/browser-compat-data": "8.1.7",
+    "@webref/css": "8.7.10",
+    "@mdn/browser-compat-data": "8.1.10",
     "css-tree": "3.2.1"
   },
   "summary": {
-    "unsafe-only": 233,
-    "unsupported-grammar": 190,
+    "unsafe-only": 226,
+    "unsupported-grammar": 198,
     "typed": 392,
     "deprecated": 7
   },
@@ -1121,7 +1121,7 @@
       "syntax": "<length-percentage [0,∞]>{1,2} [ / <length-percentage [0,∞]>{1,2} ]?",
       "syntaxAstDigest": "sha256:b7204e877ea23c96d29f7302beff7238c54fa93e69db46b179d61613ab50d2b9",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
+      "classification": "unsupported-grammar",
       "reason": "unsupported-token-sequence"
     },
     {
@@ -1169,7 +1169,7 @@
       "syntax": "<length-percentage [0,∞]>{1,2} [ / <length-percentage [0,∞]>{1,2} ]?",
       "syntaxAstDigest": "sha256:b7204e877ea23c96d29f7302beff7238c54fa93e69db46b179d61613ab50d2b9",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
+      "classification": "unsupported-grammar",
       "reason": "unsupported-token-sequence"
     },
     {
@@ -1241,7 +1241,7 @@
       "syntax": "<length-percentage [0,∞]>{1,2} [ / <length-percentage [0,∞]>{1,2} ]?",
       "syntaxAstDigest": "sha256:b7204e877ea23c96d29f7302beff7238c54fa93e69db46b179d61613ab50d2b9",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
+      "classification": "unsupported-grammar",
       "reason": "unsupported-token-sequence"
     },
     {
@@ -1417,7 +1417,7 @@
       "syntax": "<length-percentage [0,∞]>{1,2} [ / <length-percentage [0,∞]>{1,2} ]?",
       "syntaxAstDigest": "sha256:b7204e877ea23c96d29f7302beff7238c54fa93e69db46b179d61613ab50d2b9",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
+      "classification": "unsupported-grammar",
       "reason": "unsupported-token-sequence"
     },
     {
@@ -1465,7 +1465,7 @@
       "syntax": "<length-percentage [0,∞]>{1,2} [ / <length-percentage [0,∞]>{1,2} ]?",
       "syntaxAstDigest": "sha256:b7204e877ea23c96d29f7302beff7238c54fa93e69db46b179d61613ab50d2b9",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
+      "classification": "unsupported-grammar",
       "reason": "unsupported-token-sequence"
     },
     {
@@ -1529,7 +1529,7 @@
       "syntax": "<length-percentage [0,∞]>{1,2} [ / <length-percentage [0,∞]>{1,2} ]?",
       "syntaxAstDigest": "sha256:b7204e877ea23c96d29f7302beff7238c54fa93e69db46b179d61613ab50d2b9",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
+      "classification": "unsupported-grammar",
       "reason": "unsupported-token-sequence"
     },
     {
@@ -1593,7 +1593,7 @@
       "syntax": "<length-percentage [0,∞]>{1,2} [ / <length-percentage [0,∞]>{1,2} ]?",
       "syntaxAstDigest": "sha256:b7204e877ea23c96d29f7302beff7238c54fa93e69db46b179d61613ab50d2b9",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
+      "classification": "unsupported-grammar",
       "reason": "unsupported-token-sequence"
     },
     {
@@ -1689,7 +1689,7 @@
       "syntax": "<length-percentage [0,∞]>{1,2} [ / <length-percentage [0,∞]>{1,2} ]?",
       "syntaxAstDigest": "sha256:b7204e877ea23c96d29f7302beff7238c54fa93e69db46b179d61613ab50d2b9",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
+      "classification": "unsupported-grammar",
       "reason": "unsupported-token-sequence"
     },
     {
@@ -1918,11 +1918,11 @@
     },
     {
       "cssName": "color-interpolation",
-      "syntax": "auto | sRGB | linearRGB",
-      "syntaxAstDigest": "sha256:ca1c03d311e7b783aa81adc36c7a4b452b2db4044d78fcfdd3b00a48a3bde03a",
+      "syntax": "auto | sRGB | linearRGB | <color-interpolation-method>",
+      "syntaxAstDigest": "sha256:becf079d14dcc13d0f7fa7c4ac9a3de33843d282e4fcbf36190115cfe6cf9aea",
       "grammarTier": "tier-c",
       "classification": "unsupported-grammar",
-      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
+      "reason": "unsupported-type-color-interpolation-method"
     },
     {
       "cssName": "color-interpolation-filters",
@@ -3590,8 +3590,8 @@
     },
     {
       "cssName": "line-clamp",
-      "syntax": "none | [<'max-lines'> || <'block-ellipsis'>] -webkit-legacy?",
-      "syntaxAstDigest": "sha256:78d8a7afd2152eb4eccb4c45dea2ade22a500e319af8794820474042c7202fbd",
+      "syntax": "none | [<integer [1,∞]> || auto || <'block-ellipsis'>] -webkit-legacy?",
+      "syntaxAstDigest": "sha256:0834664e63250afe5f888ed4a68aadc4157c823aa6c4466171eef6c5273dddb7",
       "grammarTier": "tier-c",
       "classification": "unsupported-grammar",
       "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
@@ -4014,8 +4014,8 @@
     },
     {
       "cssName": "max-lines",
-      "syntax": "auto || <integer [1,∞]>",
-      "syntaxAstDigest": "sha256:ea582a52f8663d979df5baf1c68c67454fca826dc410adf880dc36221f0eea71",
+      "syntax": "<integer [1,∞]> || auto",
+      "syntaxAstDigest": "sha256:2684c86c6898da13d2b03f297065e9030bbe942acbf4a87b9b21491a44105fea",
       "grammarTier": "tier-c",
       "classification": "unsupported-grammar",
       "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
@@ -4238,8 +4238,8 @@
     },
     {
       "cssName": "outline-offset",
-      "syntax": "<length>",
-      "syntaxAstDigest": "sha256:bf69e1b9cbc2b859fa1b852538e687456cc8a8576d7f3c537cb36649c9b431cc",
+      "syntax": "<length> | inset",
+      "syntaxAstDigest": "sha256:16bc2b43ba4356beca9e253e7699fc5f304204ae0e3845b8f2a909605771881d",
       "grammarTier": "tier-a",
       "classification": "typed",
       "reason": "supported-definition-syntax"
@@ -4750,16 +4750,16 @@
     },
     {
       "cssName": "quotes",
-      "syntax": "auto | none | bikeshed-this | [ <string> <string> ]+",
-      "syntaxAstDigest": "sha256:94b065509999f8a5a4feede1bb2345891f4677049ce7acc58ca212745b8b355e",
+      "syntax": "auto | none | [ <string> <string> ]+",
+      "syntaxAstDigest": "sha256:1abeef230b25b2d437c1bc6c571ce27d42e2e7bdf67ddbc4c12fc3c9028e79df",
       "grammarTier": "tier-c",
       "classification": "unsupported-grammar",
       "reason": "unsupported-unbounded-repetition"
     },
     {
       "cssName": "r",
-      "syntax": "<length-percentage>",
-      "syntaxAstDigest": "sha256:bd86b07effcb3858837dd8bd3496dcbc91b8bc7b758181477b918964fc6c5ca1",
+      "syntax": "<length-percentage [0,∞]>",
+      "syntaxAstDigest": "sha256:515df72e02f304f6b5954771f89f8df24404f394b09235d5fee392bca423c68e",
       "grammarTier": "tier-a",
       "classification": "typed",
       "reason": "supported-definition-syntax"
@@ -5094,16 +5094,16 @@
     },
     {
       "cssName": "rx",
-      "syntax": "<length-percentage> | auto",
-      "syntaxAstDigest": "sha256:75358af7d52e7101b887666f9634b6b362f3f042844e2c1e48de62d543cdc7c8",
+      "syntax": "<length-percentage [0,∞]> | auto",
+      "syntaxAstDigest": "sha256:67fad6cf3a04b076c558c60997766005db641b201b2a936d9d30806cdfc736fa",
       "grammarTier": "tier-a",
       "classification": "typed",
       "reason": "supported-definition-syntax"
     },
     {
       "cssName": "ry",
-      "syntax": "<length-percentage> | auto",
-      "syntaxAstDigest": "sha256:75358af7d52e7101b887666f9634b6b362f3f042844e2c1e48de62d543cdc7c8",
+      "syntax": "<length-percentage [0,∞]> | auto",
+      "syntaxAstDigest": "sha256:67fad6cf3a04b076c558c60997766005db641b201b2a936d9d30806cdfc736fa",
       "grammarTier": "tier-a",
       "classification": "typed",
       "reason": "supported-definition-syntax"
@@ -5755,6 +5755,14 @@
       "grammarTier": "tier-c",
       "classification": "unsupported-grammar",
       "reason": "unsupported-type-autospace"
+    },
+    {
+      "cssName": "text-autospace-size",
+      "syntax": "<number [0,∞]>",
+      "syntaxAstDigest": "sha256:fe1e910c33553f838fa691b4ff939b82263ec0c299415b0a881e9f7ea01a03d1",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
     },
     {
       "cssName": "text-box",

@@ -15,18 +15,20 @@ pub fn props(Array[CompiledStyle]) -> AppliedStyle
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct AppliedStyle {
   class_name : String
   inline_vars : Array[(String, String)]
-} derive(Eq, @debug.Debug)
+}
 pub fn AppliedStyle::equal(Self, Self) -> Bool
 pub fn AppliedStyle::not_equal(Self, Self) -> Bool
 pub fn AppliedStyle::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CompiledStyle {
   entries : Array[(String, String)]
   inline_vars : Array[(String, String)]
-} derive(Eq, @debug.Debug)
+}
 pub fn CompiledStyle::equal(Self, Self) -> Bool
 pub fn CompiledStyle::not_equal(Self, Self) -> Bool
 pub fn CompiledStyle::to_repr(Self) -> @debug.Repr

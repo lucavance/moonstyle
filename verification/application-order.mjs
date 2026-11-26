@@ -14,7 +14,7 @@ export const APPLICATION_ORDER_MOONBIT_FILE = path.join(
   'src/core/application_order.generated.mbt',
 );
 
-export const APPLICATION_ORDER_PROFILE = 'stylex-0.19.1-application-order+font-aliases-v1';
+export const APPLICATION_ORDER_PROFILE = 'stylex-0.19.2-application-order+font-aliases-v1';
 export const APPLICATION_ORDER_PRIORITY_SCALE = 100;
 export const APPLICATION_ORDER_LOCAL_EXTENSIONS = Object.freeze({
   conflictSlotAliases: Object.freeze({ fontWidth: 'fontStretch' }),
@@ -308,7 +308,7 @@ export function validateApplicationOrderLock(lock, metadata) {
     lock.priorityScale !== APPLICATION_ORDER_PRIORITY_SCALE ||
     lock.profile?.name !== APPLICATION_ORDER_PROFILE ||
     ['stylexVersion', 'babelPluginVersion', 'sharedVersion'].some(
-      (key) => lock.profile[key] !== '0.19.1',
+      (key) => lock.profile[key] !== '0.19.2',
     ) ||
     JSON.stringify(lock.profile.options) !== JSON.stringify(APPLICATION_ORDER_OPTIONS) ||
     JSON.stringify(lock.localExtensions) !== JSON.stringify(APPLICATION_ORDER_LOCAL_EXTENSIONS) ||

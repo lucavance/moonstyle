@@ -1,24 +1,29 @@
 ///|
+#derive(Eq, Debug)
 pub struct Length {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct Color {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct Time {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct Angle {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ValueCategory {
   LengthCategory
   ColorCategory
@@ -30,7 +35,7 @@ pub(all) enum ValueCategory {
   AngleCategory
   ResolutionCategory
   UrlCategory
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn ValueCategory::name(self : ValueCategory) -> String {
@@ -58,35 +63,39 @@ pub struct CssVar[T] {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct VarDefinition {
   name : String
   default_css : String
   category : ValueCategory
   registration : PropertyRegistration?
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct VarOverride {
   name : String
   value_css : String
   category : ValueCategory
-} derive(Eq, Debug)
+}
 
 ///|
 /// Distinguishes a theme token from a runtime-bound custom-property slot.
+#derive(Eq, Debug)
 pub(all) enum VariableRole {
   TokenRole
   DynamicSlotRole
-} derive(Eq, Debug)
+}
 
 ///|
 /// Erased variable metadata lowered to VariableSet before extraction.
+#derive(Eq, Debug)
 pub(all) struct VariableUse {
   scope : String
   local_name : String
   definition : VarDefinition
   role : VariableRole
-} derive(Eq, Debug)
+}
 
 ///|
 pub struct Token[T] {
@@ -168,10 +177,11 @@ pub type ResolutionSlot = DynamicSlot[Resolution]
 pub type UrlSlot = DynamicSlot[Url]
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct TokenOverride {
   variable : VariableUse
   override_ : VarOverride
-} derive(Eq, Debug)
+}
 
 ///|
 /// The reviewed value categories that may be used by tokens and dynamic slots.
@@ -181,36 +191,43 @@ pub trait CssValue {
 }
 
 ///|
+#derive(Eq, Debug)
 pub struct Percentage {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct LengthPercentage {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct Number {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct Integer {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct Resolution {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct Url {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum LengthUnit {
   Px
   Rem
@@ -261,24 +278,28 @@ pub(all) enum LengthUnit {
   Cqb
   Cqmin
   Cqmax
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct Ratio {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct Position {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct BackgroundSize {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum RepeatStyle {
   Repeat
   NoRepeat
@@ -286,75 +307,87 @@ pub(all) enum RepeatStyle {
   RepeatY
   Space
   Round
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct TransformFunction {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct TransformList {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct TransformOrigin {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct EasingFunction {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct GridTrack {
   css : String
   expression : Expression
   kind : TrackKind
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct GridTrackList {
   css : String
   expression : Expression
   tracks : Array[GridTrack]
   subgrid : Bool
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct GridLine {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum TouchActionPart {
   PanX
   PanY
   PinchZoom
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct TouchAction {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ContainPart {
   Size
   InlineSize
   Layout
   Style
   Paint
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct Contain {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum FontVariantNumericPart {
   LiningNums
   OldstyleNums
@@ -364,26 +397,30 @@ pub(all) enum FontVariantNumericPart {
   StackedFractions
   Ordinal
   SlashedZero
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct FontVariantNumeric {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum LineWidthKeyword {
   LineWidthThin
   LineWidthMedium
   LineWidthThick
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct LineWidth {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum LineStyle {
   LineStyleNone
   LineStyleHidden
@@ -395,40 +432,47 @@ pub(all) enum LineStyle {
   LineStyleRidge
   LineStyleInset
   LineStyleOutset
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct CornerRadius {
   expression : Expression
   horizontal : Expression
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct BorderSide {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct BorderWidths {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct BorderStyles {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct BorderColors {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct OutlineColor {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum OutlineStyle {
   OutlineStyleNone
   OutlineStyleAuto
@@ -440,14 +484,16 @@ pub(all) enum OutlineStyle {
   OutlineStyleRidge
   OutlineStyleInset
   OutlineStyleOutset
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct Outline {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) suberror ValueError {
   NonFinite(String)
   OutOfRange(String)
@@ -456,13 +502,14 @@ pub(all) suberror ValueError {
   EmptyValue(String)
   InvalidValue(String)
   InvalidCustomPropertyName(String)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ValueIssue {
   code : String
   label : String
-} derive(Eq, Debug)
+}
 
 ///|
 const VALUE_ISSUE_PREFIX : String = "__LAMPCLAW_VALUE_ISSUE__["

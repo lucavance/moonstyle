@@ -77,7 +77,7 @@ for (const [browserName, browserType] of browserMatrix) {
       const rectangle = await page.locator('#validation-card').boundingBox();
       assert.ok(rectangle);
       await page.mouse.click(rectangle.x + 8, rectangle.y + 8);
-      assert.ok(await page.locator('[data-moonstyle-inspector] .rule').count());
+      await page.locator('[data-moonstyle-inspector] .rule').first().waitFor();
       assert.match(
         await page.locator('[data-moonstyle-inspector] .selection').textContent(),
         /#validation-card/,

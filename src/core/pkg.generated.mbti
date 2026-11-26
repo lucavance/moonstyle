@@ -74,31 +74,34 @@ pub fn with_priority_specificity(String, Int32) -> String
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct AtomicRule {
   property : String
   class_name : String
   ltr : String
   rtl : String?
   priority100 : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn AtomicRule::equal(Self, Self) -> Bool
 pub fn AtomicRule::not_equal(Self, Self) -> Bool
 pub fn AtomicRule::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct CompiledNamespace {
   name : String
   entries : Array[(String, String?)]
-} derive(Eq, @debug.Debug)
+}
 pub fn CompiledNamespace::equal(Self, Self) -> Bool
 pub fn CompiledNamespace::not_equal(Self, Self) -> Bool
 pub fn CompiledNamespace::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct CompiledStyleSet {
   namespaces : Array[CompiledNamespace]
   rules : Array[AtomicRule]
   globals : Array[GlobalRule]
   diagnostics : Array[Diagnostic]
-} derive(Eq, @debug.Debug)
+}
 pub fn CompiledStyleSet::equal(Self, Self) -> Bool
 pub fn CompiledStyleSet::not_equal(Self, Self) -> Bool
 pub fn CompiledStyleSet::to_repr(Self) -> @debug.Repr
@@ -110,48 +113,53 @@ pub struct CompiledViewTransitionClass {
   diagnostics : Array[Diagnostic]
 }
 
+#derive(Eq, @debug.Debug)
 pub struct Diagnostic {
   code : String
   severity : DiagnosticSeverity
   message : String
   source : @ir.SourceSpan?
   context : DiagnosticContext?
-} derive(Eq, @debug.Debug)
+}
 pub fn Diagnostic::equal(Self, Self) -> Bool
 pub fn Diagnostic::not_equal(Self, Self) -> Bool
 pub fn Diagnostic::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct DiagnosticContext {
   module_name : String
   artifact_path : String?
   dependency_chain : Array[String]
-} derive(Eq, @debug.Debug)
+}
 pub fn DiagnosticContext::equal(Self, Self) -> Bool
 pub fn DiagnosticContext::not_equal(Self, Self) -> Bool
 pub fn DiagnosticContext::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum DiagnosticSeverity {
   Error
   Warning
-} derive(Eq, @debug.Debug)
+}
 pub fn DiagnosticSeverity::equal(Self, Self) -> Bool
 pub fn DiagnosticSeverity::not_equal(Self, Self) -> Bool
 pub fn DiagnosticSeverity::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GlobalRule {
   kind : String
   name : String
   css : String
   digest : String
-} derive(Eq, @debug.Debug)
+}
 pub fn GlobalRule::equal(Self, Self) -> Bool
 pub fn GlobalRule::not_equal(Self, Self) -> Bool
 pub fn GlobalRule::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ViewTransitionBlock {
   group : String
   declarations : Array[(String, Array[String])]
-} derive(Eq, @debug.Debug)
+}
 pub fn ViewTransitionBlock::equal(Self, Self) -> Bool
 pub fn ViewTransitionBlock::not_equal(Self, Self) -> Bool
 pub fn ViewTransitionBlock::to_repr(Self) -> @debug.Repr

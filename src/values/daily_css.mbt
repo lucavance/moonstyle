@@ -1,5 +1,6 @@
 ///|
 /// Common keyword alignments. Numeric offsets use vertical_align_offset.
+#derive(Eq, Debug)
 pub(all) enum VerticalAlignKeyword {
   AlignBaseline
   AlignSub
@@ -9,12 +10,13 @@ pub(all) enum VerticalAlignKeyword {
   AlignMiddle
   AlignTop
   AlignBottom
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct VerticalAlign {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn vertical_align(keyword : VerticalAlignKeyword) -> VerticalAlign {
@@ -45,6 +47,7 @@ pub fn VerticalAlign::to_css(self : VerticalAlign) -> String {
 
 ///|
 /// Reviewed hints; this API does not accept arbitrary property-name strings.
+#derive(Eq, Debug)
 pub(all) enum WillChangeFeature {
   ChangeScrollPosition
   ChangeContents
@@ -57,12 +60,13 @@ pub(all) enum WillChangeFeature {
   ChangeHeight
   ChangeLeft
   ChangeTop
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct WillChange {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn will_change(features : Array[WillChangeFeature]) -> WillChange {
@@ -109,9 +113,10 @@ pub struct FontVariationAxis {
 }
 
 ///|
+#derive(Eq, Debug)
 pub struct FontVariationSettings {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
 /// OpenType tags contain exactly four printable ASCII characters. Case and

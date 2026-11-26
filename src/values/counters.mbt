@@ -56,6 +56,7 @@ pub fn counters_none() -> CounterChanges {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum CounterStyle {
   Decimal
   DecimalLeadingZero
@@ -63,7 +64,7 @@ pub(all) enum CounterStyle {
   UpperAlpha
   LowerRoman
   UpperRoman
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend CounterStyle with Eq::{equal, not_equal}

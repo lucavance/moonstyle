@@ -1,8 +1,8 @@
 {
   "schemaVersion": 18,
   "sources": {
-    "@webref/css": "8.7.8",
-    "@mdn/browser-compat-data": "8.1.7",
+    "@webref/css": "8.7.10",
+    "@mdn/browser-compat-data": "8.1.10",
     "css-tree": "3.2.1"
   },
   "scalarExpansion": {
@@ -7337,8 +7337,8 @@
       "conflicts": [
         "outlineOffset"
       ],
-      "syntax": "<length>",
-      "syntaxAstDigest": "sha256:bf69e1b9cbc2b859fa1b852538e687456cc8a8576d7f3c537cb36649c9b431cc",
+      "syntax": "<length> | inset",
+      "syntaxAstDigest": "sha256:16bc2b43ba4356beca9e253e7699fc5f304204ae0e3845b8f2a909605771881d",
       "grammarReason": "supported-definition-syntax",
       "specification": "https://drafts.csswg.org/css-ui-4/#propdef-outline-offset",
       "standardTrack": true,
@@ -7629,8 +7629,8 @@
       "conflicts": [
         "r"
       ],
-      "syntax": "<length-percentage>",
-      "syntaxAstDigest": "sha256:bd86b07effcb3858837dd8bd3496dcbc91b8bc7b758181477b918964fc6c5ca1",
+      "syntax": "<length-percentage [0,∞]>",
+      "syntaxAstDigest": "sha256:515df72e02f304f6b5954771f89f8df24404f394b09235d5fee392bca423c68e",
       "grammarReason": "supported-definition-syntax",
       "specification": "https://w3c.github.io/svgwg/svg2-draft/geometry.html#RProperty",
       "standardTrack": true,
@@ -7716,8 +7716,8 @@
       "conflicts": [
         "rx"
       ],
-      "syntax": "<length-percentage> | auto",
-      "syntaxAstDigest": "sha256:75358af7d52e7101b887666f9634b6b362f3f042844e2c1e48de62d543cdc7c8",
+      "syntax": "<length-percentage [0,∞]> | auto",
+      "syntaxAstDigest": "sha256:67fad6cf3a04b076c558c60997766005db641b201b2a936d9d30806cdfc736fa",
       "grammarReason": "supported-definition-syntax",
       "specification": "https://w3c.github.io/svgwg/svg2-draft/geometry.html#RxProperty",
       "standardTrack": true,
@@ -7745,8 +7745,8 @@
       "conflicts": [
         "ry"
       ],
-      "syntax": "<length-percentage> | auto",
-      "syntaxAstDigest": "sha256:75358af7d52e7101b887666f9634b6b362f3f042844e2c1e48de62d543cdc7c8",
+      "syntax": "<length-percentage [0,∞]> | auto",
+      "syntaxAstDigest": "sha256:67fad6cf3a04b076c558c60997766005db641b201b2a936d9d30806cdfc736fa",
       "grammarReason": "supported-definition-syntax",
       "specification": "https://w3c.github.io/svgwg/svg2-draft/geometry.html#RyProperty",
       "standardTrack": true,

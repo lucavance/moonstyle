@@ -19,7 +19,7 @@ test "registry extraction is deterministic and deduplicates rules" {
   assert_true(first.manifest.contains("\"contracts\":[]"))
   assert_true(
     first.manifest.contains(
-      "\"profile\":\"stylex-0.19.1-application-order+font-aliases-v1\"",
+      "\"profile\":\"stylex-0.19.2-application-order+font-aliases-v1\"",
     ),
   )
   assert_true(first.manifest.contains("\"semanticDigest\":\"sha256:"))
@@ -698,7 +698,7 @@ test "schema v4 migration rewrites provable self-conflicts and rejects lossy rul
       assert_true(migrated.contains("[\"kMwMTN\",\"xcolor\"]"))
       assert_true(
         migrated.contains(
-          "\"profile\":\"stylex-0.19.1-application-order+font-aliases-v1\"",
+          "\"profile\":\"stylex-0.19.2-application-order+font-aliases-v1\"",
         ),
       )
     }

@@ -1,38 +1,43 @@
 ///|
+#derive(Eq, Debug)
 pub struct AtomicRule {
   property : String
   class_name : String
   ltr : String
   rtl : String?
   priority100 : Int32
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct GlobalRule {
   kind : String
   name : String
   css : String
   digest : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct CompiledNamespace {
   name : String
   entries : Array[(String, String?)]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum DiagnosticSeverity {
   Error
   Warning
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct DiagnosticContext {
   module_name : String
   artifact_path : String?
   dependency_chain : Array[String]
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn diagnostic_context(
@@ -44,13 +49,14 @@ pub fn diagnostic_context(
 }
 
 ///|
+#derive(Eq, Debug)
 pub struct Diagnostic {
   code : String
   severity : DiagnosticSeverity
   message : String
   source : @ir.SourceSpan?
   context : DiagnosticContext?
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn error_diagnostic(
@@ -73,12 +79,13 @@ pub fn warning_diagnostic(
 }
 
 ///|
+#derive(Eq, Debug)
 pub struct CompiledStyleSet {
   namespaces : Array[CompiledNamespace]
   rules : Array[AtomicRule]
   globals : Array[GlobalRule]
   diagnostics : Array[Diagnostic]
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn with_priority_specificity(rule : String, priority100 : Int32) -> String {

@@ -1,14 +1,17 @@
 ///|
+#derive(Eq, Debug)
 pub struct FilterFunction {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct FilterList {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct Shadow {
   x : Expression
   y : Expression
@@ -16,17 +19,19 @@ pub struct Shadow {
   spread_value : Expression?
   color_value : Expression?
   inset_value : Bool
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct BoxShadowList {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct TextShadowList {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
 fn effect_length(value : Expression, nonnegative : Bool) -> Expression {

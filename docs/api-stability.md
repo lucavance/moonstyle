@@ -51,7 +51,7 @@ stable CSS names with no pseudo styles.
   guarantees serialization only; conflict parsing, RTL interpretation, value
   validation, and type guarantees are explicitly unsupported.
 - `core` application-order behavior is frozen for all 392 typed properties by
-  the StyleX 0.19.1 semantic lock with the versioned local font-alias extension. Unsupported properties and extensions
+  the StyleX 0.19.2 semantic lock with the versioned local font-alias extension. Unsupported properties and extensions
   remain outside that compatibility statement.
 - `runtime.CompiledStyle` is opaque authoring data. Generated code constructs
   application-order values through `runtime.compiled_v5`; `runtime.compiled`,

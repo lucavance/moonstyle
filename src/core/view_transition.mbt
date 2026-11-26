@@ -1,9 +1,10 @@
 ///|
 /// Canonical declaration blocks carried by schema v14 artifacts.
+#derive(Eq, Debug)
 pub(all) struct ViewTransitionBlock {
   group : String
   declarations : Array[(String, Array[String])]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ViewTransitionBlock with Eq::{equal, not_equal}

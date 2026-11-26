@@ -1,8 +1,9 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum ColorSchemeName {
   SchemeLight
   SchemeDark
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ColorSchemeName with Eq::{equal, not_equal}
@@ -11,9 +12,10 @@ pub extend ColorSchemeName with Eq::{equal, not_equal}
 pub extend ColorSchemeName with @debug.Debug::{to_repr}
 
 ///|
+#derive(Eq, Debug)
 pub struct ColorScheme {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
 /// Declares supported schemes in preference order. Empty lists are diagnosed
@@ -60,9 +62,10 @@ pub fn ColorScheme::to_css(self : ColorScheme) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 pub struct ScrollbarColor {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
 /// The first color paints the thumb, the second the track. Both retain nested
@@ -100,9 +103,10 @@ pub fn ScrollbarColor::to_css(self : ScrollbarColor) -> String {
 ///|
 /// The reviewed SVG paint subset: a color expression or none. Resource paints
 /// and context paints require a separate reviewed API.
+#derive(Eq, Debug)
 pub struct SvgPaint {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn[C : GradientColorInput] paint(color : C) -> SvgPaint {

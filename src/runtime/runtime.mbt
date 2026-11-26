@@ -47,17 +47,19 @@ pub fn SelectorMarker::class_name(self : SelectorMarker) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct AppliedStyle {
   class_name : String
   inline_vars : Array[(String, String)]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct DynamicValueError {
   variable : String
   code : String
   label : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub type StyleResult = Result[CompiledStyle, Array[DynamicValueError]]

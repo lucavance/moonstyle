@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum PseudoClass {
   Hover
   Focus
@@ -34,9 +35,10 @@ pub(all) enum PseudoClass {
   Not(Array[SelectorState])
   Where(Array[SelectorState])
   MatchAttribute(AttributeSelector)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum PseudoElement {
   Before
   After
@@ -47,62 +49,70 @@ pub(all) enum PseudoElement {
   FirstLine
   Backdrop
   FileSelectorButton
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum MediaType {
   All
   Screen
   Print
   Speech
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum MediaFeatureOperator {
   Min
   Max
   Equal
   LessThan
   GreaterThan
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct MediaFeature {
   name : String
   operator : MediaFeatureOperator
   value : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct MediaQuery {
   negated : Bool
   media_type : MediaType?
   features : Array[MediaFeature]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum SupportsCondition {
   Declaration(String, String)
   Not(SupportsCondition)
   All(Array[SupportsCondition])
   Any(Array[SupportsCondition])
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ContainerQuery {
   name : String?
   features : Array[MediaFeature]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum SelectorState {
   SelectorPseudo(PseudoClass)
   SelectorAttribute(String)
   SelectorAttributeEquals(String, String)
   SelectorAttributeMatch(AttributeSelector)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum AttributeOperator {
   Present
   Equals
@@ -111,41 +121,46 @@ pub(all) enum AttributeOperator {
   Prefix
   Suffix
   Substring
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum AttributeCase {
   DefaultCase
   Insensitive
   Sensitive
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct AttributeSelector {
   name : String
   operator : AttributeOperator
   value : String
   case_mode : AttributeCase
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct SelectorMarkerRef {
   module_name : String
   name : String
   class_name : String
   states : Array[SelectorState]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum MarkerRelation {
   MarkerAncestor
   MarkerDescendant
   MarkerSiblingBefore
   MarkerSiblingAfter
   MarkerAnySibling
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Condition {
   Pseudo(PseudoClass)
   PseudoElement(PseudoElement)
@@ -158,16 +173,18 @@ pub(all) enum Condition {
   ContainerStyle(ContainerStyleCondition)
   Relational(SelectorMarkerRef, MarkerRelation)
   Layer(String)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum KeyframeStep {
   From
   To
   Percent(Int32)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct KeyframeDeclaration {
   expressions : Array[@values.Expression]
   property : String
@@ -176,26 +193,30 @@ pub(all) struct KeyframeDeclaration {
   dynamic : Bool
   keyframe_allowed : Bool
   source : SourceSpan?
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct KeyframeFrame {
   step : KeyframeStep
   declarations : Array[KeyframeDeclaration]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Keyframes {
   name_hint : String
   frames : Array[KeyframeFrame]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct AnimationName {
   keyframes : Keyframes
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum StyleValue {
   Text(String)
   Fallbacks(Array[String])
@@ -205,38 +226,42 @@ pub(all) enum StyleValue {
   Animation(AnimationName)
   AnimationList(Array[AnimationName?])
   Clear
-} derive(Eq, Debug)
+}
 
 ///|
 /// Canonical identity for a token or dynamic slot admitted by a component
 /// contract. The custom-property name is the cross-package identity; category
 /// prevents a value channel from being reused through an incompatible type.
+#derive(Eq, Debug)
 pub(all) struct ContractVariable {
   variable : String
   category : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ContractValuePolicy {
   AnySafe
   Exact(
     Array[String],
     Array[ContractVariable],
     Array[ContractVariable],
-    Array[String]
+    Array[String],
   )
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ContractProperty {
   name : String
   policy : ContractValuePolicy
-} derive(Eq, Debug)
+}
 
 ///|
 /// Records how a declaration obtained its value. Contract checks use this
 /// provenance so a literal equal to a token default cannot impersonate that
 /// token, and a runtime slot remains a typed channel rather than a literal.
+#derive(Eq, Debug)
 pub(all) enum DeclarationValueOrigin {
   LiteralOrigin(Array[String])
   TokenOrigin(ContractVariable)
@@ -247,9 +272,10 @@ pub(all) enum DeclarationValueOrigin {
   AnimationOrigin
   ClearOrigin
   UnsafeOrigin
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct SourceSpan {
   file : String
   line : Int32
@@ -257,9 +283,10 @@ pub(all) struct SourceSpan {
   end_line : Int32
   end_column : Int32
   symbol : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Declaration {
   property : String
   atomic_properties : Array[String]
@@ -269,108 +296,124 @@ pub(all) struct Declaration {
   conditions : Array[Condition]
   source : SourceSpan?
   keyframe_allowed : Bool
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Namespace {
   name : String
   declarations : Array[Declaration]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct StyleSet {
   export_name : String
   namespaces : Array[Namespace]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct StyleContract {
   name : String
   properties : Array[ContractProperty]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct VariableSet {
   scope : String
   definitions : Array[@values.VarDefinition]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Theme {
   name : String
   base : VariableSet
   overrides : Array[@values.VarOverride]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct RecipeVariantChoice {
   value : String
   rules : Array[String]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct RecipeVariantAxis {
   name : String
   choices : Array[RecipeVariantChoice]
   default_value : String?
   boolean : Bool
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct RecipeVariantMatch {
   axis : String
   value : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct RecipeCompound {
   matches : Array[RecipeVariantMatch]
   rules : Array[String]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Recipe {
   name : String
   base : Array[String]
   variants : Array[RecipeVariantAxis]
   compounds : Array[RecipeCompound]
   contract : String?
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct MarkerDefinition {
   name : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct PositionTryDescriptor {
   name : String
   value : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct PositionTryDefinition {
   name : String
   descriptors : Array[PositionTryDescriptor]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ViewTransitionClassDefinition {
   name : String
   styles : Array[ViewTransitionStyle]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ViewTransitionStyle {
   group : String
   declarations : Array[Declaration]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct DependencyRef {
   module_name : String
   semantic_digest : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn dependency_ref(
@@ -391,6 +434,7 @@ pub fn DependencyRef::semantic_digest(self : DependencyRef) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Registry {
   module_name : String
   styles : Array[StyleSet]
@@ -402,7 +446,7 @@ pub(all) struct Registry {
   position_tries : Array[PositionTryDefinition]
   view_transition_classes : Array[ViewTransitionClassDefinition]
   direct_dependencies : Array[DependencyRef]
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn text(value : String) -> StyleValue {

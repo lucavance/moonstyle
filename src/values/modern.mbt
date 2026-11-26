@@ -1,126 +1,148 @@
 ///|
+#derive(Eq, Debug)
 pub struct GridTemplateAreas {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct ContainerNames {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct MaskImage {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct MaskImageList {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct PositionList {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct RepeatStyleList {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct BackgroundSizeList {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct ClipPath {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct ContentValue {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct AnchorName {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct AnchorNames {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct PositionAnchor {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum PositionAreaHorizontal {
   AreaLeft
   AreaCenter
   AreaRight
   AreaInlineStart
   AreaInlineEnd
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum PositionAreaVertical {
   AreaTop
   AreaCenterVertical
   AreaBottom
   AreaBlockStart
   AreaBlockEnd
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct PositionArea {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum PositionTryTactic {
   TryFlipBlock
   TryFlipInline
   TryFlipStart
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct PositionTryFallback {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct PositionTryFallbacks {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum PositionTryOrder {
   TryOrderNormal
   TryOrderMostWidth
   TryOrderMostHeight
   TryOrderMostBlockSize
   TryOrderMostInlineSize
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct PositionTryValue {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct ViewTransitionName {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub struct ViewTransitionClass {
   css : String
-} derive(Eq, Debug)
+}
 
 ///|
 fn modern_invalid(label : String) -> String {

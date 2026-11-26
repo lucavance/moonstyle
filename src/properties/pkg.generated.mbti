@@ -1581,6 +1581,7 @@ pub fn z_index_fallbacks(Array[@values.Integer]) -> LayoutDeclaration
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum Alignment {
   AlignmentNormal
   AlignmentStart
@@ -1591,82 +1592,90 @@ pub(all) enum Alignment {
   AlignmentSpaceBetween
   AlignmentSpaceAround
   AlignmentSpaceEvenly
-} derive(Eq, @debug.Debug)
+}
 pub fn Alignment::equal(Self, Self) -> Bool
 pub fn Alignment::not_equal(Self, Self) -> Bool
 pub fn Alignment::to_css(Self) -> String
 pub fn Alignment::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum AnimationDirection {
   AnimationDirectionNormal
   AnimationDirectionReverse
   AnimationDirectionAlternate
   AnimationDirectionAlternateReverse
-} derive(Eq, @debug.Debug)
+}
 pub fn AnimationDirection::equal(Self, Self) -> Bool
 pub fn AnimationDirection::not_equal(Self, Self) -> Bool
 pub fn AnimationDirection::to_css(Self) -> String
 pub fn AnimationDirection::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum AnimationFillMode {
   AnimationFillModeNone
   AnimationFillModeForwards
   AnimationFillModeBackwards
   AnimationFillModeBoth
-} derive(Eq, @debug.Debug)
+}
 pub fn AnimationFillMode::equal(Self, Self) -> Bool
 pub fn AnimationFillMode::not_equal(Self, Self) -> Bool
 pub fn AnimationFillMode::to_css(Self) -> String
 pub fn AnimationFillMode::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum AnimationPlayState {
   AnimationPlayStateRunning
   AnimationPlayStatePaused
-} derive(Eq, @debug.Debug)
+}
 pub fn AnimationPlayState::equal(Self, Self) -> Bool
 pub fn AnimationPlayState::not_equal(Self, Self) -> Bool
 pub fn AnimationPlayState::to_css(Self) -> String
 pub fn AnimationPlayState::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BackfaceVisibility {
   BackfaceVisibilityVisible
   BackfaceVisibilityHidden
-} derive(Eq, @debug.Debug)
+}
 pub fn BackfaceVisibility::equal(Self, Self) -> Bool
 pub fn BackfaceVisibility::not_equal(Self, Self) -> Bool
 pub fn BackfaceVisibility::to_css(Self) -> String
 pub fn BackfaceVisibility::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BackgroundAttachment {
   BackgroundAttachmentScroll
   BackgroundAttachmentFixed
   BackgroundAttachmentLocal
-} derive(Eq, @debug.Debug)
+}
 pub fn BackgroundAttachment::equal(Self, Self) -> Bool
 pub fn BackgroundAttachment::not_equal(Self, Self) -> Bool
 pub fn BackgroundAttachment::to_css(Self) -> String
 pub fn BackgroundAttachment::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BackgroundBox {
   BackgroundBoxBorderBox
   BackgroundBoxPaddingBox
   BackgroundBoxContentBox
-} derive(Eq, @debug.Debug)
+}
 pub fn BackgroundBox::equal(Self, Self) -> Bool
 pub fn BackgroundBox::not_equal(Self, Self) -> Bool
 pub fn BackgroundBox::to_css(Self) -> String
 pub fn BackgroundBox::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BaselineSourceValue {
   BaselineSourceValueAuto
   BaselineSourceValueFirst
   BaselineSourceValueLast
-} derive(Eq, @debug.Debug)
+}
 pub fn BaselineSourceValue::equal(Self, Self) -> Bool
 pub fn BaselineSourceValue::not_equal(Self, Self) -> Bool
 pub fn BaselineSourceValue::to_css(Self) -> String
 pub fn BaselineSourceValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BlendMode {
   BlendModeNormal
   BlendModeMultiply
@@ -1684,62 +1693,68 @@ pub(all) enum BlendMode {
   BlendModeSaturation
   BlendModeColor
   BlendModeLuminosity
-} derive(Eq, @debug.Debug)
+}
 pub fn BlendMode::equal(Self, Self) -> Bool
 pub fn BlendMode::not_equal(Self, Self) -> Bool
 pub fn BlendMode::to_css(Self) -> String
 pub fn BlendMode::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BorderCollapseValue {
   BorderCollapseValueSeparate
   BorderCollapseValueCollapse
-} derive(Eq, @debug.Debug)
+}
 pub fn BorderCollapseValue::equal(Self, Self) -> Bool
 pub fn BorderCollapseValue::not_equal(Self, Self) -> Bool
 pub fn BorderCollapseValue::to_css(Self) -> String
 pub fn BorderCollapseValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BorderImageRepeatValue {
   BorderImageRepeatValueStretch
   BorderImageRepeatValueRepeat
   BorderImageRepeatValueRound
   BorderImageRepeatValueSpace
-} derive(Eq, @debug.Debug)
+}
 pub fn BorderImageRepeatValue::equal(Self, Self) -> Bool
 pub fn BorderImageRepeatValue::not_equal(Self, Self) -> Bool
 pub fn BorderImageRepeatValue::to_css(Self) -> String
 pub fn BorderImageRepeatValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BorderStyle {
   Solid
   Dashed
   Dotted
   Double
   BorderNone
-} derive(Eq, @debug.Debug)
+}
 pub fn BorderStyle::equal(Self, Self) -> Bool
 pub fn BorderStyle::not_equal(Self, Self) -> Bool
 pub fn BorderStyle::to_css(Self) -> String
 pub fn BorderStyle::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BoxDecorationBreakValue {
   BoxDecorationBreakValueSlice
   BoxDecorationBreakValueClone
-} derive(Eq, @debug.Debug)
+}
 pub fn BoxDecorationBreakValue::equal(Self, Self) -> Bool
 pub fn BoxDecorationBreakValue::not_equal(Self, Self) -> Bool
 pub fn BoxDecorationBreakValue::to_css(Self) -> String
 pub fn BoxDecorationBreakValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BoxSizing {
   BoxSizingContentBox
   BoxSizingBorderBox
-} derive(Eq, @debug.Debug)
+}
 pub fn BoxSizing::equal(Self, Self) -> Bool
 pub fn BoxSizing::not_equal(Self, Self) -> Bool
 pub fn BoxSizing::to_css(Self) -> String
 pub fn BoxSizing::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BreakAfterValue {
   BreakAfterValueAuto
   BreakAfterValueAvoid
@@ -1755,12 +1770,13 @@ pub(all) enum BreakAfterValue {
   BreakAfterValueColumn
   BreakAfterValueAvoidRegion
   BreakAfterValueRegion
-} derive(Eq, @debug.Debug)
+}
 pub fn BreakAfterValue::equal(Self, Self) -> Bool
 pub fn BreakAfterValue::not_equal(Self, Self) -> Bool
 pub fn BreakAfterValue::to_css(Self) -> String
 pub fn BreakAfterValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BreakBeforeValue {
   BreakBeforeValueAuto
   BreakBeforeValueAvoid
@@ -1776,33 +1792,36 @@ pub(all) enum BreakBeforeValue {
   BreakBeforeValueColumn
   BreakBeforeValueAvoidRegion
   BreakBeforeValueRegion
-} derive(Eq, @debug.Debug)
+}
 pub fn BreakBeforeValue::equal(Self, Self) -> Bool
 pub fn BreakBeforeValue::not_equal(Self, Self) -> Bool
 pub fn BreakBeforeValue::to_css(Self) -> String
 pub fn BreakBeforeValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BreakInsideValue {
   BreakInsideValueAuto
   BreakInsideValueAvoid
   BreakInsideValueAvoidPage
   BreakInsideValueAvoidColumn
   BreakInsideValueAvoidRegion
-} derive(Eq, @debug.Debug)
+}
 pub fn BreakInsideValue::equal(Self, Self) -> Bool
 pub fn BreakInsideValue::not_equal(Self, Self) -> Bool
 pub fn BreakInsideValue::to_css(Self) -> String
 pub fn BreakInsideValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CaptionSideValue {
   CaptionSideValueTop
   CaptionSideValueBottom
-} derive(Eq, @debug.Debug)
+}
 pub fn CaptionSideValue::equal(Self, Self) -> Bool
 pub fn CaptionSideValue::not_equal(Self, Self) -> Bool
 pub fn CaptionSideValue::to_css(Self) -> String
 pub fn CaptionSideValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ClearMode {
   ClearModeNone
   ClearModeLeft
@@ -1810,90 +1829,99 @@ pub(all) enum ClearMode {
   ClearModeBoth
   ClearModeInlineStart
   ClearModeInlineEnd
-} derive(Eq, @debug.Debug)
+}
 pub fn ClearMode::equal(Self, Self) -> Bool
 pub fn ClearMode::not_equal(Self, Self) -> Bool
 pub fn ClearMode::to_css(Self) -> String
 pub fn ClearMode::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ClipRuleValue {
   ClipRuleValueNonzero
   ClipRuleValueEvenodd
-} derive(Eq, @debug.Debug)
+}
 pub fn ClipRuleValue::equal(Self, Self) -> Bool
 pub fn ClipRuleValue::not_equal(Self, Self) -> Bool
 pub fn ClipRuleValue::to_css(Self) -> String
 pub fn ClipRuleValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ColorInterpolationFiltersValue {
   ColorInterpolationFiltersValueAuto
   ColorInterpolationFiltersValueSRGB
   ColorInterpolationFiltersValueLinearRGB
-} derive(Eq, @debug.Debug)
+}
 pub fn ColorInterpolationFiltersValue::equal(Self, Self) -> Bool
 pub fn ColorInterpolationFiltersValue::not_equal(Self, Self) -> Bool
 pub fn ColorInterpolationFiltersValue::to_css(Self) -> String
 pub fn ColorInterpolationFiltersValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ColumnFillValue {
   ColumnFillValueAuto
   ColumnFillValueBalance
-} derive(Eq, @debug.Debug)
+}
 pub fn ColumnFillValue::equal(Self, Self) -> Bool
 pub fn ColumnFillValue::not_equal(Self, Self) -> Bool
 pub fn ColumnFillValue::to_css(Self) -> String
 pub fn ColumnFillValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ColumnSpanValue {
   ColumnSpanValueNone
   ColumnSpanValueAll
-} derive(Eq, @debug.Debug)
+}
 pub fn ColumnSpanValue::equal(Self, Self) -> Bool
 pub fn ColumnSpanValue::not_equal(Self, Self) -> Bool
 pub fn ColumnSpanValue::to_css(Self) -> String
 pub fn ColumnSpanValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ContainerTypeValue {
   ContainerTypeValueNormal
   ContainerTypeValueSize
   ContainerTypeValueInlineSize
-} derive(Eq, @debug.Debug)
+}
 pub fn ContainerTypeValue::equal(Self, Self) -> Bool
 pub fn ContainerTypeValue::not_equal(Self, Self) -> Bool
 pub fn ContainerTypeValue::to_css(Self) -> String
 pub fn ContainerTypeValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ContentVisibility {
   ContentVisibilityVisible
   ContentVisibilityAuto
   ContentVisibilityHidden
-} derive(Eq, @debug.Debug)
+}
 pub fn ContentVisibility::equal(Self, Self) -> Bool
 pub fn ContentVisibility::not_equal(Self, Self) -> Bool
 pub fn ContentVisibility::to_css(Self) -> String
 pub fn ContentVisibility::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Cursor {
   Default
   Pointer
   Text
   NotAllowed
   Wait
-} derive(Eq, @debug.Debug)
+}
 pub fn Cursor::equal(Self, Self) -> Bool
 pub fn Cursor::not_equal(Self, Self) -> Bool
 pub fn Cursor::to_css(Self) -> String
 pub fn Cursor::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum DirectionValue {
   DirectionValueLtr
   DirectionValueRtl
-} derive(Eq, @debug.Debug)
+}
 pub fn DirectionValue::equal(Self, Self) -> Bool
 pub fn DirectionValue::not_equal(Self, Self) -> Bool
 pub fn DirectionValue::to_css(Self) -> String
 pub fn DirectionValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Display {
   Block
   Flex
@@ -1902,91 +1930,100 @@ pub(all) enum Display {
   InlineBlock
   InlineFlex
   None
-} derive(Eq, @debug.Debug)
+}
 pub fn Display::equal(Self, Self) -> Bool
 pub fn Display::not_equal(Self, Self) -> Bool
 pub fn Display::to_css(Self) -> String
 pub fn Display::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum EmptyCellsValue {
   EmptyCellsValueShow
   EmptyCellsValueHide
-} derive(Eq, @debug.Debug)
+}
 pub fn EmptyCellsValue::equal(Self, Self) -> Bool
 pub fn EmptyCellsValue::not_equal(Self, Self) -> Bool
 pub fn EmptyCellsValue::to_css(Self) -> String
 pub fn EmptyCellsValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FieldSizingValue {
   FieldSizingValueFixed
   FieldSizingValueContent
-} derive(Eq, @debug.Debug)
+}
 pub fn FieldSizingValue::equal(Self, Self) -> Bool
 pub fn FieldSizingValue::not_equal(Self, Self) -> Bool
 pub fn FieldSizingValue::to_css(Self) -> String
 pub fn FieldSizingValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FillRuleValue {
   FillRuleValueNonzero
   FillRuleValueEvenodd
-} derive(Eq, @debug.Debug)
+}
 pub fn FillRuleValue::equal(Self, Self) -> Bool
 pub fn FillRuleValue::not_equal(Self, Self) -> Bool
 pub fn FillRuleValue::to_css(Self) -> String
 pub fn FillRuleValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FlexDirection {
   FlexDirectionRow
   FlexDirectionRowReverse
   FlexDirectionColumn
   FlexDirectionColumnReverse
-} derive(Eq, @debug.Debug)
+}
 pub fn FlexDirection::equal(Self, Self) -> Bool
 pub fn FlexDirection::not_equal(Self, Self) -> Bool
 pub fn FlexDirection::to_css(Self) -> String
 pub fn FlexDirection::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FlexWrap {
   FlexWrapNowrap
   FlexWrapWrap
   FlexWrapWrapReverse
-} derive(Eq, @debug.Debug)
+}
 pub fn FlexWrap::equal(Self, Self) -> Bool
 pub fn FlexWrap::not_equal(Self, Self) -> Bool
 pub fn FlexWrap::to_css(Self) -> String
 pub fn FlexWrap::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FloatMode {
   FloatModeNone
   FloatModeLeft
   FloatModeRight
   FloatModeInlineStart
   FloatModeInlineEnd
-} derive(Eq, @debug.Debug)
+}
 pub fn FloatMode::equal(Self, Self) -> Bool
 pub fn FloatMode::not_equal(Self, Self) -> Bool
 pub fn FloatMode::to_css(Self) -> String
 pub fn FloatMode::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontKerning {
   FontKerningAuto
   FontKerningNormal
   FontKerningNone
-} derive(Eq, @debug.Debug)
+}
 pub fn FontKerning::equal(Self, Self) -> Bool
 pub fn FontKerning::not_equal(Self, Self) -> Bool
 pub fn FontKerning::to_css(Self) -> String
 pub fn FontKerning::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontOpticalSizing {
   FontOpticalSizingAuto
   FontOpticalSizingNone
-} derive(Eq, @debug.Debug)
+}
 pub fn FontOpticalSizing::equal(Self, Self) -> Bool
 pub fn FontOpticalSizing::not_equal(Self, Self) -> Bool
 pub fn FontOpticalSizing::to_css(Self) -> String
 pub fn FontOpticalSizing::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontStretch {
   FontStretchNormal
   FontStretchUltraCondensed
@@ -1997,61 +2034,67 @@ pub(all) enum FontStretch {
   FontStretchExpanded
   FontStretchExtraExpanded
   FontStretchUltraExpanded
-} derive(Eq, @debug.Debug)
+}
 pub fn FontStretch::equal(Self, Self) -> Bool
 pub fn FontStretch::not_equal(Self, Self) -> Bool
 pub fn FontStretch::to_css(Self) -> String
 pub fn FontStretch::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontStyle {
   FontStyleNormal
   FontStyleItalic
   FontStyleOblique
-} derive(Eq, @debug.Debug)
+}
 pub fn FontStyle::equal(Self, Self) -> Bool
 pub fn FontStyle::not_equal(Self, Self) -> Bool
 pub fn FontStyle::to_css(Self) -> String
 pub fn FontStyle::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontSynthesisSmallCapsValue {
   FontSynthesisSmallCapsValueAuto
   FontSynthesisSmallCapsValueNone
-} derive(Eq, @debug.Debug)
+}
 pub fn FontSynthesisSmallCapsValue::equal(Self, Self) -> Bool
 pub fn FontSynthesisSmallCapsValue::not_equal(Self, Self) -> Bool
 pub fn FontSynthesisSmallCapsValue::to_css(Self) -> String
 pub fn FontSynthesisSmallCapsValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontSynthesisStyleValue {
   FontSynthesisStyleValueAuto
   FontSynthesisStyleValueNone
-} derive(Eq, @debug.Debug)
+}
 pub fn FontSynthesisStyleValue::equal(Self, Self) -> Bool
 pub fn FontSynthesisStyleValue::not_equal(Self, Self) -> Bool
 pub fn FontSynthesisStyleValue::to_css(Self) -> String
 pub fn FontSynthesisStyleValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontSynthesisValue {
   FontSynthesisValueNone
   FontSynthesisValueWeight
   FontSynthesisValueStyle
   FontSynthesisValueSmallCaps
   FontSynthesisValuePosition
-} derive(Eq, @debug.Debug)
+}
 pub fn FontSynthesisValue::equal(Self, Self) -> Bool
 pub fn FontSynthesisValue::not_equal(Self, Self) -> Bool
 pub fn FontSynthesisValue::to_css(Self) -> String
 pub fn FontSynthesisValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontSynthesisWeightValue {
   FontSynthesisWeightValueAuto
   FontSynthesisWeightValueNone
-} derive(Eq, @debug.Debug)
+}
 pub fn FontSynthesisWeightValue::equal(Self, Self) -> Bool
 pub fn FontSynthesisWeightValue::not_equal(Self, Self) -> Bool
 pub fn FontSynthesisWeightValue::to_css(Self) -> String
 pub fn FontSynthesisWeightValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontVariantCaps {
   FontVariantCapsNormal
   FontVariantCapsSmallCaps
@@ -2060,84 +2103,91 @@ pub(all) enum FontVariantCaps {
   FontVariantCapsAllPetiteCaps
   FontVariantCapsUnicase
   FontVariantCapsTitlingCaps
-} derive(Eq, @debug.Debug)
+}
 pub fn FontVariantCaps::equal(Self, Self) -> Bool
 pub fn FontVariantCaps::not_equal(Self, Self) -> Bool
 pub fn FontVariantCaps::to_css(Self) -> String
 pub fn FontVariantCaps::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontVariantEmojiValue {
   FontVariantEmojiValueNormal
   FontVariantEmojiValueText
   FontVariantEmojiValueEmoji
   FontVariantEmojiValueUnicode
-} derive(Eq, @debug.Debug)
+}
 pub fn FontVariantEmojiValue::equal(Self, Self) -> Bool
 pub fn FontVariantEmojiValue::not_equal(Self, Self) -> Bool
 pub fn FontVariantEmojiValue::to_css(Self) -> String
 pub fn FontVariantEmojiValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FontVariantPositionValue {
   FontVariantPositionValueNormal
   FontVariantPositionValueSub
   FontVariantPositionValueSuper
-} derive(Eq, @debug.Debug)
+}
 pub fn FontVariantPositionValue::equal(Self, Self) -> Bool
 pub fn FontVariantPositionValue::not_equal(Self, Self) -> Bool
 pub fn FontVariantPositionValue::to_css(Self) -> String
 pub fn FontVariantPositionValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ForcedColorAdjustValue {
   ForcedColorAdjustValueAuto
   ForcedColorAdjustValueNone
   ForcedColorAdjustValuePreserveParentColor
-} derive(Eq, @debug.Debug)
+}
 pub fn ForcedColorAdjustValue::equal(Self, Self) -> Bool
 pub fn ForcedColorAdjustValue::not_equal(Self, Self) -> Bool
 pub fn ForcedColorAdjustValue::to_css(Self) -> String
 pub fn ForcedColorAdjustValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum GridAutoFlow {
   GridAutoFlowRow
   GridAutoFlowColumn
   GridAutoFlowDense
   GridAutoFlowRowDense
   GridAutoFlowColumnDense
-} derive(Eq, @debug.Debug)
+}
 pub fn GridAutoFlow::equal(Self, Self) -> Bool
 pub fn GridAutoFlow::not_equal(Self, Self) -> Bool
 pub fn GridAutoFlow::to_css(Self) -> String
 pub fn GridAutoFlow::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum HangingPunctuationValue {
   HangingPunctuationValueNone
   HangingPunctuationValueFirst
   HangingPunctuationValueForceEnd
   HangingPunctuationValueAllowEnd
   HangingPunctuationValueLast
-} derive(Eq, @debug.Debug)
+}
 pub fn HangingPunctuationValue::equal(Self, Self) -> Bool
 pub fn HangingPunctuationValue::not_equal(Self, Self) -> Bool
 pub fn HangingPunctuationValue::to_css(Self) -> String
 pub fn HangingPunctuationValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Hyphens {
   HyphensNone
   HyphensManual
   HyphensAuto
-} derive(Eq, @debug.Debug)
+}
 pub fn Hyphens::equal(Self, Self) -> Bool
 pub fn Hyphens::not_equal(Self, Self) -> Bool
 pub fn Hyphens::to_css(Self) -> String
 pub fn Hyphens::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ImageRendering {
   ImageRenderingAuto
   ImageRenderingSmooth
   ImageRenderingHighQuality
   ImageRenderingCrispEdges
   ImageRenderingPixelated
-} derive(Eq, @debug.Debug)
+}
 pub fn ImageRendering::equal(Self, Self) -> Bool
 pub fn ImageRendering::not_equal(Self, Self) -> Bool
 pub fn ImageRendering::to_css(Self) -> String
@@ -2149,10 +2199,11 @@ pub struct InteractionDeclaration {
 pub fn InteractionDeclaration::to_declaration(Self) -> @ir.Declaration
 pub fn InteractionDeclaration::with_source(Self, @ir.SourceSpan) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Isolation {
   IsolationAuto
   IsolationIsolate
-} derive(Eq, @debug.Debug)
+}
 pub fn Isolation::equal(Self, Self) -> Bool
 pub fn Isolation::not_equal(Self, Self) -> Bool
 pub fn Isolation::to_css(Self) -> String
@@ -2164,49 +2215,54 @@ pub struct LayoutDeclaration {
 pub fn LayoutDeclaration::to_declaration(Self) -> @ir.Declaration
 pub fn LayoutDeclaration::with_source(Self, @ir.SourceSpan) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum LineBreakValue {
   LineBreakValueAuto
   LineBreakValueLoose
   LineBreakValueNormal
   LineBreakValueStrict
   LineBreakValueAnywhere
-} derive(Eq, @debug.Debug)
+}
 pub fn LineBreakValue::equal(Self, Self) -> Bool
 pub fn LineBreakValue::not_equal(Self, Self) -> Bool
 pub fn LineBreakValue::to_css(Self) -> String
 pub fn LineBreakValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ListStylePosition {
   ListStylePositionInside
   ListStylePositionOutside
-} derive(Eq, @debug.Debug)
+}
 pub fn ListStylePosition::equal(Self, Self) -> Bool
 pub fn ListStylePosition::not_equal(Self, Self) -> Bool
 pub fn ListStylePosition::to_css(Self) -> String
 pub fn ListStylePosition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MaskTypeValue {
   MaskTypeValueLuminance
   MaskTypeValueAlpha
-} derive(Eq, @debug.Debug)
+}
 pub fn MaskTypeValue::equal(Self, Self) -> Bool
 pub fn MaskTypeValue::not_equal(Self, Self) -> Bool
 pub fn MaskTypeValue::to_css(Self) -> String
 pub fn MaskTypeValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MathShiftValue {
   MathShiftValueNormal
   MathShiftValueCompact
-} derive(Eq, @debug.Debug)
+}
 pub fn MathShiftValue::equal(Self, Self) -> Bool
 pub fn MathShiftValue::not_equal(Self, Self) -> Bool
 pub fn MathShiftValue::to_css(Self) -> String
 pub fn MathShiftValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MathStyleValue {
   MathStyleValueNormal
   MathStyleValueCompact
-} derive(Eq, @debug.Debug)
+}
 pub fn MathStyleValue::equal(Self, Self) -> Bool
 pub fn MathStyleValue::not_equal(Self, Self) -> Bool
 pub fn MathStyleValue::to_css(Self) -> String
@@ -2218,149 +2274,164 @@ pub struct MotionDeclaration {
 pub fn MotionDeclaration::to_declaration(Self) -> @ir.Declaration
 pub fn MotionDeclaration::with_source(Self, @ir.SourceSpan) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ObjectFit {
   ObjectFitFill
   ObjectFitContain
   ObjectFitCover
   ObjectFitNone
   ObjectFitScaleDown
-} derive(Eq, @debug.Debug)
+}
 pub fn ObjectFit::equal(Self, Self) -> Bool
 pub fn ObjectFit::not_equal(Self, Self) -> Bool
 pub fn ObjectFit::to_css(Self) -> String
 pub fn ObjectFit::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Overflow {
   Visible
   Hidden
   Auto
   Scroll
-} derive(Eq, @debug.Debug)
+}
 pub fn Overflow::equal(Self, Self) -> Bool
 pub fn Overflow::not_equal(Self, Self) -> Bool
 pub fn Overflow::to_css(Self) -> String
 pub fn Overflow::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OverflowAnchorValue {
   OverflowAnchorValueAuto
   OverflowAnchorValueNone
-} derive(Eq, @debug.Debug)
+}
 pub fn OverflowAnchorValue::equal(Self, Self) -> Bool
 pub fn OverflowAnchorValue::not_equal(Self, Self) -> Bool
 pub fn OverflowAnchorValue::to_css(Self) -> String
 pub fn OverflowAnchorValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OverflowWrap {
   OverflowWrapNormal
   OverflowWrapBreakWord
   OverflowWrapAnywhere
-} derive(Eq, @debug.Debug)
+}
 pub fn OverflowWrap::equal(Self, Self) -> Bool
 pub fn OverflowWrap::not_equal(Self, Self) -> Bool
 pub fn OverflowWrap::to_css(Self) -> String
 pub fn OverflowWrap::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OverscrollBehavior {
   OverscrollBehaviorAuto
   OverscrollBehaviorContain
   OverscrollBehaviorNone
-} derive(Eq, @debug.Debug)
+}
 pub fn OverscrollBehavior::equal(Self, Self) -> Bool
 pub fn OverscrollBehavior::not_equal(Self, Self) -> Bool
 pub fn OverscrollBehavior::to_css(Self) -> String
 pub fn OverscrollBehavior::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OverscrollBehaviorBlockValue {
   OverscrollBehaviorBlockValueContain
   OverscrollBehaviorBlockValueNone
   OverscrollBehaviorBlockValueAuto
-} derive(Eq, @debug.Debug)
+}
 pub fn OverscrollBehaviorBlockValue::equal(Self, Self) -> Bool
 pub fn OverscrollBehaviorBlockValue::not_equal(Self, Self) -> Bool
 pub fn OverscrollBehaviorBlockValue::to_css(Self) -> String
 pub fn OverscrollBehaviorBlockValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OverscrollBehaviorInlineValue {
   OverscrollBehaviorInlineValueContain
   OverscrollBehaviorInlineValueNone
   OverscrollBehaviorInlineValueAuto
-} derive(Eq, @debug.Debug)
+}
 pub fn OverscrollBehaviorInlineValue::equal(Self, Self) -> Bool
 pub fn OverscrollBehaviorInlineValue::not_equal(Self, Self) -> Bool
 pub fn OverscrollBehaviorInlineValue::to_css(Self) -> String
 pub fn OverscrollBehaviorInlineValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OverscrollBehaviorValue {
   OverscrollBehaviorValueContain
   OverscrollBehaviorValueNone
   OverscrollBehaviorValueAuto
-} derive(Eq, @debug.Debug)
+}
 pub fn OverscrollBehaviorValue::equal(Self, Self) -> Bool
 pub fn OverscrollBehaviorValue::not_equal(Self, Self) -> Bool
 pub fn OverscrollBehaviorValue::to_css(Self) -> String
 pub fn OverscrollBehaviorValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PaintOrderValue {
   PaintOrderValueNormal
   PaintOrderValueFill
   PaintOrderValueStroke
   PaintOrderValueMarkers
-} derive(Eq, @debug.Debug)
+}
 pub fn PaintOrderValue::equal(Self, Self) -> Bool
 pub fn PaintOrderValue::not_equal(Self, Self) -> Bool
 pub fn PaintOrderValue::to_css(Self) -> String
 pub fn PaintOrderValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PlaceItems {
   Start
   Center
   End
   Stretch
-} derive(Eq, @debug.Debug)
+}
 pub fn PlaceItems::equal(Self, Self) -> Bool
 pub fn PlaceItems::not_equal(Self, Self) -> Bool
 pub fn PlaceItems::to_css(Self) -> String
 pub fn PlaceItems::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PointerEvents {
   PointerEventsAuto
   PointerEventsNone
-} derive(Eq, @debug.Debug)
+}
 pub fn PointerEvents::equal(Self, Self) -> Bool
 pub fn PointerEvents::not_equal(Self, Self) -> Bool
 pub fn PointerEvents::to_css(Self) -> String
 pub fn PointerEvents::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PositionMode {
   PositionModeStatic
   PositionModeRelative
   PositionModeAbsolute
   PositionModeFixed
   PositionModeSticky
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionMode::equal(Self, Self) -> Bool
 pub fn PositionMode::not_equal(Self, Self) -> Bool
 pub fn PositionMode::to_css(Self) -> String
 pub fn PositionMode::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PositionVisibilityValue {
   PositionVisibilityValueAlways
   PositionVisibilityValueNoOverflow
-} derive(Eq, @debug.Debug)
+}
 pub fn PositionVisibilityValue::equal(Self, Self) -> Bool
 pub fn PositionVisibilityValue::not_equal(Self, Self) -> Bool
 pub fn PositionVisibilityValue::to_css(Self) -> String
 pub fn PositionVisibilityValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PrintColorAdjustValue {
   PrintColorAdjustValueEconomy
   PrintColorAdjustValueExact
-} derive(Eq, @debug.Debug)
+}
 pub fn PrintColorAdjustValue::equal(Self, Self) -> Bool
 pub fn PrintColorAdjustValue::not_equal(Self, Self) -> Bool
 pub fn PrintColorAdjustValue::to_css(Self) -> String
 pub fn PrintColorAdjustValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ResizeMode {
   ResizeModeNone
   ResizeModeBoth
@@ -2368,63 +2439,69 @@ pub(all) enum ResizeMode {
   ResizeModeVertical
   ResizeModeBlock
   ResizeModeInline
-} derive(Eq, @debug.Debug)
+}
 pub fn ResizeMode::equal(Self, Self) -> Bool
 pub fn ResizeMode::not_equal(Self, Self) -> Bool
 pub fn ResizeMode::to_css(Self) -> String
 pub fn ResizeMode::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RubyAlignValue {
   RubyAlignValueStart
   RubyAlignValueCenter
   RubyAlignValueSpaceBetween
   RubyAlignValueSpaceAround
-} derive(Eq, @debug.Debug)
+}
 pub fn RubyAlignValue::equal(Self, Self) -> Bool
 pub fn RubyAlignValue::not_equal(Self, Self) -> Bool
 pub fn RubyAlignValue::to_css(Self) -> String
 pub fn RubyAlignValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RubyPositionValue {
   RubyPositionValueAlternate
   RubyPositionValueOver
   RubyPositionValueUnder
   RubyPositionValueInterCharacter
-} derive(Eq, @debug.Debug)
+}
 pub fn RubyPositionValue::equal(Self, Self) -> Bool
 pub fn RubyPositionValue::not_equal(Self, Self) -> Bool
 pub fn RubyPositionValue::to_css(Self) -> String
 pub fn RubyPositionValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ScrollBehavior {
   ScrollBehaviorAuto
   ScrollBehaviorSmooth
-} derive(Eq, @debug.Debug)
+}
 pub fn ScrollBehavior::equal(Self, Self) -> Bool
 pub fn ScrollBehavior::not_equal(Self, Self) -> Bool
 pub fn ScrollBehavior::to_css(Self) -> String
 pub fn ScrollBehavior::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ScrollSnapAlignValue {
   ScrollSnapAlignValueNone
   ScrollSnapAlignValueStart
   ScrollSnapAlignValueEnd
   ScrollSnapAlignValueCenter
-} derive(Eq, @debug.Debug)
+}
 pub fn ScrollSnapAlignValue::equal(Self, Self) -> Bool
 pub fn ScrollSnapAlignValue::not_equal(Self, Self) -> Bool
 pub fn ScrollSnapAlignValue::to_css(Self) -> String
 pub fn ScrollSnapAlignValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ScrollSnapStopValue {
   ScrollSnapStopValueNormal
   ScrollSnapStopValueAlways
-} derive(Eq, @debug.Debug)
+}
 pub fn ScrollSnapStopValue::equal(Self, Self) -> Bool
 pub fn ScrollSnapStopValue::not_equal(Self, Self) -> Bool
 pub fn ScrollSnapStopValue::to_css(Self) -> String
 pub fn ScrollSnapStopValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ScrollSnapTypeValue {
   ScrollSnapTypeValueNone
   ScrollSnapTypeValueX
@@ -2432,83 +2509,91 @@ pub(all) enum ScrollSnapTypeValue {
   ScrollSnapTypeValueBlock
   ScrollSnapTypeValueInline
   ScrollSnapTypeValueBoth
-} derive(Eq, @debug.Debug)
+}
 pub fn ScrollSnapTypeValue::equal(Self, Self) -> Bool
 pub fn ScrollSnapTypeValue::not_equal(Self, Self) -> Bool
 pub fn ScrollSnapTypeValue::to_css(Self) -> String
 pub fn ScrollSnapTypeValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ScrollTimelineAxisValue {
   ScrollTimelineAxisValueBlock
   ScrollTimelineAxisValueInline
   ScrollTimelineAxisValueX
   ScrollTimelineAxisValueY
-} derive(Eq, @debug.Debug)
+}
 pub fn ScrollTimelineAxisValue::equal(Self, Self) -> Bool
 pub fn ScrollTimelineAxisValue::not_equal(Self, Self) -> Bool
 pub fn ScrollTimelineAxisValue::to_css(Self) -> String
 pub fn ScrollTimelineAxisValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ScrollbarWidthValue {
   ScrollbarWidthValueAuto
   ScrollbarWidthValueThin
   ScrollbarWidthValueNone
-} derive(Eq, @debug.Debug)
+}
 pub fn ScrollbarWidthValue::equal(Self, Self) -> Bool
 pub fn ScrollbarWidthValue::not_equal(Self, Self) -> Bool
 pub fn ScrollbarWidthValue::to_css(Self) -> String
 pub fn ScrollbarWidthValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ShapeRenderingValue {
   ShapeRenderingValueAuto
   ShapeRenderingValueOptimizeSpeed
   ShapeRenderingValueCrispEdges
   ShapeRenderingValueGeometricPrecision
-} derive(Eq, @debug.Debug)
+}
 pub fn ShapeRenderingValue::equal(Self, Self) -> Bool
 pub fn ShapeRenderingValue::not_equal(Self, Self) -> Bool
 pub fn ShapeRenderingValue::to_css(Self) -> String
 pub fn ShapeRenderingValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SpeakValue {
   SpeakValueAuto
   SpeakValueNever
   SpeakValueAlways
-} derive(Eq, @debug.Debug)
+}
 pub fn SpeakValue::equal(Self, Self) -> Bool
 pub fn SpeakValue::not_equal(Self, Self) -> Bool
 pub fn SpeakValue::to_css(Self) -> String
 pub fn SpeakValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum StrokeLinecapValue {
   StrokeLinecapValueButt
   StrokeLinecapValueRound
   StrokeLinecapValueSquare
-} derive(Eq, @debug.Debug)
+}
 pub fn StrokeLinecapValue::equal(Self, Self) -> Bool
 pub fn StrokeLinecapValue::not_equal(Self, Self) -> Bool
 pub fn StrokeLinecapValue::to_css(Self) -> String
 pub fn StrokeLinecapValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum StrokeLinejoinValue {
   StrokeLinejoinValueMiter
   StrokeLinejoinValueBevel
   StrokeLinejoinValueRound
-} derive(Eq, @debug.Debug)
+}
 pub fn StrokeLinejoinValue::equal(Self, Self) -> Bool
 pub fn StrokeLinejoinValue::not_equal(Self, Self) -> Bool
 pub fn StrokeLinejoinValue::to_css(Self) -> String
 pub fn StrokeLinejoinValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TableLayoutValue {
   TableLayoutValueAuto
   TableLayoutValueFixed
-} derive(Eq, @debug.Debug)
+}
 pub fn TableLayoutValue::equal(Self, Self) -> Bool
 pub fn TableLayoutValue::not_equal(Self, Self) -> Bool
 pub fn TableLayoutValue::to_css(Self) -> String
 pub fn TableLayoutValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextAlign {
   TextAlignStart
   TextAlignEnd
@@ -2517,117 +2602,128 @@ pub(all) enum TextAlign {
   TextAlignCenter
   TextAlignJustify
   TextAlignMatchParent
-} derive(Eq, @debug.Debug)
+}
 pub fn TextAlign::equal(Self, Self) -> Bool
 pub fn TextAlign::not_equal(Self, Self) -> Bool
 pub fn TextAlign::to_css(Self) -> String
 pub fn TextAlign::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextAnchorValue {
   TextAnchorValueStart
   TextAnchorValueMiddle
   TextAnchorValueEnd
-} derive(Eq, @debug.Debug)
+}
 pub fn TextAnchorValue::equal(Self, Self) -> Bool
 pub fn TextAnchorValue::not_equal(Self, Self) -> Bool
 pub fn TextAnchorValue::to_css(Self) -> String
 pub fn TextAnchorValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextBoxTrimValue {
   TextBoxTrimValueNone
   TextBoxTrimValueTrimStart
   TextBoxTrimValueTrimEnd
   TextBoxTrimValueTrimBoth
-} derive(Eq, @debug.Debug)
+}
 pub fn TextBoxTrimValue::equal(Self, Self) -> Bool
 pub fn TextBoxTrimValue::not_equal(Self, Self) -> Bool
 pub fn TextBoxTrimValue::to_css(Self) -> String
 pub fn TextBoxTrimValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextCombineUprightValue {
   TextCombineUprightValueNone
   TextCombineUprightValueAll
   TextCombineUprightValueDigits
-} derive(Eq, @debug.Debug)
+}
 pub fn TextCombineUprightValue::equal(Self, Self) -> Bool
 pub fn TextCombineUprightValue::not_equal(Self, Self) -> Bool
 pub fn TextCombineUprightValue::to_css(Self) -> String
 pub fn TextCombineUprightValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextDecorationLine {
   TextDecorationLineNone
   TextDecorationLineUnderline
   TextDecorationLineOverline
   TextDecorationLineLineThrough
-} derive(Eq, @debug.Debug)
+}
 pub fn TextDecorationLine::equal(Self, Self) -> Bool
 pub fn TextDecorationLine::not_equal(Self, Self) -> Bool
 pub fn TextDecorationLine::to_css(Self) -> String
 pub fn TextDecorationLine::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextDecorationSkipInkValue {
   TextDecorationSkipInkValueAuto
   TextDecorationSkipInkValueNone
   TextDecorationSkipInkValueAll
-} derive(Eq, @debug.Debug)
+}
 pub fn TextDecorationSkipInkValue::equal(Self, Self) -> Bool
 pub fn TextDecorationSkipInkValue::not_equal(Self, Self) -> Bool
 pub fn TextDecorationSkipInkValue::to_css(Self) -> String
 pub fn TextDecorationSkipInkValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextDecorationStyle {
   TextDecorationStyleSolid
   TextDecorationStyleDouble
   TextDecorationStyleDotted
   TextDecorationStyleDashed
   TextDecorationStyleWavy
-} derive(Eq, @debug.Debug)
+}
 pub fn TextDecorationStyle::equal(Self, Self) -> Bool
 pub fn TextDecorationStyle::not_equal(Self, Self) -> Bool
 pub fn TextDecorationStyle::to_css(Self) -> String
 pub fn TextDecorationStyle::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextJustifyValue {
   TextJustifyValueAuto
   TextJustifyValueNone
   TextJustifyValueInterWord
   TextJustifyValueInterCharacter
-} derive(Eq, @debug.Debug)
+}
 pub fn TextJustifyValue::equal(Self, Self) -> Bool
 pub fn TextJustifyValue::not_equal(Self, Self) -> Bool
 pub fn TextJustifyValue::to_css(Self) -> String
 pub fn TextJustifyValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextOrientationValue {
   TextOrientationValueMixed
   TextOrientationValueUpright
   TextOrientationValueSideways
-} derive(Eq, @debug.Debug)
+}
 pub fn TextOrientationValue::equal(Self, Self) -> Bool
 pub fn TextOrientationValue::not_equal(Self, Self) -> Bool
 pub fn TextOrientationValue::to_css(Self) -> String
 pub fn TextOrientationValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextOverflow {
   TextOverflowClip
   TextOverflowEllipsis
-} derive(Eq, @debug.Debug)
+}
 pub fn TextOverflow::equal(Self, Self) -> Bool
 pub fn TextOverflow::not_equal(Self, Self) -> Bool
 pub fn TextOverflow::to_css(Self) -> String
 pub fn TextOverflow::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextRenderingValue {
   TextRenderingValueAuto
   TextRenderingValueOptimizeSpeed
   TextRenderingValueOptimizeLegibility
   TextRenderingValueGeometricPrecision
-} derive(Eq, @debug.Debug)
+}
 pub fn TextRenderingValue::equal(Self, Self) -> Bool
 pub fn TextRenderingValue::not_equal(Self, Self) -> Bool
 pub fn TextRenderingValue::to_css(Self) -> String
 pub fn TextRenderingValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextTransform {
   TextTransformNone
   TextTransformCapitalize
@@ -2635,23 +2731,25 @@ pub(all) enum TextTransform {
   TextTransformLowercase
   TextTransformFullWidth
   TextTransformFullSizeKana
-} derive(Eq, @debug.Debug)
+}
 pub fn TextTransform::equal(Self, Self) -> Bool
 pub fn TextTransform::not_equal(Self, Self) -> Bool
 pub fn TextTransform::to_css(Self) -> String
 pub fn TextTransform::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextUnderlinePosition {
   TextUnderlinePositionAuto
   TextUnderlinePositionUnder
   TextUnderlinePositionLeft
   TextUnderlinePositionRight
-} derive(Eq, @debug.Debug)
+}
 pub fn TextUnderlinePosition::equal(Self, Self) -> Bool
 pub fn TextUnderlinePosition::not_equal(Self, Self) -> Bool
 pub fn TextUnderlinePosition::to_css(Self) -> String
 pub fn TextUnderlinePosition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextWrap {
   TextWrapWrap
   TextWrapNowrap
@@ -2659,53 +2757,58 @@ pub(all) enum TextWrap {
   TextWrapBalance
   TextWrapStable
   TextWrapPretty
-} derive(Eq, @debug.Debug)
+}
 pub fn TextWrap::equal(Self, Self) -> Bool
 pub fn TextWrap::not_equal(Self, Self) -> Bool
 pub fn TextWrap::to_css(Self) -> String
 pub fn TextWrap::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextWrapMode {
   TextWrapModeWrap
   TextWrapModeNowrap
-} derive(Eq, @debug.Debug)
+}
 pub fn TextWrapMode::equal(Self, Self) -> Bool
 pub fn TextWrapMode::not_equal(Self, Self) -> Bool
 pub fn TextWrapMode::to_css(Self) -> String
 pub fn TextWrapMode::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextWrapStyle {
   TextWrapStyleAuto
   TextWrapStyleBalance
   TextWrapStylePretty
   TextWrapStyleStable
-} derive(Eq, @debug.Debug)
+}
 pub fn TextWrapStyle::equal(Self, Self) -> Bool
 pub fn TextWrapStyle::not_equal(Self, Self) -> Bool
 pub fn TextWrapStyle::to_css(Self) -> String
 pub fn TextWrapStyle::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TransformBoxValue {
   TransformBoxValueContentBox
   TransformBoxValueBorderBox
   TransformBoxValueFillBox
   TransformBoxValueStrokeBox
   TransformBoxValueViewBox
-} derive(Eq, @debug.Debug)
+}
 pub fn TransformBoxValue::equal(Self, Self) -> Bool
 pub fn TransformBoxValue::not_equal(Self, Self) -> Bool
 pub fn TransformBoxValue::to_css(Self) -> String
 pub fn TransformBoxValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TransformStyle {
   TransformStyleFlat
   TransformStylePreserve3d
-} derive(Eq, @debug.Debug)
+}
 pub fn TransformStyle::equal(Self, Self) -> Bool
 pub fn TransformStyle::not_equal(Self, Self) -> Bool
 pub fn TransformStyle::to_css(Self) -> String
 pub fn TransformStyle::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TransitionProperty {
   TransitionPropertyNone
   TransitionPropertyAll
@@ -2713,7 +2816,7 @@ pub(all) enum TransitionProperty {
   TransitionPropertyTransform
   TransitionPropertyColor
   TransitionPropertyBackgroundColor
-} derive(Eq, @debug.Debug)
+}
 pub fn TransitionProperty::equal(Self, Self) -> Bool
 pub fn TransitionProperty::not_equal(Self, Self) -> Bool
 pub fn TransitionProperty::to_css(Self) -> String
@@ -2725,6 +2828,7 @@ pub struct TypographyDeclaration {
 pub fn TypographyDeclaration::to_declaration(Self) -> @ir.Declaration
 pub fn TypographyDeclaration::with_source(Self, @ir.SourceSpan) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum UnicodeBidiValue {
   UnicodeBidiValueNormal
   UnicodeBidiValueEmbed
@@ -2732,52 +2836,56 @@ pub(all) enum UnicodeBidiValue {
   UnicodeBidiValueBidiOverride
   UnicodeBidiValueIsolateOverride
   UnicodeBidiValuePlaintext
-} derive(Eq, @debug.Debug)
+}
 pub fn UnicodeBidiValue::equal(Self, Self) -> Bool
 pub fn UnicodeBidiValue::not_equal(Self, Self) -> Bool
 pub fn UnicodeBidiValue::to_css(Self) -> String
 pub fn UnicodeBidiValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum UserSelect {
   UserSelectAuto
   UserSelectText
   UserSelectNone
   UserSelectContain
   UserSelectAll
-} derive(Eq, @debug.Debug)
+}
 pub fn UserSelect::equal(Self, Self) -> Bool
 pub fn UserSelect::not_equal(Self, Self) -> Bool
 pub fn UserSelect::to_css(Self) -> String
 pub fn UserSelect::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum VectorEffectValue {
   VectorEffectValueNone
   VectorEffectValueNonScalingStroke
   VectorEffectValueNonScalingSize
   VectorEffectValueNonRotation
   VectorEffectValueFixedPosition
-} derive(Eq, @debug.Debug)
+}
 pub fn VectorEffectValue::equal(Self, Self) -> Bool
 pub fn VectorEffectValue::not_equal(Self, Self) -> Bool
 pub fn VectorEffectValue::to_css(Self) -> String
 pub fn VectorEffectValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ViewTimelineAxisValue {
   ViewTimelineAxisValueBlock
   ViewTimelineAxisValueInline
   ViewTimelineAxisValueX
   ViewTimelineAxisValueY
-} derive(Eq, @debug.Debug)
+}
 pub fn ViewTimelineAxisValue::equal(Self, Self) -> Bool
 pub fn ViewTimelineAxisValue::not_equal(Self, Self) -> Bool
 pub fn ViewTimelineAxisValue::to_css(Self) -> String
 pub fn ViewTimelineAxisValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Visibility {
   VisibilityVisible
   VisibilityHidden
   VisibilityCollapse
-} derive(Eq, @debug.Debug)
+}
 pub fn Visibility::equal(Self, Self) -> Bool
 pub fn Visibility::not_equal(Self, Self) -> Bool
 pub fn Visibility::to_css(Self) -> String
@@ -2789,6 +2897,7 @@ pub struct VisualDeclaration {
 pub fn VisualDeclaration::to_declaration(Self) -> @ir.Declaration
 pub fn VisualDeclaration::with_source(Self, @ir.SourceSpan) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum WhiteSpace {
   WhiteSpaceNormal
   WhiteSpacePre
@@ -2796,42 +2905,45 @@ pub(all) enum WhiteSpace {
   WhiteSpacePreWrap
   WhiteSpacePreLine
   WhiteSpaceBreakSpaces
-} derive(Eq, @debug.Debug)
+}
 pub fn WhiteSpace::equal(Self, Self) -> Bool
 pub fn WhiteSpace::not_equal(Self, Self) -> Bool
 pub fn WhiteSpace::to_css(Self) -> String
 pub fn WhiteSpace::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum WhiteSpaceCollapse {
   WhiteSpaceCollapseCollapse
   WhiteSpaceCollapsePreserve
   WhiteSpaceCollapsePreserveBreaks
   WhiteSpaceCollapsePreserveSpaces
   WhiteSpaceCollapseBreakSpaces
-} derive(Eq, @debug.Debug)
+}
 pub fn WhiteSpaceCollapse::equal(Self, Self) -> Bool
 pub fn WhiteSpaceCollapse::not_equal(Self, Self) -> Bool
 pub fn WhiteSpaceCollapse::to_css(Self) -> String
 pub fn WhiteSpaceCollapse::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum WordBreak {
   WordBreakNormal
   WordBreakBreakAll
   WordBreakKeepAll
   WordBreakBreakWord
-} derive(Eq, @debug.Debug)
+}
 pub fn WordBreak::equal(Self, Self) -> Bool
 pub fn WordBreak::not_equal(Self, Self) -> Bool
 pub fn WordBreak::to_css(Self) -> String
 pub fn WordBreak::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum WritingModeValue {
   WritingModeValueHorizontalTb
   WritingModeValueVerticalRl
   WritingModeValueVerticalLr
   WritingModeValueSidewaysRl
   WritingModeValueSidewaysLr
-} derive(Eq, @debug.Debug)
+}
 pub fn WritingModeValue::equal(Self, Self) -> Bool
 pub fn WritingModeValue::not_equal(Self, Self) -> Bool
 pub fn WritingModeValue::to_css(Self) -> String

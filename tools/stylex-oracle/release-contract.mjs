@@ -3,10 +3,10 @@
  * from the semantic lock so provenance can be checked without changing the
  * lock schema or the generated MoonBit table.
  */
-export const STYLEX_RELEASE_VERSION = '0.19.1';
-export const STYLEX_RELEASE_TAG = '0.19.1';
-export const STYLEX_RELEASE_COMMIT = '1fcb9a51cbecad2c82255e0f4b45cc072fa1a95a';
-export const BABEL_VERSION = '8.0.9';
+export const STYLEX_RELEASE_VERSION = '0.19.2';
+export const STYLEX_RELEASE_TAG = '0.19.2';
+export const STYLEX_RELEASE_COMMIT = 'd7e6174c5384c64b87bc5fde1f57eedd7c11c5aa';
+export const BABEL_VERSION = '8.1.3';
 
 export const ORACLE_PACKAGE_VERSIONS = Object.freeze({
   '@babel/core': BABEL_VERSION,
@@ -17,13 +17,13 @@ export const ORACLE_PACKAGE_VERSIONS = Object.freeze({
 
 const packageIntegrities = Object.freeze({
   '@babel/core':
-    'sha512-wXtyKlpR/pXf/u0vmib+OBakQaIzLglLcRoKpWxCHW/whqq7YfQYPD0IAAl9H/evi40MyLIjYYdvb6N+9DI2yA==',
+    'sha512-kcHuFAOr6mQDd9acrkBd138f+HzIjFmhPAP3yMKL+M3/ncMEYjd3JKvdK7G+b1FR9tc0uhzo9PqgXMtLIL/qzg==',
   '@stylexjs/babel-plugin':
-    'sha512-Ig3crX6MuGWDEAx+f89aLxTQUWVeEc2Aco2moIdcObyvo7hZJgU26rxJN3k7geFjhi+5dfna6TNR8iTRK0PQGA==',
+    'sha512-R6cB7Ym+IAvySNfmtRJ6CZ+83rjZ82Uw4wmG3YtwYY8vrnliUrYy9fOLvZ1nX407zeHNkCnE5AodEnjXXfOSYg==',
   '@stylexjs/shared':
-    'sha512-oFBtW0NPNLJOT1gLweWRNKrIJHjJMwOmSV7fgd6ewok4fwb/Nh95PEaYGKu+ZONk0nNghjLFfOwiIsxJdvh3TQ==',
+    'sha512-xjTZ/6T/1FV103F2bspmXoDRDy1gM/ZKYEHpQlUC0h4R5q7PqUV6k+DJbrayRAMwALIdzTf7zSTqteRde0ZXWQ==',
   '@stylexjs/stylex':
-    'sha512-JwNFm0MOYPqi+M4Ax5Un4ZxfZp4HEAX2sAWetZ88KALFcv1eEiHNJs75oO3V3U7RVWnzfkiM8i9eBowC3hqgUw==',
+    'sha512-l0fRhOBZ4rFiZ0GntYSlp4lYO5dPT11F3mLb7O4ShK6eE1WOjHtv9GHGQZuzHJbQkjcEaRjPSpBn6itI7yXc3Q==',
 });
 
 function parseOracleLock(lockText) {
@@ -70,8 +70,8 @@ export function oracleReleaseContractIssues({ manifest, lockText }) {
       }
     }
   }
-  if (manifest?.packageManager !== 'bun@1.4.4') {
-    issues.push('oracle packageManager must remain bun@1.4.4');
+  if (manifest?.packageManager !== 'bun@1.4.5') {
+    issues.push('oracle packageManager must remain bun@1.4.5');
   }
   return issues;
 }

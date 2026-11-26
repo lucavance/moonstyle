@@ -1,11 +1,12 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum BoxSizeKeyword {
   SizeAuto
   SizeNone
   SizeMinContent
   SizeMaxContent
   SizeFitContent
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn box_size_keyword(value : BoxSizeKeyword) -> BoxSize {
@@ -50,6 +51,7 @@ pub impl FlexBasisValueInput for BoxSize with fn flex_basis_value_expression(
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum FontSizeKeyword {
   FontXXSmall
   FontXSmall
@@ -61,7 +63,7 @@ pub(all) enum FontSizeKeyword {
   FontXXXLarge
   FontSmaller
   FontLarger
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn font_size_keyword(value : FontSizeKeyword) -> FontSize {
@@ -123,9 +125,10 @@ fn radius_operand(value : Expression) -> Expression {
 }
 
 ///|
+#derive(Eq, Debug)
 pub struct BorderRadii {
   expression : Expression
-} derive(Eq, Debug)
+}
 
 ///|
 /// Builds the CSS horizontal / vertical radius lists, each with 1–4 entries.

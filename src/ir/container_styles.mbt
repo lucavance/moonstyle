@@ -1,10 +1,11 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum ContainerStyleCondition {
   StyleEquals(@values.VariableUse, String)
   StyleNot(ContainerStyleCondition)
   StyleAll(Array[ContainerStyleCondition])
   StyleAny(Array[ContainerStyleCondition])
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ContainerStyleCondition with Eq::{equal, not_equal}

@@ -95,7 +95,7 @@ test('production artifacts are emitted by the native MoonBit extractor', () => {
   assert.equal(bundle.schemaVersion, 14);
   assert.equal(bundle.module, 'lampclaw/moonstyle/examples');
   assert.equal(bundle.mappingsPackage, 'lampclaw/moonstyle-validation/src/generated');
-  assert.equal(bundle.semantics.profile, 'stylex-0.19.1-application-order+font-aliases-v1');
+  assert.equal(bundle.semantics.profile, 'stylex-0.19.2-application-order+font-aliases-v1');
   assert.match(bundle.semantics.digest, /^sha256:[0-9a-f]{64}$/);
   const { semanticDigest, ...semanticBundle } = bundle;
   assert.equal(

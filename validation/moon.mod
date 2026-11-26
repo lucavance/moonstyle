@@ -5,7 +5,7 @@ version = "0.3.0"
 import {
   "lampclaw/moonstyle@0.3.0",
   "moonbit-community/rabbita@0.17.0",
-  "moonbitlang/x@0.5.6",
+  "moonbitlang/x@0.5.9",
 }
 
 readme = "README.md"
