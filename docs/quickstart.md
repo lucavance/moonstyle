@@ -89,7 +89,7 @@ version = "0.0.0"
 import {
   "lampclaw/moonstyle@0.3.0",
   "consumer/components@0.0.0",
-  "moonbit-community/rabbita@0.17.0",
+  "moonbit-community/rabbita@0.17.2",
 }
 preferred_target = "js"
 source = "src"

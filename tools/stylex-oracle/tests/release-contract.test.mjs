@@ -11,6 +11,7 @@ import {
   oracleReleaseContractIssues,
 } from '../release-contract.mjs';
 import { compileStylexSource } from '../stylex-compiler.mjs';
+import { APPLICATION_ORDER_OPTIONS } from '../../../verification/application-order.mjs';
 
 const root = path.resolve(import.meta.dirname, '../../..');
 const oracleRoot = path.join(root, 'tools', 'stylex-oracle');
@@ -32,7 +33,7 @@ describe(`StyleX ${STYLEX_RELEASE_TAG} release contract`, () => {
   test('pins the published release, Babel compiler, and provenance', () => {
     expect(STYLEX_RELEASE_VERSION).toBe('0.19.2');
     expect(STYLEX_RELEASE_COMMIT).toBe('d7e6174c5384c64b87bc5fde1f57eedd7c11c5aa');
-    expect(BABEL_VERSION).toBe('8.1.3');
+    expect(BABEL_VERSION).toBe('8.1.4');
     expect(oracleReleaseContractIssues({ manifest, lockText })).toEqual([]);
     expect(assertOracleReleaseContract({ manifest, lockText })).toEqual({
       stylexVersion: STYLEX_RELEASE_VERSION,
@@ -54,6 +55,24 @@ describe(`StyleX ${STYLEX_RELEASE_TAG} release contract`, () => {
     `);
     expect(compiled.rules).toHaveLength(1);
     expect(compiled.rules[0][1].ltr).toMatch(/^\.x[\w-]+\{content:"He said \\"hello\\""\}$/);
+  });
+
+  test('distinguishes selector-first and property-first hover composition', () => {
+    for (const [hover, active] of [
+      ["{ ':hover': { color: 'blue' } }", 'x1e2nbdu x17z2mba'],
+      ["{ color: { ':hover': 'blue' } }", 'x17z2mba'],
+    ]) {
+      const { code } = compile(
+        `
+        import * as stylex from '@stylexjs/stylex';
+        const styles = stylex.create({ base: { color: 'red' }, hover: ${hover} });
+        export const button = active => stylex.props(styles.base, active && styles.hover);
+      `,
+        APPLICATION_ORDER_OPTIONS,
+      );
+      const classes = Array.from(code.matchAll(/className: "([^"]+)"/g), (match) => match[1]);
+      expect(classes).toEqual(['x1e2nbdu', active]);
+    }
   });
 
   test('orders pixel max-width defineConsts breakpoints from wide to narrow', () => {

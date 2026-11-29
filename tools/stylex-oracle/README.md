@@ -7,7 +7,7 @@ the oracle graph; `verification/` has the other isolated Node lockfile.
 Vite+'s extended test graph may include Babel runtime and diagnostic helpers;
 the compiler and StyleX packages belong to this isolated package.
 
-The package pins Babel core 8.1.3 and `@stylexjs/babel-plugin`,
+The package pins Babel core 8.1.4 and `@stylexjs/babel-plugin`,
 `@stylexjs/shared`, and `@stylexjs/stylex` 0.19.2. It uses the repository's
 [pinned Bun and Node environment](../../toolchain.json). The current profile is
 `stylex-0.19.2-application-order+font-aliases-v1` with semantic-lock schema v4.
@@ -55,10 +55,9 @@ and max-width `defineConsts` ordering, generated max-width boundaries, and
 stable class identifiers between development and production. They characterize
 the maintenance oracle; the supported MoonBit surface is defined by the
 application-order contract below. Atoms, JS/TS/JSX authoring, upstream unplugin,
-and StyleX DevTools are outside the product scope. The post-release mixed
-responsive/print parser fix remains outside this oracle until a published release
-is adopted. MoonStyle's own typed media serialization has separate regression
-coverage; this does not adopt the upstream query simplifier or change the lock.
+and StyleX DevTools are outside the product scope. Release 0.19.2 contains the
+upstream mixed responsive/print parser fix. MoonStyle's typed media serializer
+has independent regression coverage.
 Tests assert the supported MoonStyle behavior without treating unreleased
 upstream output as the reference baseline. Follow
 [current status](../../docs/current-status.md) for the active contracts.

@@ -52,7 +52,7 @@ The authoritative [toolchain contract](../toolchain.json) selects:
 CSS inputs and coverage are defined in [data sources](data-sources.md).
 Module manifests pin MoonBit dependencies. StyleX 0.19.2 is an isolated,
 test-only oracle under `stylex-0.19.2-application-order+font-aliases-v1`.
-Standalone `.mbtx` scripts pin `moonbitlang/async` to 0.22.10. Initialize the
+Standalone `.mbtx` scripts pin `moonbitlang/async` to 0.22.11. Initialize the
 registry with `moon update` before running them on a fresh installation.
 
 ## Validation and delivery

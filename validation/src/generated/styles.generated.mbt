@@ -2553,4 +2553,4 @@ pub let dark : @runtime.CompiledStyle = @runtime.compiled_v5([
 ])
 
 ///|
-pub let bundle_ref : @moonstyle.DependencyRef = @moonstyle.dependency_ref("lampclaw/moonstyle/examples", "sha256:df0d869a80d679f5a42b9133664424b82c9a9194ca83b7c3ac237441abb6a41c")
+pub let bundle_ref : @moonstyle.DependencyRef = @moonstyle.dependency_ref("lampclaw/moonstyle/examples", "sha256:0dbe2b510f012b0ae14a652b5d9b4da114baa6f652dd4a9114dd3067906e611a")

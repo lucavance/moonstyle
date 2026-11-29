@@ -1,6 +1,6 @@
 # StyleX compatibility
 
-Reviewed on 2026-11-26 against the published
+Reviewed on 2026-11-29 against the published
 [StyleX 0.19.2 release](https://github.com/meta/stylex/releases/tag/0.19.2),
 commit `d7e6174c5384c64b87bc5fde1f57eedd7c11c5aa`. The isolated oracle pins this
 release. Upstream main changes are reviewed separately and do not silently
@@ -36,8 +36,8 @@ of the thirteen syntax categories currently listed in the
 
 ## CSS and resolution boundaries
 
-The generated metadata covers **392 of 823 WebRef properties (47.6%)**.
-The remaining classifications are 198 unsupported grammars, 226 unsafe-only
+The generated metadata covers **392 of 842 WebRef properties (46.6%)**.
+The remaining classifications are 216 unsupported grammars, 227 unsafe-only
 properties and seven deprecated properties. This measures property names,
 not the fraction of all valid CSS values or browser support.
 
@@ -48,14 +48,29 @@ will-change accepts reviewed hints; compound whitespace/wrapping grammars are
 not exposed wholesale. Data versions stay fixed independently of StyleX.
 
 The semantic lock tests 392 typed property representatives and one supplemental
-font shorthand using **application-order**. Upstream's
-[default configuration](https://stylexjs.com/docs/api/configuration/babel-plugin)
-is property-specificity; MoonStyle deliberately keeps application-order.
+font shorthand using **application-order**. StyleX 0.19.2 defaults to
+property-specificity. On November 19 upstream main switched the default to
+application-order. MoonStyle selects application-order explicitly in its
+released-compiler tests. [Upstream change](https://github.com/meta/stylex/pull/2056)
 Per-declaration named layers exist, while a global layer-order configuration
 and layer-prefix policy remain unimplemented. React, JSX/TSX, Babel plugins
 and atoms are not MoonBit authoring APIs.
 
 ## Upstream main review
+
+The reviewed main revision is `30618e370f108bcd85da06c04dae06a20d5c00fa`,
+21 commits after the 0.19.2 release. The upstream `props-and-merge` fixture
+applies a selector-first hover rule. The inactive class is `x1e2nbdu` and
+the active classes are `x1e2nbdu x17z2mba`. In MoonStyle the equivalent
+active rule declares both the base color and its hover value. A separately
+composed hover-only color replaces the base color slot, matching StyleX's
+property-first form. The MoonBit and Babel tests assert these exact class names.
+[Upstream fixture](https://github.com/meta/stylex/tree/30618e370f108bcd85da06c04dae06a20d5c00fa/packages/compiler-conformance/fixtures/props-and-merge) · [MoonBit regression](../src/style_wbtest.mbt) · [Pinned Babel comparison](../tools/stylex-oracle/tests/release-contract.test.mjs)
+
+Upstream also fixed empty class tokens from dynamically bound padding.
+MoonStyle records eight null longhand resets for that shorthand. The regression
+composes it with `padding-left` in both orders and checks the dynamic binding.
+[Upstream fix](https://github.com/meta/stylex/pull/2055) · [Executable case](../src/style_wbtest.mbt)
 
 | Area | Decision and executable evidence |
 | --- | --- |

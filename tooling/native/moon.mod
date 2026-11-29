@@ -15,6 +15,6 @@ readme = "README.md"
 description = "Native project tools for MoonStyle"
 
 import {
-  "moonbitlang/async@0.22.10",
+  "moonbitlang/async@0.22.11",
   "moonbitlang/x@0.5.9",
 }

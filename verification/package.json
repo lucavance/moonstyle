@@ -11,8 +11,8 @@
   "type": "module",
   "devDependencies": {
     "@lampclaw/moonstyle-tooling": "workspace:*",
-    "@mdn/browser-compat-data": "8.1.10",
-    "@webref/css": "8.7.10",
+    "@mdn/browser-compat-data": "8.1.11",
+    "@webref/css": "8.8.1",
     "css-tree": "3.2.1",
     "playwright": "1.65.1",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
@@ -20,7 +20,7 @@
   },
   "overrides": {
     "browserslist": "4.29.6",
-    "postcss": "8.5.33",
+    "postcss": "8.5.34",
     "source-map-js": "1.2.4",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
   },

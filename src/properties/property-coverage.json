@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "sources": {
-    "@webref/css": "8.7.10",
-    "@mdn/browser-compat-data": "8.1.10",
+    "@webref/css": "8.8.1",
+    "@mdn/browser-compat-data": "8.1.11",
     "css-tree": "3.2.1"
   },
   "summary": {
-    "unsafe-only": 226,
-    "unsupported-grammar": 198,
+    "unsafe-only": 227,
+    "unsupported-grammar": 216,
     "typed": 392,
     "deprecated": 7
   },
@@ -22,16 +22,16 @@
     },
     {
       "cssName": "-webkit-align-items",
-      "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position>",
-      "syntaxAstDigest": "sha256:e2c049ac952cf2e0c5d7c9946e7346c7c02e1834b800924c4003e2e067c1548e",
+      "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-origin",
+      "syntaxAstDigest": "sha256:1b18900b893f965ba39783d838625ed19b41edd98a3e88eb81f265657152fbe3",
       "grammarTier": "tier-c",
       "classification": "unsafe-only",
       "reason": "unsupported-type-baseline-position"
     },
     {
       "cssName": "-webkit-align-self",
-      "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position>",
-      "syntaxAstDigest": "sha256:9bae67a98c8844edc7ec98ebc826e18dff2ed46d0ced38292ce033145e5f2797",
+      "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position> | anchor-origin | anchor-center",
+      "syntaxAstDigest": "sha256:207c25bc9aa8bf01df3a072b216f92cad1f997554bd758111b30e594da65d345",
       "grammarTier": "tier-c",
       "classification": "unsafe-only",
       "reason": "unsupported-type-overflow-position"
@@ -590,16 +590,16 @@
     },
     {
       "cssName": "align-items",
-      "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position>",
-      "syntaxAstDigest": "sha256:e2c049ac952cf2e0c5d7c9946e7346c7c02e1834b800924c4003e2e067c1548e",
+      "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-origin",
+      "syntaxAstDigest": "sha256:1b18900b893f965ba39783d838625ed19b41edd98a3e88eb81f265657152fbe3",
       "grammarTier": "tier-b",
       "classification": "typed",
       "reason": "reviewed-adapter:unsupported-type-baseline-position"
     },
     {
       "cssName": "align-self",
-      "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position> | anchor-center",
-      "syntaxAstDigest": "sha256:f23d3c1fe9d9438f870fd54bf9d3fbd76f2bc5f7d61a7565f1a27ae13d290f96",
+      "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position> | anchor-origin | anchor-center",
+      "syntaxAstDigest": "sha256:207c25bc9aa8bf01df3a072b216f92cad1f997554bd758111b30e594da65d345",
       "grammarTier": "tier-b",
       "classification": "typed",
       "reason": "reviewed-adapter:unsupported-type-overflow-position"
@@ -2233,16 +2233,16 @@
       "syntax": "<'corner-shape'> || <'border-radius'>",
       "syntaxAstDigest": "sha256:53852aac6540c6d255122b1196b271ba1b4531fed92885c1e3ddd6c8a8cd1cab",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-block-end",
       "syntax": "<'corner-top-shape'> || <'border-top-radius'>",
       "syntaxAstDigest": "sha256:6dfb25f1a522c20fb8699cb6bbff6707fdc9a95fe527cacadaa024487c3911e7",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-block-end-shape",
@@ -2257,8 +2257,8 @@
       "syntax": "<'corner-top-shape'> || <'border-top-radius'>",
       "syntaxAstDigest": "sha256:6dfb25f1a522c20fb8699cb6bbff6707fdc9a95fe527cacadaa024487c3911e7",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-block-start-shape",
@@ -2273,16 +2273,16 @@
       "syntax": "<'corner-top-shape'> || <'border-top-radius'>",
       "syntaxAstDigest": "sha256:6dfb25f1a522c20fb8699cb6bbff6707fdc9a95fe527cacadaa024487c3911e7",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-bottom-left",
       "syntax": "<'corner-top-left-shape'> || <'border-top-left-radius'>",
       "syntaxAstDigest": "sha256:58888153632f362fe414ef15596a6a31064d1d6a0238a00070b055007813b7dc",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-bottom-left-shape",
@@ -2297,8 +2297,8 @@
       "syntax": "<'corner-top-left-shape'> || <'border-top-left-radius'>",
       "syntaxAstDigest": "sha256:58888153632f362fe414ef15596a6a31064d1d6a0238a00070b055007813b7dc",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-bottom-right-shape",
@@ -2321,8 +2321,8 @@
       "syntax": "<'corner-top-left-shape'> || <'border-top-left-radius'>",
       "syntaxAstDigest": "sha256:58888153632f362fe414ef15596a6a31064d1d6a0238a00070b055007813b7dc",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-end-end-shape",
@@ -2337,8 +2337,8 @@
       "syntax": "<'corner-top-left-shape'> || <'border-top-left-radius'>",
       "syntaxAstDigest": "sha256:58888153632f362fe414ef15596a6a31064d1d6a0238a00070b055007813b7dc",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-end-start-shape",
@@ -2353,8 +2353,8 @@
       "syntax": "<'corner-top-shape'> || <'border-top-radius'>",
       "syntaxAstDigest": "sha256:6dfb25f1a522c20fb8699cb6bbff6707fdc9a95fe527cacadaa024487c3911e7",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-inline-end-shape",
@@ -2369,8 +2369,8 @@
       "syntax": "<'corner-top-shape'> || <'border-top-radius'>",
       "syntaxAstDigest": "sha256:6dfb25f1a522c20fb8699cb6bbff6707fdc9a95fe527cacadaa024487c3911e7",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-inline-start-shape",
@@ -2385,8 +2385,8 @@
       "syntax": "<'corner-top-shape'> || <'border-top-radius'>",
       "syntaxAstDigest": "sha256:6dfb25f1a522c20fb8699cb6bbff6707fdc9a95fe527cacadaa024487c3911e7",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-left-shape",
@@ -2401,8 +2401,8 @@
       "syntax": "<'corner-top-shape'> || <'border-top-radius'>",
       "syntaxAstDigest": "sha256:6dfb25f1a522c20fb8699cb6bbff6707fdc9a95fe527cacadaa024487c3911e7",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-right-shape",
@@ -2425,8 +2425,8 @@
       "syntax": "<'corner-top-left-shape'> || <'border-top-left-radius'>",
       "syntaxAstDigest": "sha256:58888153632f362fe414ef15596a6a31064d1d6a0238a00070b055007813b7dc",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-start-end-shape",
@@ -2441,8 +2441,8 @@
       "syntax": "<'corner-top-left-shape'> || <'border-top-left-radius'>",
       "syntaxAstDigest": "sha256:58888153632f362fe414ef15596a6a31064d1d6a0238a00070b055007813b7dc",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-start-start-shape",
@@ -2457,16 +2457,16 @@
       "syntax": "<'corner-top-shape'> || <'border-top-radius'>",
       "syntaxAstDigest": "sha256:6dfb25f1a522c20fb8699cb6bbff6707fdc9a95fe527cacadaa024487c3911e7",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-top-left",
       "syntax": "<'corner-top-left-shape'> || <'border-top-left-radius'>",
       "syntaxAstDigest": "sha256:58888153632f362fe414ef15596a6a31064d1d6a0238a00070b055007813b7dc",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-top-left-shape",
@@ -2481,8 +2481,8 @@
       "syntax": "<'corner-top-left-shape'> || <'border-top-left-radius'>",
       "syntaxAstDigest": "sha256:58888153632f362fe414ef15596a6a31064d1d6a0238a00070b055007813b7dc",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "corner-top-right-shape",
@@ -2619,6 +2619,38 @@
       "grammarTier": "tier-a",
       "classification": "typed",
       "reason": "supported-definition-syntax"
+    },
+    {
+      "cssName": "environment",
+      "syntax": "[ [ auto | none | <dashed-ident> ] || <number [0,∞]> || <angle> ]#",
+      "syntaxAstDigest": "sha256:b5dfcd440eb4833c715f175992bd486d04e4d9dbc798d438a8252c2b04113fb1",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "unsupported-type-dashed-ident"
+    },
+    {
+      "cssName": "environment-intensity",
+      "syntax": "<number [0,∞]>#",
+      "syntaxAstDigest": "sha256:a7ce34298ef372f881edd4a81885821eecb4ada2dcd83c9e728dbad416a8d511",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+    },
+    {
+      "cssName": "environment-map",
+      "syntax": "[ auto | none | <dashed-ident> ]#",
+      "syntaxAstDigest": "sha256:269af9982fa42d82000e91a48e609de54740a7fe94df04cfb372026484afad08",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "unsupported-type-dashed-ident"
+    },
+    {
+      "cssName": "environment-rotate",
+      "syntax": "<angle>#",
+      "syntaxAstDigest": "sha256:2ead5c5652d927e9ab589cc650b67fd72307d68cd2444a54517df22599d755f8",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
     },
     {
       "cssName": "event-trigger",
@@ -3125,6 +3157,14 @@
       "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
+      "cssName": "front-limit",
+      "syntax": "<length [0,∞]> | max",
+      "syntaxAstDigest": "sha256:740d2fd03e39d4c16b88874f1cc2cb5eadf17c17b39255e265d8ab1f6e9f0942",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+    },
+    {
       "cssName": "gap",
       "syntax": "<'row-gap'> <'column-gap'>?",
       "syntaxAstDigest": "sha256:1b281f6f59da8a5891203a73d28569287d6911ad74b134d640c19dd0dfd5e290",
@@ -3430,11 +3470,19 @@
     },
     {
       "cssName": "inset",
-      "syntax": "<'top'>{1,4}",
-      "syntaxAstDigest": "sha256:4a2ab5c4501f683a9cc68fcbc6dc24d0570a22ccd9d8639b57b7e329c09ebe40",
-      "grammarTier": "tier-a",
+      "syntax": "<'top'>{1,4} | <'top'>{1,4} / <'inset-back'> <'inset-front'>?",
+      "syntaxAstDigest": "sha256:9d6b6d90322496a961ec6400664676b40ecad364ee441bcbdf6013f20f84cc0b",
+      "grammarTier": "tier-b",
       "classification": "typed",
-      "reason": "supported-definition-syntax"
+      "reason": "reviewed-adapter:unsupported-token-sequence"
+    },
+    {
+      "cssName": "inset-back",
+      "syntax": "<'top'>",
+      "syntaxAstDigest": "sha256:2a0c6a0da725423b129ac18606f229322157e15ecf173f968633c76d6fd37c20",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
     },
     {
       "cssName": "inset-block",
@@ -3461,6 +3509,22 @@
       "reason": "supported-definition-syntax"
     },
     {
+      "cssName": "inset-bottom",
+      "syntax": "<'top'>",
+      "syntaxAstDigest": "sha256:2a0c6a0da725423b129ac18606f229322157e15ecf173f968633c76d6fd37c20",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+    },
+    {
+      "cssName": "inset-front",
+      "syntax": "<'top'>",
+      "syntaxAstDigest": "sha256:2a0c6a0da725423b129ac18606f229322157e15ecf173f968633c76d6fd37c20",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+    },
+    {
       "cssName": "inset-inline",
       "syntax": "<'top'>{1,2}",
       "syntaxAstDigest": "sha256:175edc1d043314dc0ba916f86b24f7b0866d6fc8f7e73de243b8bce5f8b6136a",
@@ -3483,6 +3547,30 @@
       "grammarTier": "tier-a",
       "classification": "typed",
       "reason": "supported-definition-syntax"
+    },
+    {
+      "cssName": "inset-left",
+      "syntax": "<'top'>",
+      "syntaxAstDigest": "sha256:2a0c6a0da725423b129ac18606f229322157e15ecf173f968633c76d6fd37c20",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+    },
+    {
+      "cssName": "inset-right",
+      "syntax": "<'top'>",
+      "syntaxAstDigest": "sha256:2a0c6a0da725423b129ac18606f229322157e15ecf173f968633c76d6fd37c20",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+    },
+    {
+      "cssName": "inset-top",
+      "syntax": "<'top'>",
+      "syntaxAstDigest": "sha256:2a0c6a0da725423b129ac18606f229322157e15ecf173f968633c76d6fd37c20",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
     },
     {
       "cssName": "interactivity",
@@ -3542,16 +3630,16 @@
     },
     {
       "cssName": "justify-items",
-      "syntax": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ]",
-      "syntaxAstDigest": "sha256:1ec9cfc103aadbe3da5e7eb7879ebc24fb9da768dde7b7c977a0d6915d8e12cc",
+      "syntax": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ] | anchor-origin",
+      "syntaxAstDigest": "sha256:b3315b534aa9fd4dcfab9a68665b6ff31ece97141535d56d6d107d6ab8668e22",
       "grammarTier": "tier-b",
       "classification": "typed",
       "reason": "reviewed-adapter:unsupported-type-baseline-position"
     },
     {
       "cssName": "justify-self",
-      "syntax": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-center",
-      "syntaxAstDigest": "sha256:6c448fa7792b3eb9e428508593eee274c22fecde9157a25ffd11f65645da0d42",
+      "syntax": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-origin | anchor-center",
+      "syntaxAstDigest": "sha256:c6cc4e7bfc1961a566f0863ff946c37f20f959ac9e0d2373ab475866991b29a4",
       "grammarTier": "tier-b",
       "classification": "typed",
       "reason": "reviewed-adapter:unsupported-type-overflow-position"
@@ -4453,6 +4541,14 @@
       "reason": "supported-definition-syntax"
     },
     {
+      "cssName": "overscroll-container-type",
+      "syntax": "auto | push | overlay | none",
+      "syntaxAstDigest": "sha256:4ad10dc4b20e9d62204c78f53a7a2f8ddc77ef5faaa953b3c67139bcbabd3332",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+    },
+    {
       "cssName": "padding",
       "syntax": "<'padding-top'>{1,4}",
       "syntaxAstDigest": "sha256:b41faef012f0017b8736b61b1f205740622a92e98bfa0ee60b188ac4aca11992",
@@ -4638,19 +4734,19 @@
     },
     {
       "cssName": "place-items",
-      "syntax": "<'align-items'> <'justify-items'>?",
-      "syntaxAstDigest": "sha256:767e15893cff725aac75754fcda373b2fd325ac1c40e1dec5acd074d3d38cebd",
-      "grammarTier": "tier-a",
+      "syntax": "<'align-items'> <'justify-items'>? | <'align-items'> <'justify-items'>? / <'z-align-items'>",
+      "syntaxAstDigest": "sha256:9555501538ef5445c98d0c2b33d6353c7f2f3a9fa787e7e8b3ce2d3b32c47bb7",
+      "grammarTier": "tier-b",
       "classification": "typed",
-      "reason": "supported-definition-syntax"
+      "reason": "reviewed-adapter:unsupported-token-sequence"
     },
     {
       "cssName": "place-self",
-      "syntax": "<'align-self'> <'justify-self'>?",
-      "syntaxAstDigest": "sha256:af375125d4b31ed919501c1af62afe3968e25abcc04cf8260a080d9427d9835f",
-      "grammarTier": "tier-a",
+      "syntax": "<'align-self'> <'justify-self'>? | <'align-self'> <'justify-self'>? / <'z-align-self'>",
+      "syntaxAstDigest": "sha256:f340cb262794e4263bc54646292a6794d2a1bdd014b6f1abb2b69cd6c39181a1",
+      "grammarTier": "tier-b",
       "classification": "typed",
-      "reason": "supported-definition-syntax"
+      "reason": "reviewed-adapter:unsupported-token-sequence"
     },
     {
       "cssName": "pointer-events",
@@ -4685,9 +4781,33 @@
       "reason": "unsupported-type-dashed-ident"
     },
     {
+      "cssName": "portal-action",
+      "syntax": "none | orbit || resize || [ pan | pan-inline || pan-block || pan-x || pan-y || pan-z ]",
+      "syntaxAstDigest": "sha256:fae98d695b311a2cf5e7e01ed1ad939c39204ab43bb856631f38b487934aa514",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+    },
+    {
+      "cssName": "portal-stage",
+      "syntax": "[ auto | <length> ]{1,4} [ / [ auto | <length> ]{1,2} ]?",
+      "syntaxAstDigest": "sha256:4d1eef9018ae0c16cf91a9d121b463f4e4d3543dc4aea1c75da9bfff95bcfe29",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "unsupported-token-sequence"
+    },
+    {
+      "cssName": "portal-transform",
+      "syntax": "none | auto | auto? <transform-list> | <transform-list> auto <transform-list>?",
+      "syntaxAstDigest": "sha256:07bc9d3a1c81e2ced337a39d331a2dd685ed04d311058e260f66d2f28059976e",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "unsupported-type-transform-list"
+    },
+    {
       "cssName": "position",
-      "syntax": "static | relative | absolute | sticky | fixed | <running()>",
-      "syntaxAstDigest": "sha256:e168eb7b1cc96665e7f0fb7c3c994bef3a8f427ecb86f61158c368ad1a035a13",
+      "syntax": "static | relative | absolute | sticky | fixed | spatial-absolute | <running()>",
+      "syntaxAstDigest": "sha256:cfe60f7254b6d1c37ca5be811ee8d90825921bc2337ee33d00de1d4e07125955",
       "grammarTier": "tier-b",
       "classification": "typed",
       "reason": "reviewed-adapter:unsupported-type-running()"
@@ -4702,11 +4822,19 @@
     },
     {
       "cssName": "position-area",
-      "syntax": "none | <position-area>",
-      "syntaxAstDigest": "sha256:f44b933465af33c871d9faba165752f9feb094cc5688b4c42efdc482d9b986dd",
+      "syntax": "none | <position-area> | [ front | center | back | span-front | span-back | span-all ]? | origin",
+      "syntaxAstDigest": "sha256:4132f3a3cc0afd2c6960bad5a2ee969b6f38afdb259474e640bb75968aeca663",
       "grammarTier": "tier-b",
       "classification": "typed",
       "reason": "reviewed-adapter:unsupported-type-position-area"
+    },
+    {
+      "cssName": "position-context",
+      "syntax": "container | anchor",
+      "syntaxAstDigest": "sha256:f9541187bba46fff1593079415b6d501199b252d525e7fe2f725cb9768bcd581",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
     },
     {
       "cssName": "position-try",
@@ -5469,6 +5597,14 @@
       "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
     },
     {
+      "cssName": "spatial",
+      "syntax": "none | page | portal",
+      "syntaxAstDigest": "sha256:10e92a93830cf0fd7aa3c64dee4bbb78bc760300101543248f81a119bded02e6",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+    },
+    {
       "cssName": "spatial-navigation-action",
       "syntax": "auto | focus | scroll",
       "syntaxAstDigest": "sha256:c7cb746e393819b9bd2fb6b6ad443c877c2d41e8541d74510647b0656bb7403e",
@@ -5761,8 +5897,8 @@
       "syntax": "<number [0,∞]>",
       "syntaxAstDigest": "sha256:fe1e910c33553f838fa691b4ff939b82263ec0c299415b0a881e9f7ea01a03d1",
       "grammarTier": "tier-c",
-      "classification": "unsafe-only",
-      "reason": "missing-browser-compat-data:missing-reviewed-capability-family"
+      "classification": "unsupported-grammar",
+      "reason": "not-yet-mapped-to-a-safe-value-type:missing-reviewed-capability-family"
     },
     {
       "cssName": "text-box",
@@ -6579,6 +6715,22 @@
       "grammarTier": "tier-a",
       "classification": "typed",
       "reason": "supported-definition-syntax"
+    },
+    {
+      "cssName": "z-align-items",
+      "syntax": "<overflow-position>? [ normal | front | center | back ] | anchor-origin",
+      "syntaxAstDigest": "sha256:b2313a6d70ce8a08710c6e567655f8c71764e241428d6ffcf9403092172b5b17",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "unsupported-type-overflow-position"
+    },
+    {
+      "cssName": "z-align-self",
+      "syntax": "auto | <overflow-position>? [ normal | front | center | back ] | anchor-origin",
+      "syntaxAstDigest": "sha256:755ab35ce65d938e60e01a33dcd4dd42951545aa2e0e11cfccebe1dcc5b5624b",
+      "grammarTier": "tier-c",
+      "classification": "unsafe-only",
+      "reason": "unsupported-type-overflow-position"
     },
     {
       "cssName": "z-index",

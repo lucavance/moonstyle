@@ -5,8 +5,8 @@ Its inputs are pinned in the isolated [verification manifest](../verification/pa
 
 | Dataset | Version | Role |
 | --- | --- | --- |
-| `@webref/css` | 8.7.10 | Standards definitions and CSS grammars |
-| `@mdn/browser-compat-data` | 8.1.10 | Compatibility annotations |
+| `@webref/css` | 8.8.1 | Standards definitions and CSS grammars |
+| `@mdn/browser-compat-data` | 8.1.11 | Compatibility annotations |
 | `css-tree` | 3.2.1 | Snapshot export and independent grammar validation |
 
 Generated MoonBit sources are committed; consuming the library does not require
@@ -22,11 +22,17 @@ exact contract methods, metadata and exhaustive coverage.
 
 | Coverage | Count |
 | --- | --- |
-| WebRef properties | 823 |
+| WebRef properties | 842 |
 | Typed properties | 392 |
-| Unsupported grammar | 198 |
-| Unsafe-only | 226 |
+| Unsupported grammar | 216 |
+| Unsafe-only | 227 |
 | Deprecated | 7 |
+
+WebRef 8.8.1 adds 19 property names and revises the grammars of 11 existing
+names. The alignment families add `anchor-origin`, `position` adds
+`spatial-absolute`, and `inset` gains a slash form for depth. The existing
+MoonBit adapters expose their reviewed values. The per-property syntax and
+classification are recorded in the [coverage data](../src/properties/property-coverage.json).
 
 The typed surface covers primitives, keyword enums, composites, themes, paint,
 and named page selection. Scalar profile `stable-scalar-v2` contains 54 primitives, 60 keyword enums,

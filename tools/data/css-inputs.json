@@ -1,17 +1,17 @@
 {
-  "digest": "sha256:03e284cd3975cf46570aa2d2350f6d7960e9cf4a68d4178fc72ab300e1f60009",
+  "digest": "sha256:a3851ecf43dbb9442c8eefaab5263e96070d6fc0334f1dd9a08e8d87d91b7395",
   "payload": {
     "schemaVersion": 1,
     "sources": {
       "@webref/css": {
-        "version": "8.7.10",
+        "version": "8.8.1",
         "license": "MIT",
-        "digest": "sha256:f9461c26f87a064fbadb00e9bf4be8be20d97c652d5e63cb70ac9d39f6d155b4"
+        "digest": "sha256:5f468e93040d0250f5d546cd8a8e35fe4ea2a2d55c2b185a310f7032b612879e"
       },
       "@mdn/browser-compat-data": {
-        "version": "8.1.10",
+        "version": "8.1.11",
         "license": "CC0-1.0",
-        "digest": "sha256:3a3c921203de46636dea075d95616bee650463c0b3e1184df0c4e3b6d2c8cc27"
+        "digest": "sha256:5e52d68a72b41ee82c3f5b4b3627b15c908db24d5662af83355200183a2ac79d"
       },
       "css-tree": {
         "version": "3.2.1",
@@ -107,8 +107,8 @@
           "WebkitAlignItems",
           "webkitAlignItems"
         ],
-        "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position>",
         "extended": [],
+        "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-origin",
         "ast": {
           "combinator": "|",
           "disallowEmpty": false,
@@ -150,6 +150,10 @@
                 }
               ],
               "type": "Group"
+            },
+            {
+              "name": "anchor-origin",
+              "type": "Keyword"
             }
           ],
           "type": "Group"
@@ -169,6 +173,7 @@
           "1px solid #000": false,
           "1px thin": false,
           "1s": false,
+          "anchor-origin": false,
           "normal": true,
           "red": false,
           "solid": false,
@@ -186,8 +191,8 @@
           "WebkitAlignSelf",
           "webkitAlignSelf"
         ],
-        "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position>",
         "extended": [],
+        "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position> | anchor-origin | anchor-center",
         "ast": {
           "combinator": "|",
           "disallowEmpty": false,
@@ -241,6 +246,14 @@
               "name": "baseline-position",
               "opts": null,
               "type": "Type"
+            },
+            {
+              "name": "anchor-origin",
+              "type": "Keyword"
+            },
+            {
+              "name": "anchor-center",
+              "type": "Keyword"
             }
           ],
           "type": "Group"
@@ -260,6 +273,8 @@
           "1px solid #000": false,
           "1px thin": false,
           "1s": false,
+          "anchor-center": true,
+          "anchor-origin": false,
           "auto": true,
           "normal": true,
           "red": false,
@@ -4256,8 +4271,10 @@
           "align-items",
           "alignItems"
         ],
-        "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position>",
-        "extended": [],
+        "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-origin",
+        "extended": [
+          "https://drafts.csswg.org/css-spatial-1/"
+        ],
         "ast": {
           "combinator": "|",
           "disallowEmpty": false,
@@ -4299,6 +4316,10 @@
                 }
               ],
               "type": "Group"
+            },
+            {
+              "name": "anchor-origin",
+              "type": "Keyword"
             }
           ],
           "type": "Group"
@@ -4322,6 +4343,7 @@
           "1px solid #000": false,
           "1px thin": false,
           "1s": false,
+          "anchor-origin": false,
           "normal": true,
           "red": false,
           "solid": false,
@@ -4344,8 +4366,9 @@
           "align-self",
           "alignSelf"
         ],
-        "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position> | anchor-center",
+        "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position> | anchor-origin | anchor-center",
         "extended": [
+          "https://drafts.csswg.org/css-spatial-1/",
           "https://drafts.csswg.org/css-anchor-position-1/#propdef-align-self"
         ],
         "ast": {
@@ -4403,6 +4426,10 @@
               "type": "Type"
             },
             {
+              "name": "anchor-origin",
+              "type": "Keyword"
+            },
+            {
               "name": "anchor-center",
               "type": "Keyword"
             }
@@ -4429,6 +4456,7 @@
           "1px thin": false,
           "1s": false,
           "anchor-center": true,
+          "anchor-origin": false,
           "auto": true,
           "normal": true,
           "red": false,
@@ -18762,7 +18790,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -18819,7 +18851,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -18939,7 +18975,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -19059,7 +19099,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -19116,7 +19160,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -19228,7 +19276,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -19403,7 +19455,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -19515,7 +19571,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -19627,7 +19687,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -19747,7 +19811,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -19867,7 +19935,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -19987,7 +20059,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -20172,7 +20248,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -20284,7 +20364,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -20396,7 +20480,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -20453,7 +20541,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -20565,7 +20657,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -21807,6 +21903,296 @@
           "hide": true,
           "red": false,
           "show": true,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "environment",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-environment",
+        "initial": "see individual properties",
+        "appliesTo": "see individual properties",
+        "inherited": "see individual properties",
+        "percentages": "see individual properties",
+        "computedValue": "see individual properties",
+        "animationType": "see individual properties",
+        "canonicalOrder": "per grammar",
+        "styleDeclaration": [
+          "environment"
+        ],
+        "longhands": [
+          "environment-map",
+          "environment-intensity",
+          "environment-rotate"
+        ],
+        "syntax": "[ [ auto | none | <dashed-ident> ] || <number [0,∞]> || <angle> ]#",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "comma": true,
+              "max": 0,
+              "min": 1,
+              "term": {
+                "combinator": "||",
+                "disallowEmpty": false,
+                "explicit": true,
+                "terms": [
+                  {
+                    "combinator": "|",
+                    "disallowEmpty": false,
+                    "explicit": true,
+                    "terms": [
+                      {
+                        "name": "auto",
+                        "type": "Keyword"
+                      },
+                      {
+                        "name": "none",
+                        "type": "Keyword"
+                      },
+                      {
+                        "name": "dashed-ident",
+                        "opts": null,
+                        "type": "Type"
+                      }
+                    ],
+                    "type": "Group"
+                  },
+                  {
+                    "name": "number",
+                    "opts": {
+                      "max": null,
+                      "min": 0,
+                      "type": "Range"
+                    },
+                    "type": "Type"
+                  },
+                  {
+                    "name": "angle",
+                    "opts": null,
+                    "type": "Type"
+                  }
+                ],
+                "type": "Group"
+              },
+              "type": "Multiplier"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "auto": false,
+          "none": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "environment-intensity",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-environment-intensity",
+        "initial": "1",
+        "appliesTo": "elements participating in a back spatial context",
+        "inherited": "yes",
+        "percentages": "n/a",
+        "computedValue": "as specified",
+        "canonicalOrder": "per grammar",
+        "animationType": "by computed value type",
+        "styleDeclaration": [
+          "environment-intensity",
+          "environmentIntensity"
+        ],
+        "syntax": "<number [0,∞]>#",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "comma": true,
+              "max": 0,
+              "min": 1,
+              "term": {
+                "name": "number",
+                "opts": {
+                  "max": null,
+                  "min": 0,
+                  "type": "Range"
+                },
+                "type": "Type"
+              },
+              "type": "Multiplier"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "environment-map",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-environment-map",
+        "initial": "auto",
+        "appliesTo": "elements participating in a back spatial context",
+        "inherited": "yes",
+        "percentages": "n/a",
+        "computedValue": "as specified",
+        "canonicalOrder": "per grammar",
+        "animationType": "discrete",
+        "styleDeclaration": [
+          "environment-map",
+          "environmentMap"
+        ],
+        "syntax": "[ auto | none | <dashed-ident> ]#",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "comma": true,
+              "max": 0,
+              "min": 1,
+              "term": {
+                "combinator": "|",
+                "disallowEmpty": false,
+                "explicit": true,
+                "terms": [
+                  {
+                    "name": "auto",
+                    "type": "Keyword"
+                  },
+                  {
+                    "name": "none",
+                    "type": "Keyword"
+                  },
+                  {
+                    "name": "dashed-ident",
+                    "opts": null,
+                    "type": "Type"
+                  }
+                ],
+                "type": "Group"
+              },
+              "type": "Multiplier"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "auto": false,
+          "none": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "environment-rotate",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-environment-rotate",
+        "initial": "0deg",
+        "appliesTo": "elements participating in a back spatial context",
+        "inherited": "yes",
+        "percentages": "n/a",
+        "computedValue": "as specified",
+        "canonicalOrder": "per grammar",
+        "animationType": "by computed value type",
+        "styleDeclaration": [
+          "environment-rotate",
+          "environmentRotate"
+        ],
+        "syntax": "<angle>#",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "comma": true,
+              "max": 0,
+              "min": 1,
+              "term": {
+                "name": "angle",
+                "opts": null,
+                "type": "Type"
+              },
+              "type": "Multiplier"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "red": false,
           "solid": false,
           "solid dotted": false,
           "url(\"x\")": false
@@ -26738,6 +27124,65 @@
         }
       },
       {
+        "name": "front-limit",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-front-limit",
+        "initial": "TBD",
+        "appliesTo": "spatial containers",
+        "inherited": "yes",
+        "percentages": "n/a",
+        "computedValue": "a computed <length>",
+        "canonicalOrder": "per grammar",
+        "animationType": "by computed value type",
+        "styleDeclaration": [
+          "front-limit",
+          "frontLimit"
+        ],
+        "syntax": "<length [0,∞]> | max",
+        "extended": [],
+        "ast": {
+          "combinator": "|",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "length",
+              "opts": {
+                "max": null,
+                "min": 0,
+                "type": "Range"
+              },
+              "type": "Type"
+            },
+            {
+              "name": "max",
+              "type": "Keyword"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "max": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
         "name": "gap",
         "href": "https://drafts.csswg.org/css-gaps-1/#propdef-gap",
         "initial": "see individual properties",
@@ -29569,10 +30014,12 @@
           "bottom",
           "left"
         ],
-        "syntax": "<'top'>{1,4}",
-        "extended": [],
+        "syntax": "<'top'>{1,4} | <'top'>{1,4} / <'inset-back'> <'inset-front'>?",
+        "extended": [
+          "https://drafts.csswg.org/css-spatial-1/"
+        ],
         "ast": {
-          "combinator": " ",
+          "combinator": "|",
           "disallowEmpty": false,
           "explicit": false,
           "terms": [
@@ -29585,6 +30032,42 @@
                 "type": "Property"
               },
               "type": "Multiplier"
+            },
+            {
+              "combinator": " ",
+              "disallowEmpty": false,
+              "explicit": false,
+              "terms": [
+                {
+                  "comma": false,
+                  "max": 4,
+                  "min": 1,
+                  "term": {
+                    "name": "top",
+                    "type": "Property"
+                  },
+                  "type": "Multiplier"
+                },
+                {
+                  "type": "Token",
+                  "value": "/"
+                },
+                {
+                  "name": "inset-back",
+                  "type": "Property"
+                },
+                {
+                  "comma": false,
+                  "max": 1,
+                  "min": 0,
+                  "term": {
+                    "name": "inset-front",
+                    "type": "Property"
+                  },
+                  "type": "Multiplier"
+                }
+              ],
+              "type": "Group"
             }
           ],
           "type": "Group"
@@ -29604,6 +30087,55 @@
           "1dpi": false,
           "1px": true,
           "1px 2px": true,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "inset-back",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-inset-back",
+        "initial": "auto",
+        "appliesTo": "positioned boxes contained by a spatial container",
+        "inherited": "no",
+        "percentages": "for relative spatial positioning, relative to the distance from the containing block to the front limit plane; for absolute spatial positioning, relative to the z-axis size of the containing volume.",
+        "computedValue": "as specified",
+        "canonicalOrder": "per grammar",
+        "animationType": "by computed value type",
+        "styleDeclaration": [
+          "inset-back",
+          "insetBack"
+        ],
+        "syntax": "<'top'>",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "top",
+              "type": "Property"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
           "1px auto #000": false,
           "1px solid #000": false,
           "1px thin": false,
@@ -29798,6 +30330,107 @@
         }
       },
       {
+        "name": "inset-bottom",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-inset-bottom",
+        "initial": "see individual properties",
+        "appliesTo": "see individual properties",
+        "inherited": "see individual properties",
+        "percentages": "see individual properties",
+        "computedValue": "see individual properties",
+        "animationType": "see individual properties",
+        "canonicalOrder": "per grammar",
+        "styleDeclaration": [
+          "inset-bottom",
+          "insetBottom"
+        ],
+        "longhands": [
+          "top"
+        ],
+        "syntax": "<'top'>",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "top",
+              "type": "Property"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "inset-front",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-inset-front",
+        "initial": "auto",
+        "appliesTo": "positioned boxes contained by a spatial container",
+        "inherited": "no",
+        "percentages": "for relative spatial positioning, relative to the distance from the containing block to the front limit plane; for absolute spatial positioning, relative to the z-axis size of the containing volume.",
+        "computedValue": "as specified",
+        "canonicalOrder": "per grammar",
+        "animationType": "by computed value type",
+        "styleDeclaration": [
+          "inset-front",
+          "insetFront"
+        ],
+        "syntax": "<'top'>",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "top",
+              "type": "Property"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
         "name": "inset-inline",
         "href": "https://drafts.csswg.org/css-position-3/#propdef-inset-inline",
         "initial": "auto",
@@ -29974,6 +30607,162 @@
           "1px thin": false,
           "1s": false,
           "auto": true,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "inset-left",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-inset-left",
+        "initial": "see individual properties",
+        "appliesTo": "see individual properties",
+        "inherited": "see individual properties",
+        "percentages": "see individual properties",
+        "computedValue": "see individual properties",
+        "animationType": "see individual properties",
+        "canonicalOrder": "per grammar",
+        "styleDeclaration": [
+          "inset-left",
+          "insetLeft"
+        ],
+        "longhands": [
+          "top"
+        ],
+        "syntax": "<'top'>",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "top",
+              "type": "Property"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "inset-right",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-inset-right",
+        "initial": "see individual properties",
+        "appliesTo": "see individual properties",
+        "inherited": "see individual properties",
+        "percentages": "see individual properties",
+        "computedValue": "see individual properties",
+        "animationType": "see individual properties",
+        "canonicalOrder": "per grammar",
+        "styleDeclaration": [
+          "inset-right",
+          "insetRight"
+        ],
+        "longhands": [
+          "top"
+        ],
+        "syntax": "<'top'>",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "top",
+              "type": "Property"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "inset-top",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-inset-top",
+        "initial": "see individual properties",
+        "appliesTo": "see individual properties",
+        "inherited": "see individual properties",
+        "percentages": "see individual properties",
+        "computedValue": "see individual properties",
+        "animationType": "see individual properties",
+        "canonicalOrder": "per grammar",
+        "styleDeclaration": [
+          "inset-top",
+          "insetTop"
+        ],
+        "longhands": [
+          "top"
+        ],
+        "syntax": "<'top'>",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "top",
+              "type": "Property"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
           "red": false,
           "solid": false,
           "solid dotted": false,
@@ -30447,8 +31236,10 @@
           "justify-items",
           "justifyItems"
         ],
-        "syntax": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ]",
-        "extended": [],
+        "syntax": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ] | anchor-origin",
+        "extended": [
+          "https://drafts.csswg.org/css-spatial-1/"
+        ],
         "ast": {
           "combinator": "|",
           "disallowEmpty": false,
@@ -30542,6 +31333,10 @@
                 }
               ],
               "type": "Group"
+            },
+            {
+              "name": "anchor-origin",
+              "type": "Keyword"
             }
           ],
           "type": "Group"
@@ -30565,6 +31360,7 @@
           "1px solid #000": false,
           "1px thin": false,
           "1s": false,
+          "anchor-origin": false,
           "center": true,
           "left": true,
           "legacy": true,
@@ -30591,8 +31387,9 @@
           "justify-self",
           "justifySelf"
         ],
-        "syntax": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-center",
+        "syntax": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-origin | anchor-center",
         "extended": [
+          "https://drafts.csswg.org/css-spatial-1/",
           "https://drafts.csswg.org/css-anchor-position-1/#propdef-justify-self"
         ],
         "ast": {
@@ -30658,6 +31455,10 @@
               "type": "Type"
             },
             {
+              "name": "anchor-origin",
+              "type": "Keyword"
+            },
+            {
               "name": "anchor-center",
               "type": "Keyword"
             }
@@ -30684,6 +31485,7 @@
           "1px thin": false,
           "1s": false,
           "anchor-center": true,
+          "anchor-origin": false,
           "auto": true,
           "left": true,
           "normal": true,
@@ -37643,9 +38445,9 @@
       },
       {
         "name": "overscroll-behavior",
-        "href": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior",
+        "href": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior",
         "initial": "auto auto",
-        "appliesTo": "scroll container elements",
+        "appliesTo": "scroll container and overscroll container elements",
         "inherited": "no",
         "percentages": "n/a",
         "computedValue": "see individual properties",
@@ -37731,9 +38533,9 @@
       },
       {
         "name": "overscroll-behavior-block",
-        "href": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior-block",
+        "href": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior-block",
         "initial": "auto",
-        "appliesTo": "scroll container elements",
+        "appliesTo": "scroll container and overscroll container elements",
         "inherited": "no",
         "percentages": "N/A",
         "computedValue": "as specified",
@@ -37802,9 +38604,9 @@
       },
       {
         "name": "overscroll-behavior-inline",
-        "href": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior-inline",
+        "href": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior-inline",
         "initial": "auto",
-        "appliesTo": "scroll container elements",
+        "appliesTo": "scroll container and overscroll container elements",
         "inherited": "no",
         "percentages": "N/A",
         "computedValue": "as specified",
@@ -37873,9 +38675,9 @@
       },
       {
         "name": "overscroll-behavior-x",
-        "href": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior-x",
+        "href": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior-x",
         "initial": "auto",
-        "appliesTo": "scroll container elements",
+        "appliesTo": "scroll container and overscroll container elements",
         "inherited": "no",
         "percentages": "N/A",
         "computedValue": "as specified",
@@ -37944,9 +38746,9 @@
       },
       {
         "name": "overscroll-behavior-y",
-        "href": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior-y",
+        "href": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior-y",
         "initial": "auto",
-        "appliesTo": "scroll container elements",
+        "appliesTo": "scroll container and overscroll container elements",
         "inherited": "no",
         "percentages": "N/A",
         "computedValue": "as specified",
@@ -38007,6 +38809,72 @@
           "chain": false,
           "contain": true,
           "none": true,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "overscroll-container-type",
+        "href": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-container-type",
+        "initial": "auto",
+        "appliesTo": "all elements",
+        "inherited": "no",
+        "percentages": "N/A",
+        "computedValue": "specified keyword",
+        "canonicalOrder": "per grammar",
+        "animationType": "discrete",
+        "media": "visual",
+        "styleDeclaration": [
+          "overscroll-container-type",
+          "overscrollContainerType"
+        ],
+        "syntax": "auto | push | overlay | none",
+        "extended": [],
+        "ast": {
+          "combinator": "|",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "auto",
+              "type": "Keyword"
+            },
+            {
+              "name": "push",
+              "type": "Keyword"
+            },
+            {
+              "name": "overlay",
+              "type": "Keyword"
+            },
+            {
+              "name": "none",
+              "type": "Keyword"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "auto": false,
+          "none": false,
+          "overlay": false,
+          "push": false,
           "red": false,
           "solid": false,
           "solid dotted": false,
@@ -39509,26 +40377,66 @@
           "align-items",
           "justify-items"
         ],
-        "syntax": "<'align-items'> <'justify-items'>?",
-        "extended": [],
+        "syntax": "<'align-items'> <'justify-items'>? | <'align-items'> <'justify-items'>? / <'z-align-items'>",
+        "extended": [
+          "https://drafts.csswg.org/css-spatial-1/"
+        ],
         "ast": {
-          "combinator": " ",
+          "combinator": "|",
           "disallowEmpty": false,
           "explicit": false,
           "terms": [
             {
-              "name": "align-items",
-              "type": "Property"
+              "combinator": " ",
+              "disallowEmpty": false,
+              "explicit": false,
+              "terms": [
+                {
+                  "name": "align-items",
+                  "type": "Property"
+                },
+                {
+                  "comma": false,
+                  "max": 1,
+                  "min": 0,
+                  "term": {
+                    "name": "justify-items",
+                    "type": "Property"
+                  },
+                  "type": "Multiplier"
+                }
+              ],
+              "type": "Group"
             },
             {
-              "comma": false,
-              "max": 1,
-              "min": 0,
-              "term": {
-                "name": "justify-items",
-                "type": "Property"
-              },
-              "type": "Multiplier"
+              "combinator": " ",
+              "disallowEmpty": false,
+              "explicit": false,
+              "terms": [
+                {
+                  "name": "align-items",
+                  "type": "Property"
+                },
+                {
+                  "comma": false,
+                  "max": 1,
+                  "min": 0,
+                  "term": {
+                    "name": "justify-items",
+                    "type": "Property"
+                  },
+                  "type": "Multiplier"
+                },
+                {
+                  "type": "Token",
+                  "value": "/"
+                },
+                {
+                  "name": "z-align-items",
+                  "type": "Property"
+                }
+              ],
+              "type": "Group"
             }
           ],
           "type": "Group"
@@ -39576,26 +40484,66 @@
           "align-self",
           "justify-self"
         ],
-        "syntax": "<'align-self'> <'justify-self'>?",
-        "extended": [],
+        "syntax": "<'align-self'> <'justify-self'>? | <'align-self'> <'justify-self'>? / <'z-align-self'>",
+        "extended": [
+          "https://drafts.csswg.org/css-spatial-1/"
+        ],
         "ast": {
-          "combinator": " ",
+          "combinator": "|",
           "disallowEmpty": false,
           "explicit": false,
           "terms": [
             {
-              "name": "align-self",
-              "type": "Property"
+              "combinator": " ",
+              "disallowEmpty": false,
+              "explicit": false,
+              "terms": [
+                {
+                  "name": "align-self",
+                  "type": "Property"
+                },
+                {
+                  "comma": false,
+                  "max": 1,
+                  "min": 0,
+                  "term": {
+                    "name": "justify-self",
+                    "type": "Property"
+                  },
+                  "type": "Multiplier"
+                }
+              ],
+              "type": "Group"
             },
             {
-              "comma": false,
-              "max": 1,
-              "min": 0,
-              "term": {
-                "name": "justify-self",
-                "type": "Property"
-              },
-              "type": "Multiplier"
+              "combinator": " ",
+              "disallowEmpty": false,
+              "explicit": false,
+              "terms": [
+                {
+                  "name": "align-self",
+                  "type": "Property"
+                },
+                {
+                  "comma": false,
+                  "max": 1,
+                  "min": 0,
+                  "term": {
+                    "name": "justify-self",
+                    "type": "Property"
+                  },
+                  "type": "Multiplier"
+                },
+                {
+                  "type": "Token",
+                  "value": "/"
+                },
+                {
+                  "name": "z-align-self",
+                  "type": "Property"
+                }
+              ],
+              "type": "Group"
             }
           ],
           "type": "Group"
@@ -39955,6 +40903,336 @@
         }
       },
       {
+        "name": "portal-action",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-portal-action",
+        "initial": "none",
+        "appliesTo": "spatial containers establishing a back spatial context",
+        "inherited": "no",
+        "percentages": "n/a",
+        "computedValue": "as specified",
+        "canonicalOrder": "per grammar",
+        "animationType": "discrete",
+        "styleDeclaration": [
+          "portal-action",
+          "portalAction"
+        ],
+        "syntax": "none | orbit || resize || [ pan | pan-inline || pan-block || pan-x || pan-y || pan-z ]",
+        "extended": [],
+        "ast": {
+          "combinator": "|",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "none",
+              "type": "Keyword"
+            },
+            {
+              "combinator": "||",
+              "disallowEmpty": false,
+              "explicit": false,
+              "terms": [
+                {
+                  "name": "orbit",
+                  "type": "Keyword"
+                },
+                {
+                  "name": "resize",
+                  "type": "Keyword"
+                },
+                {
+                  "combinator": "|",
+                  "disallowEmpty": false,
+                  "explicit": true,
+                  "terms": [
+                    {
+                      "name": "pan",
+                      "type": "Keyword"
+                    },
+                    {
+                      "combinator": "||",
+                      "disallowEmpty": false,
+                      "explicit": false,
+                      "terms": [
+                        {
+                          "name": "pan-inline",
+                          "type": "Keyword"
+                        },
+                        {
+                          "name": "pan-block",
+                          "type": "Keyword"
+                        },
+                        {
+                          "name": "pan-x",
+                          "type": "Keyword"
+                        },
+                        {
+                          "name": "pan-y",
+                          "type": "Keyword"
+                        },
+                        {
+                          "name": "pan-z",
+                          "type": "Keyword"
+                        }
+                      ],
+                      "type": "Group"
+                    }
+                  ],
+                  "type": "Group"
+                }
+              ],
+              "type": "Group"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "none": false,
+          "orbit": false,
+          "pan": false,
+          "pan-block": false,
+          "pan-inline": false,
+          "pan-x": false,
+          "pan-y": false,
+          "pan-z": false,
+          "red": false,
+          "resize": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "portal-stage",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-portal-stage",
+        "initial": "auto",
+        "appliesTo": "spatial containers establishing a back spatial context",
+        "inherited": "no",
+        "percentages": "n/a",
+        "computedValue": "as specified, but with lengths made absolute",
+        "canonicalOrder": "per grammar",
+        "animationType": "by computed value",
+        "styleDeclaration": [
+          "portal-stage",
+          "portalStage"
+        ],
+        "syntax": "[ auto | <length> ]{1,4} [ / [ auto | <length> ]{1,2} ]?",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "comma": false,
+              "max": 4,
+              "min": 1,
+              "term": {
+                "combinator": "|",
+                "disallowEmpty": false,
+                "explicit": true,
+                "terms": [
+                  {
+                    "name": "auto",
+                    "type": "Keyword"
+                  },
+                  {
+                    "name": "length",
+                    "opts": null,
+                    "type": "Type"
+                  }
+                ],
+                "type": "Group"
+              },
+              "type": "Multiplier"
+            },
+            {
+              "comma": false,
+              "max": 1,
+              "min": 0,
+              "term": {
+                "combinator": " ",
+                "disallowEmpty": false,
+                "explicit": true,
+                "terms": [
+                  {
+                    "type": "Token",
+                    "value": "/"
+                  },
+                  {
+                    "comma": false,
+                    "max": 2,
+                    "min": 1,
+                    "term": {
+                      "combinator": "|",
+                      "disallowEmpty": false,
+                      "explicit": true,
+                      "terms": [
+                        {
+                          "name": "auto",
+                          "type": "Keyword"
+                        },
+                        {
+                          "name": "length",
+                          "opts": null,
+                          "type": "Type"
+                        }
+                      ],
+                      "type": "Group"
+                    },
+                    "type": "Multiplier"
+                  }
+                ],
+                "type": "Group"
+              },
+              "type": "Multiplier"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "auto": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "portal-transform",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-portal-transform",
+        "initial": "auto",
+        "appliesTo": "spatial containers establishing a back spatial context",
+        "inherited": "no",
+        "percentages": "n/a",
+        "computedValue": "as specified, but with lengths made absolute",
+        "canonicalOrder": "per grammar",
+        "animationType": "Discrete if the presence of the none or auto keyword differs; otherwise interpolate each <transform-list> independently, see CSS Transforms 1 § 9 Interpolation of Transforms.",
+        "styleDeclaration": [
+          "portal-transform",
+          "portalTransform"
+        ],
+        "syntax": "none | auto | auto? <transform-list> | <transform-list> auto <transform-list>?",
+        "extended": [],
+        "ast": {
+          "combinator": "|",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "none",
+              "type": "Keyword"
+            },
+            {
+              "name": "auto",
+              "type": "Keyword"
+            },
+            {
+              "combinator": " ",
+              "disallowEmpty": false,
+              "explicit": false,
+              "terms": [
+                {
+                  "comma": false,
+                  "max": 1,
+                  "min": 0,
+                  "term": {
+                    "name": "auto",
+                    "type": "Keyword"
+                  },
+                  "type": "Multiplier"
+                },
+                {
+                  "name": "transform-list",
+                  "opts": null,
+                  "type": "Type"
+                }
+              ],
+              "type": "Group"
+            },
+            {
+              "combinator": " ",
+              "disallowEmpty": false,
+              "explicit": false,
+              "terms": [
+                {
+                  "name": "transform-list",
+                  "opts": null,
+                  "type": "Type"
+                },
+                {
+                  "name": "auto",
+                  "type": "Keyword"
+                },
+                {
+                  "comma": false,
+                  "max": 1,
+                  "min": 0,
+                  "term": {
+                    "name": "transform-list",
+                    "opts": null,
+                    "type": "Type"
+                  },
+                  "type": "Multiplier"
+                }
+              ],
+              "type": "Group"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "auto": false,
+          "none": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
         "name": "position",
         "href": "https://drafts.csswg.org/css-position-3/#propdef-position",
         "initial": "static",
@@ -39967,8 +41245,9 @@
         "styleDeclaration": [
           "position"
         ],
-        "syntax": "static | relative | absolute | sticky | fixed | <running()>",
+        "syntax": "static | relative | absolute | sticky | fixed | spatial-absolute | <running()>",
         "extended": [
+          "https://drafts.csswg.org/css-spatial-1/",
           "https://drafts.csswg.org/css-gcpm-3/"
         ],
         "ast": {
@@ -39994,6 +41273,10 @@
             },
             {
               "name": "fixed",
+              "type": "Keyword"
+            },
+            {
+              "name": "spatial-absolute",
               "type": "Keyword"
             },
             {
@@ -40029,6 +41312,7 @@
           "relative": true,
           "solid": false,
           "solid dotted": false,
+          "spatial-absolute": false,
           "static": true,
           "sticky": true,
           "url(\"x\")": false
@@ -40122,8 +41406,10 @@
           "position-area",
           "positionArea"
         ],
-        "syntax": "none | <position-area>",
-        "extended": [],
+        "syntax": "none | <position-area> | [ front | center | back | span-front | span-back | span-all ]? | origin",
+        "extended": [
+          "https://drafts.csswg.org/css-spatial-1/"
+        ],
         "ast": {
           "combinator": "|",
           "disallowEmpty": false,
@@ -40137,6 +41423,48 @@
               "name": "position-area",
               "opts": null,
               "type": "Type"
+            },
+            {
+              "comma": false,
+              "max": 1,
+              "min": 0,
+              "term": {
+                "combinator": "|",
+                "disallowEmpty": false,
+                "explicit": true,
+                "terms": [
+                  {
+                    "name": "front",
+                    "type": "Keyword"
+                  },
+                  {
+                    "name": "center",
+                    "type": "Keyword"
+                  },
+                  {
+                    "name": "back",
+                    "type": "Keyword"
+                  },
+                  {
+                    "name": "span-front",
+                    "type": "Keyword"
+                  },
+                  {
+                    "name": "span-back",
+                    "type": "Keyword"
+                  },
+                  {
+                    "name": "span-all",
+                    "type": "Keyword"
+                  }
+                ],
+                "type": "Group"
+              },
+              "type": "Multiplier"
+            },
+            {
+              "name": "origin",
+              "type": "Keyword"
             }
           ],
           "type": "Group"
@@ -40160,7 +41488,69 @@
           "1px solid #000": false,
           "1px thin": false,
           "1s": false,
+          "back": false,
+          "center": true,
+          "front": false,
           "none": true,
+          "origin": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "span-all": true,
+          "span-back": false,
+          "span-front": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "position-context",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-position-context",
+        "initial": "container",
+        "appliesTo": "absolutely positioned boxes",
+        "inherited": "no",
+        "percentages": "n/a",
+        "computedValue": "as specified",
+        "canonicalOrder": "per grammar",
+        "animationType": "discrete",
+        "styleDeclaration": [
+          "position-context",
+          "positionContext"
+        ],
+        "syntax": "container | anchor",
+        "extended": [],
+        "ast": {
+          "combinator": "|",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "container",
+              "type": "Keyword"
+            },
+            {
+              "name": "anchor",
+              "type": "Keyword"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "anchor": false,
+          "container": false,
           "red": false,
           "solid": false,
           "solid dotted": false,
@@ -46455,6 +47845,65 @@
         }
       },
       {
+        "name": "spatial",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-spatial",
+        "initial": "none",
+        "appliesTo": "all elements except internal table elements, internal ruby elements, and inline boxes",
+        "inherited": "no",
+        "percentages": "n/a",
+        "computedValue": "as specified",
+        "canonicalOrder": "per grammar",
+        "animationType": "discrete",
+        "styleDeclaration": [
+          "spatial"
+        ],
+        "syntax": "none | page | portal",
+        "extended": [],
+        "ast": {
+          "combinator": "|",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "none",
+              "type": "Keyword"
+            },
+            {
+              "name": "page",
+              "type": "Keyword"
+            },
+            {
+              "name": "portal",
+              "type": "Keyword"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "none": false,
+          "page": false,
+          "portal": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
         "name": "spatial-navigation-action",
         "href": "https://drafts.csswg.org/css-spatial-nav-1/#propdef-spatial-navigation-action",
         "initial": "auto",
@@ -48908,7 +50357,11 @@
           ],
           "type": "Group"
         },
-        "status": null,
+        "status": {
+          "deprecated": false,
+          "experimental": true,
+          "standard_track": true
+        },
         "matches": {
           "2": false,
           "#000": false,
@@ -56806,6 +58259,205 @@
         }
       },
       {
+        "name": "z-align-items",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-z-align-items",
+        "initial": "normal",
+        "appliesTo": "all elements",
+        "inherited": "no",
+        "percentages": "n/a",
+        "computedValue": "as specified",
+        "canonicalOrder": "per grammar",
+        "animationType": "discrete",
+        "styleDeclaration": [
+          "z-align-items",
+          "zAlignItems"
+        ],
+        "syntax": "<overflow-position>? [ normal | front | center | back ] | anchor-origin",
+        "extended": [],
+        "ast": {
+          "combinator": "|",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "combinator": " ",
+              "disallowEmpty": false,
+              "explicit": false,
+              "terms": [
+                {
+                  "comma": false,
+                  "max": 1,
+                  "min": 0,
+                  "term": {
+                    "name": "overflow-position",
+                    "opts": null,
+                    "type": "Type"
+                  },
+                  "type": "Multiplier"
+                },
+                {
+                  "combinator": "|",
+                  "disallowEmpty": false,
+                  "explicit": true,
+                  "terms": [
+                    {
+                      "name": "normal",
+                      "type": "Keyword"
+                    },
+                    {
+                      "name": "front",
+                      "type": "Keyword"
+                    },
+                    {
+                      "name": "center",
+                      "type": "Keyword"
+                    },
+                    {
+                      "name": "back",
+                      "type": "Keyword"
+                    }
+                  ],
+                  "type": "Group"
+                }
+              ],
+              "type": "Group"
+            },
+            {
+              "name": "anchor-origin",
+              "type": "Keyword"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "anchor-origin": false,
+          "back": false,
+          "center": false,
+          "front": false,
+          "normal": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
+        "name": "z-align-self",
+        "href": "https://drafts.csswg.org/css-spatial-1/#propdef-z-align-self",
+        "initial": "auto",
+        "appliesTo": "spatially positioned boxes",
+        "inherited": "no",
+        "percentages": "n/a",
+        "computedValue": "as specified",
+        "canonicalOrder": "per grammar",
+        "animationType": "discrete",
+        "styleDeclaration": [
+          "z-align-self",
+          "zAlignSelf"
+        ],
+        "syntax": "auto | <overflow-position>? [ normal | front | center | back ] | anchor-origin",
+        "extended": [],
+        "ast": {
+          "combinator": "|",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
+              "name": "auto",
+              "type": "Keyword"
+            },
+            {
+              "combinator": " ",
+              "disallowEmpty": false,
+              "explicit": false,
+              "terms": [
+                {
+                  "comma": false,
+                  "max": 1,
+                  "min": 0,
+                  "term": {
+                    "name": "overflow-position",
+                    "opts": null,
+                    "type": "Type"
+                  },
+                  "type": "Multiplier"
+                },
+                {
+                  "combinator": "|",
+                  "disallowEmpty": false,
+                  "explicit": true,
+                  "terms": [
+                    {
+                      "name": "normal",
+                      "type": "Keyword"
+                    },
+                    {
+                      "name": "front",
+                      "type": "Keyword"
+                    },
+                    {
+                      "name": "center",
+                      "type": "Keyword"
+                    },
+                    {
+                      "name": "back",
+                      "type": "Keyword"
+                    }
+                  ],
+                  "type": "Group"
+                }
+              ],
+              "type": "Group"
+            },
+            {
+              "name": "anchor-origin",
+              "type": "Keyword"
+            }
+          ],
+          "type": "Group"
+        },
+        "status": null,
+        "matches": {
+          "2": false,
+          "#000": false,
+          "#000 transparent": false,
+          "1%": false,
+          "1.5": false,
+          "1deg": false,
+          "1dpi": false,
+          "1px": false,
+          "1px 2px": false,
+          "1px auto #000": false,
+          "1px solid #000": false,
+          "1px thin": false,
+          "1s": false,
+          "anchor-origin": false,
+          "auto": false,
+          "back": false,
+          "center": false,
+          "front": false,
+          "normal": false,
+          "red": false,
+          "solid": false,
+          "solid dotted": false,
+          "url(\"x\")": false
+        }
+      },
+      {
         "name": "z-index",
         "href": "https://drafts.csswg.org/css2/#propdef-z-index",
         "initial": "auto",
@@ -57008,6 +58660,19 @@
         "name": "}-token",
         "prose": "The output of tokenization step is a stream of zero or more of the following tokens: <ident-token>, <function-token>, <at-keyword-token>, <hash-token>, <string-token>, <bad-string-token>, <url-token>, <bad-url-token>, <delim-token>, <number-token>, <percentage-token>, <dimension-token>, <unicode-range-token>, <whitespace-token>, <CDO-token>, <CDC-token>, <colon-token>, <semicolon-token>, <comma-token>, <[-token>, <]-token>, <(-token>, <)-token>, <{-token>, and <}-token>.",
         "href": "https://drafts.csswg.org/css-syntax-3/#tokendef-close-curly",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [],
+          "type": "Group"
+        }
+      },
+      {
+        "name": "3d-position",
+        "href": "https://drafts.csswg.org/css-spatial-1/#typedef-3d-position",
+        "prose": "The offset-anchor and transform-origin properties are extended to add a third dimension, replacing <position> with a new <3d-position> type",
         "extended": [],
         "ast": {
           "combinator": " ",
@@ -75700,43 +77365,7 @@
       {
         "name": "source-size",
         "href": "https://html.spec.whatwg.org/multipage/images.html#source-size",
-        "syntax": "<media-condition> <source-size-value> | auto",
-        "extended": [],
-        "ast": {
-          "combinator": "|",
-          "disallowEmpty": false,
-          "explicit": false,
-          "terms": [
-            {
-              "combinator": " ",
-              "disallowEmpty": false,
-              "explicit": false,
-              "terms": [
-                {
-                  "name": "media-condition",
-                  "opts": null,
-                  "type": "Type"
-                },
-                {
-                  "name": "source-size-value",
-                  "opts": null,
-                  "type": "Type"
-                }
-              ],
-              "type": "Group"
-            },
-            {
-              "name": "auto",
-              "type": "Keyword"
-            }
-          ],
-          "type": "Group"
-        }
-      },
-      {
-        "name": "source-size-list",
-        "href": "https://html.spec.whatwg.org/multipage/images.html#source-size-list",
-        "syntax": "<source-size>#? , <source-size-value>",
+        "syntax": "<media-condition> <source-size-value>",
         "extended": [],
         "ast": {
           "combinator": " ",
@@ -75744,18 +77373,9 @@
           "explicit": false,
           "terms": [
             {
-              "comma": true,
-              "max": 0,
-              "min": 0,
-              "term": {
-                "name": "source-size",
-                "opts": null,
-                "type": "Type"
-              },
-              "type": "Multiplier"
-            },
-            {
-              "type": "Comma"
+              "name": "media-condition",
+              "opts": null,
+              "type": "Type"
             },
             {
               "name": "source-size-value",
@@ -75767,9 +77387,9 @@
         }
       },
       {
-        "name": "source-size-value",
-        "href": "https://html.spec.whatwg.org/multipage/images.html#source-size-value",
-        "syntax": "<length> | auto",
+        "name": "source-size-list",
+        "href": "https://html.spec.whatwg.org/multipage/images.html#source-size-list",
+        "syntax": "auto | [ auto , ]? [ <source-size># , ]? <source-size-value>",
         "extended": [],
         "ast": {
           "combinator": "|",
@@ -75777,13 +77397,89 @@
           "explicit": false,
           "terms": [
             {
+              "name": "auto",
+              "type": "Keyword"
+            },
+            {
+              "combinator": " ",
+              "disallowEmpty": false,
+              "explicit": false,
+              "terms": [
+                {
+                  "comma": false,
+                  "max": 1,
+                  "min": 0,
+                  "term": {
+                    "combinator": " ",
+                    "disallowEmpty": false,
+                    "explicit": true,
+                    "terms": [
+                      {
+                        "name": "auto",
+                        "type": "Keyword"
+                      },
+                      {
+                        "type": "Comma"
+                      }
+                    ],
+                    "type": "Group"
+                  },
+                  "type": "Multiplier"
+                },
+                {
+                  "comma": false,
+                  "max": 1,
+                  "min": 0,
+                  "term": {
+                    "combinator": " ",
+                    "disallowEmpty": false,
+                    "explicit": true,
+                    "terms": [
+                      {
+                        "comma": true,
+                        "max": 0,
+                        "min": 1,
+                        "term": {
+                          "name": "source-size",
+                          "opts": null,
+                          "type": "Type"
+                        },
+                        "type": "Multiplier"
+                      },
+                      {
+                        "type": "Comma"
+                      }
+                    ],
+                    "type": "Group"
+                  },
+                  "type": "Multiplier"
+                },
+                {
+                  "name": "source-size-value",
+                  "opts": null,
+                  "type": "Type"
+                }
+              ],
+              "type": "Group"
+            }
+          ],
+          "type": "Group"
+        }
+      },
+      {
+        "name": "source-size-value",
+        "href": "https://html.spec.whatwg.org/multipage/images.html#source-size-value",
+        "syntax": "<length>",
+        "extended": [],
+        "ast": {
+          "combinator": " ",
+          "disallowEmpty": false,
+          "explicit": false,
+          "terms": [
+            {
               "name": "length",
               "opts": null,
               "type": "Type"
-            },
-            {
-              "name": "auto",
-              "type": "Keyword"
             }
           ],
           "type": "Group"

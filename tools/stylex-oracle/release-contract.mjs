@@ -6,7 +6,7 @@
 export const STYLEX_RELEASE_VERSION = '0.19.2';
 export const STYLEX_RELEASE_TAG = '0.19.2';
 export const STYLEX_RELEASE_COMMIT = 'd7e6174c5384c64b87bc5fde1f57eedd7c11c5aa';
-export const BABEL_VERSION = '8.1.3';
+export const BABEL_VERSION = '8.1.4';
 
 export const ORACLE_PACKAGE_VERSIONS = Object.freeze({
   '@babel/core': BABEL_VERSION,
@@ -17,7 +17,7 @@ export const ORACLE_PACKAGE_VERSIONS = Object.freeze({
 
 const packageIntegrities = Object.freeze({
   '@babel/core':
-    'sha512-kcHuFAOr6mQDd9acrkBd138f+HzIjFmhPAP3yMKL+M3/ncMEYjd3JKvdK7G+b1FR9tc0uhzo9PqgXMtLIL/qzg==',
+    'sha512-ArS53Qo2b5FsmuotQ0zwEwcf636K09P8zuze1UTasKmonS1zWcw+VCWvNfjeayYy0wU45ZKp5xYqtW8C0T1+PA==',
   '@stylexjs/babel-plugin':
     'sha512-R6cB7Ym+IAvySNfmtRJ6CZ+83rjZ82Uw4wmG3YtwYY8vrnliUrYy9fOLvZ1nX407zeHNkCnE5AodEnjXXfOSYg==',
   '@stylexjs/shared':

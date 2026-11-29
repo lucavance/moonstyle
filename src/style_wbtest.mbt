@@ -372,3 +372,58 @@ test "total authoring aggregates invalid values before CSS emission" {
     "STYLE_VALUE_OUT_OF_RANGE", "STYLE_VALUE_EMPTY", "STYLE_VALUE_OUT_OF_RANGE",
   ])
 }
+
+///|
+// StyleX compiler-conformance/fixtures/props-and-merge
+test "conditional composition groups base and hover classes by property" {
+  let authored = registry("fixture/merge", [
+    rule("base").color(named_color("red")),
+    rule("hover").color(named_color("blue"), when=hover),
+    rule("interactive")
+    .color(named_color("red"))
+    .color(named_color("blue"), when=hover),
+  ])
+  let compiled = @core.compile(authored.styles[0])
+  assert_eq(compiled.diagnostics, [])
+  guard compiled.namespaces is [base, hover_only, interactive] else {
+    fail("expected three styles")
+  }
+  let base_style = @runtime.compiled_v5(base.entries)
+  let variant = @runtime.compiled_v5(interactive.entries)
+  let disabled = compose(base_style).when(false, variant).resolve().unwrap()
+  let active = compose(base_style).when(true, variant).resolve().unwrap()
+  assert_eq(disabled.class_name, "x1e2nbdu")
+  assert_eq(active.class_name, "x1e2nbdu x17z2mba")
+  assert_eq(
+    props([base_style, @runtime.compiled_v5(hover_only.entries)]).class_name,
+    "x17z2mba",
+  )
+}
+
+///|
+// StyleX #2055 exercises a dynamic padding shorthand following a longhand.
+test "dynamic padding clears earlier longhands and retains its binding" {
+  let gap = variable_scope("review").length_slot("gap", px(0))
+  let authored = registry("fixture/merge", [
+    rule("left").padding_left(px(4)),
+    rule("padding").padding(gap),
+  ])
+  let compiled = @core.compile(authored.styles[0])
+  assert_eq(compiled.diagnostics, [])
+  guard compiled.namespaces is [left, padding] else {
+    fail("expected two styles")
+  }
+  let left_style = @runtime.compiled_v5(left.entries)
+  let vars = [("--review-gap", "8px")]
+  let padding_style = @runtime.compiled_v5(padding.entries, inline_vars=vars)
+  let left_class = props([left_style]).class_name
+  let padding_class = props([padding_style]).class_name
+  assert_eq(padding.entries.filter(entry => entry.1 is None).length(), 8)
+  let replaced = props([left_style, padding_style])
+  assert_eq(replaced.class_name, padding_class)
+  assert_eq(replaced.inline_vars, vars)
+  assert_eq(
+    props([padding_style, left_style]).class_name,
+    padding_class + " " + left_class,
+  )
+}

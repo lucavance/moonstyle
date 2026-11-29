@@ -85,6 +85,10 @@ expectations preserve the oracle profile, priorities and conflict slots; see
 - Unknown `unsafe_raw` properties use a self slot. They serialize, but do not
   receive typed conflict-graph compatibility guarantees.
 
+For a conditional button variant that stays red at rest and turns blue on hover,
+declare both colors in the active MoonBit rule. A separate hover-only color
+replaces the previous color slot when composed. See the [upstream fixture comparison](stylex-compatibility.md#upstream-main-review).
+
 The property table also freezes StyleX condition priority data. Typed and unsafe
 conditions keep the repository's canonical condition serialization, while rule
 ordering uses the pinned pseudo-class, pseudo-element, and at-rule priorities.

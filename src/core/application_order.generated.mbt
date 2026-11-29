@@ -4,7 +4,7 @@
 pub let application_order_profile = "stylex-0.19.2-application-order+font-aliases-v1"
 
 ///|
-pub let application_order_digest = "sha256:f49a27381de7edd88577b614c364b2fdf0eb05fe66773cc915302fc01243307a"
+pub let application_order_digest = "sha256:e7358419a45744931db63eeee9e26f55fd1acbf7d8c28a6adf5d79c66506afae"
 
 ///|
 pub let application_order_priority_scale = 100

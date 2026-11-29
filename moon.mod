@@ -11,7 +11,7 @@ license = "MIT"
 description = "MoonStyle — Typed atomic CSS for MoonBit."
 
 import {
-  "moonbit-community/rabbita@0.17.0",
+  "moonbit-community/rabbita@0.17.2",
   "moonbitlang/moonback@0.8.11",
   "moonbitlang/x@0.5.9",
 }

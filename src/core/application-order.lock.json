@@ -15,7 +15,7 @@
       "useLayers": false
     }
   },
-  "inputDigest": "sha256:ba6c7f273bb539c79c607b971efd39536fc16daaa17eaa93bead2f3151733ae1",
+  "inputDigest": "sha256:d508fa445fcf9b5988dbef62b3cd6aaa5cebe931768cbd6d1aafeb8d6d84d499",
   "conditionPriorities": {
     "pseudoClasses": {
       ":is": 40,
@@ -10519,5 +10519,5 @@
       "fontWidth": "fontStretch"
     }
   },
-  "semanticsDigest": "sha256:f49a27381de7edd88577b614c364b2fdf0eb05fe66773cc915302fc01243307a"
+  "semanticsDigest": "sha256:e7358419a45744931db63eeee9e26f55fd1acbf7d8c28a6adf5d79c66506afae"
 }

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 18,
   "sources": {
-    "@webref/css": "8.7.10",
-    "@mdn/browser-compat-data": "8.1.10",
+    "@webref/css": "8.8.1",
+    "@mdn/browser-compat-data": "8.1.11",
     "css-tree": "3.2.1"
   },
   "scalarExpansion": {
@@ -432,7 +432,7 @@
       "irName": "placeItems",
       "valueType": "enum:PlaceItems",
       "family": "layout",
-      "grammarTier": "tier-a",
+      "grammarTier": "tier-b",
       "fallbacks": true,
       "conditions": false,
       "dynamic": null,
@@ -450,9 +450,9 @@
         "alignItems",
         "justifyItems"
       ],
-      "syntax": "<'align-items'> <'justify-items'>?",
-      "syntaxAstDigest": "sha256:767e15893cff725aac75754fcda373b2fd325ac1c40e1dec5acd074d3d38cebd",
-      "grammarReason": "supported-definition-syntax",
+      "syntax": "<'align-items'> <'justify-items'>? | <'align-items'> <'justify-items'>? / <'z-align-items'>",
+      "syntaxAstDigest": "sha256:9555501538ef5445c98d0c2b33d6353c7f2f3a9fa787e7e8b3ce2d3b32c47bb7",
+      "grammarReason": "reviewed-adapter:unsupported-token-sequence",
       "specification": "https://drafts.csswg.org/css-align-3/#propdef-place-items",
       "standardTrack": true,
       "experimental": false,
@@ -1589,8 +1589,8 @@
       "conflicts": [
         "positionArea"
       ],
-      "syntax": "none | <position-area>",
-      "syntaxAstDigest": "sha256:f44b933465af33c871d9faba165752f9feb094cc5688b4c42efdc482d9b986dd",
+      "syntax": "none | <position-area> | [ front | center | back | span-front | span-back | span-all ]? | origin",
+      "syntaxAstDigest": "sha256:4132f3a3cc0afd2c6960bad5a2ee969b6f38afdb259474e640bb75968aeca663",
       "grammarReason": "reviewed-adapter:unsupported-type-position-area",
       "specification": "https://drafts.csswg.org/css-anchor-position-1/#propdef-position-area",
       "standardTrack": true,
@@ -2780,8 +2780,8 @@
       "conflicts": [
         "position"
       ],
-      "syntax": "static | relative | absolute | sticky | fixed | <running()>",
-      "syntaxAstDigest": "sha256:e168eb7b1cc96665e7f0fb7c3c994bef3a8f427ecb86f61158c368ad1a035a13",
+      "syntax": "static | relative | absolute | sticky | fixed | spatial-absolute | <running()>",
+      "syntaxAstDigest": "sha256:cfe60f7254b6d1c37ca5be811ee8d90825921bc2337ee33d00de1d4e07125955",
       "grammarReason": "reviewed-adapter:unsupported-type-running()",
       "specification": "https://drafts.csswg.org/css-position-3/#propdef-position",
       "standardTrack": true,
@@ -3077,8 +3077,8 @@
       "conflicts": [
         "alignItems"
       ],
-      "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position>",
-      "syntaxAstDigest": "sha256:e2c049ac952cf2e0c5d7c9946e7346c7c02e1834b800924c4003e2e067c1548e",
+      "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-origin",
+      "syntaxAstDigest": "sha256:1b18900b893f965ba39783d838625ed19b41edd98a3e88eb81f265657152fbe3",
       "grammarReason": "reviewed-adapter:unsupported-type-baseline-position",
       "specification": "https://drafts.csswg.org/css-align-3/#propdef-align-items",
       "standardTrack": true,
@@ -3104,8 +3104,8 @@
       "conflicts": [
         "alignSelf"
       ],
-      "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position> | anchor-center",
-      "syntaxAstDigest": "sha256:f23d3c1fe9d9438f870fd54bf9d3fbd76f2bc5f7d61a7565f1a27ae13d290f96",
+      "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position> | anchor-origin | anchor-center",
+      "syntaxAstDigest": "sha256:207c25bc9aa8bf01df3a072b216f92cad1f997554bd758111b30e594da65d345",
       "grammarReason": "reviewed-adapter:unsupported-type-overflow-position",
       "specification": "https://drafts.csswg.org/css-align-3/#propdef-align-self",
       "standardTrack": true,
@@ -3158,8 +3158,8 @@
       "conflicts": [
         "justifyItems"
       ],
-      "syntax": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ]",
-      "syntaxAstDigest": "sha256:1ec9cfc103aadbe3da5e7eb7879ebc24fb9da768dde7b7c977a0d6915d8e12cc",
+      "syntax": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ] | anchor-origin",
+      "syntaxAstDigest": "sha256:b3315b534aa9fd4dcfab9a68665b6ff31ece97141535d56d6d107d6ab8668e22",
       "grammarReason": "reviewed-adapter:unsupported-type-baseline-position",
       "specification": "https://drafts.csswg.org/css-align-3/#propdef-justify-items",
       "standardTrack": true,
@@ -3185,8 +3185,8 @@
       "conflicts": [
         "justifySelf"
       ],
-      "syntax": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-center",
-      "syntaxAstDigest": "sha256:6c448fa7792b3eb9e428508593eee274c22fecde9157a25ffd11f65645da0d42",
+      "syntax": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-origin | anchor-center",
+      "syntaxAstDigest": "sha256:c6cc4e7bfc1961a566f0863ff946c37f20f959ac9e0d2373ab475866991b29a4",
       "grammarReason": "reviewed-adapter:unsupported-type-overflow-position",
       "specification": "https://drafts.csswg.org/css-align-3/#propdef-justify-self",
       "standardTrack": true,
@@ -3226,7 +3226,7 @@
       "irName": "placeSelf",
       "valueType": "enum:Alignment",
       "family": "layout",
-      "grammarTier": "tier-a",
+      "grammarTier": "tier-b",
       "fallbacks": true,
       "conditions": false,
       "dynamic": null,
@@ -3239,9 +3239,9 @@
       "conflicts": [
         "placeSelf"
       ],
-      "syntax": "<'align-self'> <'justify-self'>?",
-      "syntaxAstDigest": "sha256:af375125d4b31ed919501c1af62afe3968e25abcc04cf8260a080d9427d9835f",
-      "grammarReason": "supported-definition-syntax",
+      "syntax": "<'align-self'> <'justify-self'>? | <'align-self'> <'justify-self'>? / <'z-align-self'>",
+      "syntaxAstDigest": "sha256:f340cb262794e4263bc54646292a6794d2a1bdd014b6f1abb2b69cd6c39181a1",
+      "grammarReason": "reviewed-adapter:unsupported-token-sequence",
       "specification": "https://drafts.csswg.org/css-align-3/#propdef-place-self",
       "standardTrack": true,
       "experimental": false,
@@ -3415,7 +3415,7 @@
       "irName": "inset",
       "valueType": "length",
       "family": "layout",
-      "grammarTier": "tier-a",
+      "grammarTier": "tier-b",
       "fallbacks": true,
       "conditions": false,
       "dynamic": null,
@@ -3428,9 +3428,9 @@
       "conflicts": [
         "inset"
       ],
-      "syntax": "<'top'>{1,4}",
-      "syntaxAstDigest": "sha256:4a2ab5c4501f683a9cc68fcbc6dc24d0570a22ccd9d8639b57b7e329c09ebe40",
-      "grammarReason": "supported-definition-syntax",
+      "syntax": "<'top'>{1,4} | <'top'>{1,4} / <'inset-back'> <'inset-front'>?",
+      "syntaxAstDigest": "sha256:9d6b6d90322496a961ec6400664676b40ecad364ee441bcbdf6013f20f84cc0b",
+      "grammarReason": "reviewed-adapter:unsupported-token-sequence",
       "specification": "https://drafts.csswg.org/css-position-3/#propdef-inset",
       "standardTrack": true,
       "experimental": false,
@@ -5483,7 +5483,7 @@
       "syntax": "contain | none | auto | chain",
       "syntaxAstDigest": "sha256:057a070cb84d1cf2c6d5436ab47e83321ddac6990531402ebabcb1f503279a7b",
       "grammarReason": "supported-definition-syntax",
-      "specification": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior-x",
+      "specification": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior-x",
       "standardTrack": true,
       "experimental": false,
       "deprecated": false
@@ -5510,7 +5510,7 @@
       "syntax": "contain | none | auto | chain",
       "syntaxAstDigest": "sha256:057a070cb84d1cf2c6d5436ab47e83321ddac6990531402ebabcb1f503279a7b",
       "grammarReason": "supported-definition-syntax",
-      "specification": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior-y",
+      "specification": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior-y",
       "standardTrack": true,
       "experimental": false,
       "deprecated": false
@@ -7398,7 +7398,7 @@
       "syntax": "[ contain | none | auto | chain ]{1,2}",
       "syntaxAstDigest": "sha256:60efcfe869baafeb9691c125583c301ce2ecf212d024b41c665f69b34c156d73",
       "grammarReason": "supported-definition-syntax",
-      "specification": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior",
+      "specification": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior",
       "standardTrack": true,
       "experimental": false,
       "deprecated": false
@@ -7427,7 +7427,7 @@
       "syntax": "contain | none | auto | chain",
       "syntaxAstDigest": "sha256:057a070cb84d1cf2c6d5436ab47e83321ddac6990531402ebabcb1f503279a7b",
       "grammarReason": "supported-definition-syntax",
-      "specification": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior-block",
+      "specification": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior-block",
       "standardTrack": true,
       "experimental": false,
       "deprecated": false
@@ -7456,7 +7456,7 @@
       "syntax": "contain | none | auto | chain",
       "syntaxAstDigest": "sha256:057a070cb84d1cf2c6d5436ab47e83321ddac6990531402ebabcb1f503279a7b",
       "grammarReason": "supported-definition-syntax",
-      "specification": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior-inline",
+      "specification": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior-inline",
       "standardTrack": true,
       "experimental": false,
       "deprecated": false
