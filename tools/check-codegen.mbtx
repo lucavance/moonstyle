@@ -52,10 +52,16 @@ async fn main {
     snapshot.replace_all(old="\"schemaVersion\": 1", new="\"schemaVersion\": 2"),
   )
   run()
-  @fs.write_file(
-    temporary + "/tools/data/css-inputs.json",
-    snapshot.replace_all(old="8.7.10", new="8.7.11"),
-  )
+  let stale = @json.parse(snapshot)
+  guard stale
+    is {
+      "payload": { "sources": { "@webref/css": Object(webref), .. }, .. },
+      ..
+    } else {
+    fail("Missing WebRef source in the CSS snapshot")
+  }
+  webref["version"] = Json::string("unreviewed")
+  @fs.write_file(temporary + "/tools/data/css-inputs.json", stale.stringify())
   run()
   @fs.write_file(temporary + "/tools/data/css-inputs.json", snapshot)
   let api = @fs.read_file(temporary + "/src/properties/property-api.json").text()
