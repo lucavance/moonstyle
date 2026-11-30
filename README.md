@@ -62,7 +62,7 @@ moon run tools/validate.mbtx
 
 ## 十一月黑客松评审
 
-11 月 3 日的首版建立了样式声明、提取和运行时组合。11 月 4 日加入日常 CSS 与类型化自定义属性注册，将属性生成、CLI、构建和开发服务器迁入原生 MoonBit 工作流，并发布了 `lampclaw/moonstyle@0.3.0`。月底的 `main` 适配 MoonBit 1.0 RC1、更新标准数据和 StyleX 对照测试。复现本页使用 Git 提交号，安装已发布的库使用 Mooncakes 版本号。[赛事验收与评分标准](https://moonbitlang.github.io/Hackathon2026/) · [本月提交](https://github.com/lucavance/moonstyle/commits/main/?since=2026-11-01&until=2026-11-30) · [0.3.0 发布](docs/releases/0.3.0.md) · [Mooncakes](https://mooncakes.io/docs/lampclaw/moonstyle)
+11 月 3 日的首版建立了样式声明、提取和运行时组合。11 月 4 日加入日常 CSS 与类型化自定义属性注册，将属性生成、CLI、构建和开发服务器迁入原生 MoonBit 工作流。0.4.0 在此基础上加入 v15 类型化 Token 图、条件主题、跨包派生值和可复现的扇出基准。Mooncakes 包为 `lampclaw/moonstyle@0.4.0`。复现本页使用 Git 提交号，安装已发布的库使用 Mooncakes 版本号。[赛事验收与评分标准](https://moonbitlang.github.io/Hackathon2026/) · [本月提交](https://github.com/lucavance/moonstyle/commits/main/?since=2026-11-01&until=2026-11-30) · [0.4.0 发布](docs/releases/0.4.0.md) · [0.3.0 发布](docs/releases/0.3.0.md) · [Mooncakes](https://mooncakes.io/docs/lampclaw/moonstyle)
 
 | 评审维度 | 可以核对的实现与结果 |
 | --- | --- |

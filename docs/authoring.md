@@ -8,15 +8,15 @@ MoonBit module: `lampclaw/moonstyle`.
 
 MoonBit-native typed atomic CSS authoring, extraction, runtime composition, and
 framework adapters. MoonBit is the only supported authoring language; Rabbita
-is the only Tier-1 framework integration for source 0.3.0. The semantic core is
+is the only Tier-1 framework integration for source 0.4.0. The semantic core is
 framework-neutral. JavaScript, TypeScript, TSX, JSX, React, and StyleX drop-in
 authoring APIs are unsupported.
 Atomic CSS remains supported, but the `@stylexjs/atoms` authoring form is not a
 compatibility target.
 
-Mooncakes provides `lampclaw/moonstyle@0.3.0`. A pinned Git commit or local path
+Mooncakes provides `lampclaw/moonstyle@0.4.0`. A pinned Git commit or local path
 dependency is also supported; see
-[distribution](distribution.md). Source 0.3.0 provides a native CLI installed
+[distribution](distribution.md). Source 0.4.0 provides a native CLI installed
 with `moon install` from a reviewed source checkout. Ordinary development
 requires no Node installation.
 See the [distribution guide](distribution.md),

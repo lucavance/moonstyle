@@ -16,7 +16,7 @@ test('optional Vite adapter builds through installed native CLI and preserves ou
     fs.mkdirSync(path.join(root, 'styles'));
     fs.writeFileSync(
       path.join(root, 'moon.mod'),
-      'name = "local/vite-consumer"\nimport { "lampclaw/moonstyle@0.3.0" }\n',
+      'name = "local/vite-consumer"\nimport { "lampclaw/moonstyle@0.4.0" }\n',
     );
     fs.writeFileSync(
       path.join(root, 'moon.work'),

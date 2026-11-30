@@ -1,8 +1,8 @@
 # Executable native Git consumer quickstart
 
-This complete component and Rabbita application consume source 0.3.0 from a
+This complete component and Rabbita application consume source 0.4.0 from a
 reviewed commit. The workflow uses MoonBit, a native C toolchain and Git.
-Node and Vite are not required. Mooncakes also provides the 0.3.0 library;
+Node and Vite are not required. Mooncakes also provides the 0.4.0 library;
 the imports below intentionally resolve to the checked-out workspace source
 so the CLI and library are verified from the same revision.
 
@@ -32,7 +32,7 @@ members = ["app", "components", "source"]
 ```moonbit
 name = "consumer/components"
 version = "0.0.0"
-import { "lampclaw/moonstyle@0.3.0" }
+import { "lampclaw/moonstyle@0.4.0" }
 preferred_target = "js"
 source = "src"
 ```
@@ -99,7 +99,7 @@ pub fn registry() -> @moonstyle.Registry {
 name = "consumer/app"
 version = "0.0.0"
 import {
-  "lampclaw/moonstyle@0.3.0",
+  "lampclaw/moonstyle@0.4.0",
   "consumer/components@0.0.0",
   "moonbit-community/rabbita@0.17.2",
 }

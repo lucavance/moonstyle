@@ -1,9 +1,9 @@
 name = "lampclaw/moonstyle-validation"
 
-version = "0.3.0"
+version = "0.4.0"
 
 import {
-  "lampclaw/moonstyle@0.3.0",
+  "lampclaw/moonstyle@0.4.0",
   "moonbit-community/rabbita@0.17.2",
   "moonbitlang/x@0.5.9",
 }

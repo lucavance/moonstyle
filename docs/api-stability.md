@@ -1,6 +1,6 @@
 # API Stability
 
-Source version is 0.3.0; the published library is `lampclaw/moonstyle@0.3.0`.
+Source version is 0.4.0; the published library is `lampclaw/moonstyle@0.4.0`.
 The v15 Git source adds typed token rules to the existing literal authoring API.
 The reviewed interface snapshot is [the v15 API baseline](api-baseline-v15.json).
 
@@ -17,7 +17,7 @@ The `@stylexjs/atoms` authoring syntax is likewise outside the compatibility
 surface. Atomic CSS and StyleX application-order behavior remain supported
 semantics; they do not imply an atoms-shaped MoonBit API.
 
-Rabbita is the only Tier-1 framework integration for source 0.3.0. Its adapter behavior
+Rabbita is the only Tier-1 framework integration for source 0.4.0. Its adapter behavior
 is part of the compatibility and release boundary. The separate Luna module is
 experimental: its checked-in interface snapshot detects accidental changes but
 does not create a deprecation window, migration promise, or supported

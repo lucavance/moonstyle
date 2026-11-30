@@ -160,7 +160,7 @@ async fn scenario(
     root + "/moon.mod",
     "name = " +
     Json(module_name).stringify() +
-    "\nimport { \"lampclaw/moonstyle@0.3.0\" }\n",
+    "\nimport { \"lampclaw/moonstyle@0.4.0\" }\n",
   )
   @support.write(
     root + "/moon.work",

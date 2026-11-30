@@ -1,11 +1,14 @@
 ///|
-pub let version = "0.3.0"
+pub let version = "0.4.0"
 
 ///|
 pub fn supported_version(value : String) -> Bool {
-  // The current release accepts published 0.1.x / 0.2.x ownership metadata
-  // and exactly 0.3.0. A later patch must never be silently downgraded.
-  value == version || re"^0\.[12]\.[0-9]+$".execute(value[:]) is Some(_)
+  // The current release accepts published 0.1.x / 0.2.x ownership metadata,
+  // the previous 0.3.0 metadata, and exactly the current version. A later
+  // patch must never be silently downgraded.
+  value == version ||
+  value == "0.3.0" ||
+  re"^0\.[12]\.[0-9]+$".execute(value[:]) is Some(_)
 }
 
 ///|

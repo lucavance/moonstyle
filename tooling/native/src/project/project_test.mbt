@@ -2,8 +2,8 @@
 test "configuration strips comments without changing quoted module names" {
   assert_true(@project.supported_version("0.2.0"))
   assert_true(@project.supported_version("0.3.0"))
-  assert_false(@project.supported_version("0.3.1"))
-  assert_false(@project.supported_version("0.4.0"))
+  assert_true(@project.supported_version("0.4.0"))
+  assert_false(@project.supported_version("0.4.1"))
   inspect(
     @project.configuration(
       "// name = \"fake/module\"\nname = \"actual/module\" // trailing\n/* block */",

@@ -1,4 +1,4 @@
-# MoonStyle 0.3.0 source status
+# MoonStyle 0.4.0 source status
 
 MoonStyle provides typed atomic CSS authored in MoonBit. The Mooncakes module
 includes the library, native extractor and Rabbita adapter. The source repository
@@ -8,8 +8,8 @@ also includes project tooling, generated mappings and a Rabbita browser example.
 
 | Contract | Current value |
 | --- | --- |
-| Library, optional Luna module, native tools (source) | 0.3.0 |
-| Published Mooncakes library | 0.3.0 |
+| Library, optional Luna module, native tools (source) | 0.4.0 |
+| Published Mooncakes library | 0.4.0 |
 | Reviewed typed properties | 392 |
 | Artifact schema | v15 |
 | Property generator schema | v18 |
@@ -24,7 +24,7 @@ work merges classes and validates custom-property bindings.
 
 The reviewed Git source exports conditional and derived design tokens in v15
 bundles. Reproduce this feature from the same Git commit for the library and CLI.
-The registry release `lampclaw/moonstyle@0.3.0` predates the v15 authoring API.
+The registry release `lampclaw/moonstyle@0.4.0` contains the v15 authoring API.
 
 The `daily-css-v1` profile adds isolation, vertical alignment, white-space,
 text wrapping, will-change hints and variable-font axes. Color, Length and
@@ -71,8 +71,8 @@ MoonBit. The inspector's MoonBit source compiles to browser JavaScript through
 small DOM FFI bindings. Production application compilation also uses Moon's JS
 backend. Full-page reload is used after successful development builds.
 
-Mooncakes provides `lampclaw/moonstyle@0.3.0`. Matching source is available
-through the 0.3.0 release and reviewed Git commits. The native CLI is installed with
+Mooncakes provides `lampclaw/moonstyle@0.4.0`. Matching source is available
+through the 0.4.0 release and reviewed Git commits. The native CLI is installed with
 `moon install` from the same source. The optional private Vite adapter lives in
 `tooling/vite/`; Node test dependencies live in `verification/` and the separate
 StyleX oracle. They are outside the default dependency graph.

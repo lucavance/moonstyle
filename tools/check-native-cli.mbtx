@@ -51,7 +51,7 @@ async fn main {
     @json.parse(result.stdout())
   }
   write(
-    "moon.mod", "name = \"local/native-consumer\"\nversion = \"0.0.0\"\nsource = \"src\"\npreferred_target = \"js\"\nimport { \"lampclaw/moonstyle@0.3.0\" }\n",
+    "moon.mod", "name = \"local/native-consumer\"\nversion = \"0.0.0\"\nsource = \"src\"\npreferred_target = \"js\"\nimport { \"lampclaw/moonstyle@0.4.0\" }\n",
   )
   write(
     "moon.work",
