@@ -3,6 +3,7 @@ package "lampclaw/moonstyle/core"
 
 import {
   "lampclaw/moonstyle/ir",
+  "lampclaw/moonstyle/values",
   "moonbitlang/core/debug",
 }
 
@@ -61,9 +62,15 @@ pub fn sort_and_dedupe_globals(Array[GlobalRule]) -> Array[GlobalRule]
 
 pub fn theme_class_name(String, @ir.Theme) -> String
 
+pub fn token_conditions(Array[@ir.Condition]) -> Result[Array[String], Diagnostic]
+
 pub fn valid_property_global(String, String) -> Bool
 
+pub fn valid_token_condition(String) -> Bool
+
 pub fn valid_view_transition_blocks(Array[ViewTransitionBlock]) -> Bool
+
+pub fn variable_value_css(@values.ValueCategory, String) -> String
 
 pub fn view_transition_class_name(String, String) -> String
 

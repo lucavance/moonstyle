@@ -116,6 +116,51 @@ function writeBrowserReport() {
 
 writeBrowserReport();
 
+async function verifyThemePreview(browser) {
+  const page = await browser.newPage();
+  await page.goto(origin, { waitUntil: 'networkidle' });
+  const themeButton = (region) => page.locator('#theme-button-' + region);
+  const buttonValues = (region) =>
+    themeButton(region).evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.backgroundColor, style.paddingLeft];
+    });
+  await page.locator('#theme-system').evaluate((region) => {
+    region.style.width = '319px';
+  });
+  await page.locator('#theme-manual').evaluate((region) => {
+    region.style.width = '360px';
+  });
+  await page.emulateMedia({ colorScheme: 'light' });
+  assert.deepEqual(await buttonValues('system'), ['rgb(24, 80, 136)', '8px']);
+  assert.deepEqual(await buttonValues('manual'), ['rgb(24, 80, 136)', '16px']);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  assert.deepEqual(await buttonValues('system'), ['rgb(120, 180, 240)', '8px']);
+  await page.locator('#toggle').click();
+  await page.waitForFunction(() => document.querySelector('#toggle').textContent.includes('Reset'));
+  assert.deepEqual(await buttonValues('manual'), ['rgb(196, 96, 144)', '16px']);
+  assert.deepEqual(await buttonValues('system'), ['rgb(120, 180, 240)', '8px']);
+  await page.emulateMedia({ colorScheme: 'light' });
+  assert.deepEqual(await buttonValues('manual'), ['rgb(160, 48, 96)', '16px']);
+  await page.emulateMedia({ media: 'print', colorScheme: 'light' });
+  assert.deepEqual(await buttonValues('manual'), ['rgb(160, 48, 96)', '8px']);
+  await page.emulateMedia({ media: 'screen', colorScheme: 'light' });
+  await page.locator('#theme-manual').evaluate((region) => {
+    region.style.width = '319px';
+  });
+  assert.deepEqual(await buttonValues('manual'), ['rgb(160, 48, 96)', '8px']);
+  await page.locator('#theme-manual').evaluate((region) => {
+    region.style.width = '320px';
+  });
+  assert.deepEqual(await buttonValues('manual'), ['rgb(160, 48, 96)', '16px']);
+  await page.locator('#toggle').click();
+  await page.waitForFunction(() =>
+    document.querySelector('#toggle').textContent.includes('Activate'),
+  );
+  assert.deepEqual(await buttonValues('manual'), ['rgb(24, 80, 136)', '16px']);
+  await page.close();
+}
+
 for (const [browserName, browserType] of browserMatrix) {
   const blockedByCodexSandbox =
     browserName === 'firefox' && process.env.CODEX_CI && !requireAllBrowsers;
@@ -142,6 +187,8 @@ for (const [browserName, browserType] of browserMatrix) {
           headless: true,
           timeout: 20_000,
         });
+        await verifyThemePreview(browser);
+        browserResult.crossPackageThemes = 'passed';
         const page = await browser.newPage({ viewport: { width: 1024, height: 800 } });
         const consoleErrors = [];
         page.on('console', (message) => {

@@ -23,7 +23,7 @@ pub fn container_style_condition(ContainerStyleCondition) -> Condition
 
 pub fn contract_variable(String, String) -> ContractVariable
 
-pub fn create_theme(String, VariableSet, Array[@values.VarOverride]) -> Theme
+pub fn create_theme(String, VariableSet, Array[@values.VarOverride], tokens? : Array[TokenRule]) -> Theme
 
 pub fn declaration(String, StyleValue, conditions? : Array[Condition], source? : SourceSpan?, atomic_properties? : Array[String], keyframe_allowed? : Bool, unsafe_raw? : Bool, value_origin? : DeclarationValueOrigin?) -> Declaration
 
@@ -53,7 +53,7 @@ pub fn pseudo(PseudoClass) -> Condition
 
 pub fn pseudo_element(PseudoElement) -> Condition
 
-pub fn registry(String, Array[StyleSet], contracts? : Array[StyleContract], variable_sets? : Array[VariableSet], themes? : Array[Theme], recipes? : Array[Recipe], markers? : Array[MarkerDefinition], position_tries? : Array[PositionTryDefinition], view_transition_classes? : Array[ViewTransitionClassDefinition], direct_dependencies? : Array[DependencyRef]) -> Registry
+pub fn registry(String, Array[StyleSet], contracts? : Array[StyleContract], variable_sets? : Array[VariableSet], tokens? : Array[TokenRule], themes? : Array[Theme], recipes? : Array[Recipe], markers? : Array[MarkerDefinition], position_tries? : Array[PositionTryDefinition], view_transition_classes? : Array[ViewTransitionClassDefinition], direct_dependencies? : Array[DependencyRef]) -> Registry
 
 pub fn relational(SelectorMarkerRef, MarkerRelation) -> Condition
 
@@ -485,6 +485,7 @@ pub(all) struct Registry {
   styles : Array[StyleSet]
   contracts : Array[StyleContract]
   variable_sets : Array[VariableSet]
+  tokens : Array[TokenRule]
   themes : Array[Theme]
   recipes : Array[Recipe]
   markers : Array[MarkerDefinition]
@@ -581,10 +582,24 @@ pub(all) struct Theme {
   name : String
   base : VariableSet
   overrides : Array[@values.VarOverride]
+  tokens : Array[TokenRule]
 }
 pub fn Theme::equal(Self, Self) -> Bool
 pub fn Theme::not_equal(Self, Self) -> Bool
 pub fn Theme::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TokenBranch {
+  conditions : Array[Condition]
+  expression : @values.Expression
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TokenRule {
+  variable : @values.VariableUse
+  value : @values.Expression?
+  branches : Array[TokenBranch]
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct VariableSet {

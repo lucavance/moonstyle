@@ -134,7 +134,7 @@ test "view transition decoder rejects unknown groups malformed blocks and legacy
         new="\"extra\":true,\"group\":\"old\"",
       ),
       output.manifest.replace_all(
-        old="\"schemaVersion\":14",
+        old="\"schemaVersion\":15",
         new="\"schemaVersion\":12",
       ),
     ] {

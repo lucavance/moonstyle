@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "version": "0.3.0",
+  "artifactSchemaVersion": 15,
+  "modules": {
+    "lampclaw/moonstyle": {
+      "ir/pkg.generated.mbti": "sha256:936cf2420006d73576e229a3347808d6046ba5851312dc3ac7dc3422a96ab731",
+      "core/pkg.generated.mbti": "sha256:cabef66eeaaee14cbbbeab1d2c1d68d1a8f2ee472d93cf0da6c0097a87222bfd",
+      "values/pkg.generated.mbti": "sha256:bd3d589d5bd302cd59d82a26e94946d1c757b5e80e6c3baf64f3030b8098553c",
+      "builder/pkg.generated.mbti": "sha256:cb949389e7f29ed6be9453194afb0245ec0084fa22006a2d5f05e5b470c0c4e3",
+      "extract/cli/pkg.generated.mbti": "sha256:e85196bd51095349bcb970a35bb486c9e8901d4535f7c1b031ec0d5d51234143",
+      "extract/pkg.generated.mbti": "sha256:cf910987e4b9b6a894cc9174d29cfac098daef169bc1b7ff9f533e017d767584",
+      "rabbita/pkg.generated.mbti": "sha256:1a62640acc64f1f5fb49b9f49101c070d1a728fee00cbff734b0c7229d86eb25",
+      "runtime/pkg.generated.mbti": "sha256:0ebad7fea2ef908eb53a72ed115a77ab1de2638939fd448099782eaf4523fb91",
+      "properties/pkg.generated.mbti": "sha256:5638adee8c088b94f44d2c1d70e436cd40a5ff84e5f0a39c73f4aaad848ed6e9",
+      "pkg.generated.mbti": "sha256:ded0698c893ef56bae359a7e8da974b0ff99f39f7ca7beb30f88fc7f711e443b"
+    },
+    "lampclaw/moonstyle-luna": {
+      "pkg.generated.mbti": "sha256:c276bcaa822d5921b7d36a9379eb7cf3eac83369c1a70c1f9230b2c6df60a2d6"
+    }
+  }
+}

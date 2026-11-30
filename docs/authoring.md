@@ -154,7 +154,7 @@ properties, variable-font axes, rendering hints and explicit Token/Slot
 `@property` registration. Registration is optional and supports Color, Length
 and Number with independent initial values.
 
-Artifact schema v14 and property API schema v18 are independent: the former
+Artifact schema v15 and property API schema v18 are independent: the former
 describes mapping packages, structured component policies, recipes, selector
 markers, view-transition classes, fixed-point `priority100` rules, and
 extracted bundles, while the latter
@@ -175,7 +175,7 @@ Typed math, gradient families, background layers, and advanced Grid are covered
 by [executable examples](../src/expressions.mbt.md). The [consumer quickstart](quickstart.md)
 also compiles the same exact expression contracts across an independent component
 and Rabbita application. Re-extract outdated dependencies before their consumers;
-see the [artifact contract](artifact-schema-v14.md).
+see the [artifact contract](artifact-schema-v15.md).
 
 Scalar profile `stable-scalar-v2` uses Length inputs for the six logical-size
 methods and Percentage inputs for `font_width`, with typed fallbacks, Clear,
@@ -264,3 +264,38 @@ whitespace and malformed names produce `STYLE_PAGE_NAME`. Use CSS-wide keywords
 as whole values instead. Named pages support conditions, `PageValueFallbacks`,
 `clear_page()` and exact case-sensitive contracts. A generated Frame method
 does not establish browser animation or pagination support.
+
+## Design tokens
+
+Create typed handles in a shared MoonBit package. Register each exported
+definition once in the owning registry using `tokens=[...]` or
+`registry_builder(...).token(...)`. Declare the owning artifact as a dependency
+when another package references its tokens.
+
+```moonbit
+let palette = @moonstyle.variable_scope("palette")
+let brand = palette.color_token("brand", @moonstyle.rgb(24, 80, 136))
+let ink = palette.color_token("ink", @moonstyle.named_color("white"))
+let registry = @moonstyle.registry("design/palette", [], tokens=[
+  @moonstyle.token_definition(brand, branches=[
+    @moonstyle.token_when(@moonstyle.prefers_color_scheme(ColorSchemeDark),
+      @moonstyle.token_value(@moonstyle.rgb(120, 180, 240))),
+  ]),
+  @moonstyle.token_definition(ink, value=brand.as_token_value()),
+])
+```
+
+`token_value(literal)`, `another_token.as_token_value()`, and
+`.token_value()` on a typed math or color expression preserve the target
+category. Use `theme("name", [], tokens=[token_definition(...)])` for computed
+or conditional overrides. A theme rule with branches alone inherits its base
+until a condition matches. `with_value` continues to accept ordinary literals.
+Dynamic slots take their values from the runtime. Registered properties keep
+their independent CSS initial values.
+
+Use `when_all([...])` for a conjunction. Branches apply in declaration order,
+with the last matching branch winning. Media and supports defaults apply at
+the root. For a container default, put `token_scope_class("palette")` on an
+element inside the query container. Apply a generated manual theme class to
+the region that should receive it. Descendant components recompute derived
+values when an operand changes in that region. [Palette](../validation/examples/design_tokens/palette.mbt) · [Button](../validation/examples/theme_button/button.mbt)

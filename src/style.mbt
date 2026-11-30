@@ -37,12 +37,17 @@ pub using @ir {
   type PseudoClass,
   type PseudoElement,
   type Registry,
+  type TokenRule,
   type SourceSpan,
   type SupportsCondition,
 }
 
 ///|
 pub using @builder {
+  token_definition,
+  token_when,
+  token_scope_class,
+  type TokenBranch,
   type AnimationName,
   type ContainerAxis,
   type ContainerFeature,
@@ -137,6 +142,8 @@ pub using @builder {
 
 ///|
 pub using @values {
+  token_value,
+  type TokenValue,
   type Angle,
   type AngleSlot,
   type AngleToken,
@@ -716,6 +723,7 @@ pub struct RegistryBuilder {
   view_transition_classes : Array[ViewTransitionClassDefinition]
   dependencies : Array[DependencyRef]
   extra_tokens : Array[@values.VariableUse]
+  tokens : Array[@ir.TokenRule]
 }
 
 ///|
@@ -731,6 +739,7 @@ pub fn registry_builder(module_name : String) -> RegistryBuilder {
     view_transition_classes: [],
     dependencies: [],
     extra_tokens: [],
+    tokens: [],
   }
 }
 
@@ -847,6 +856,7 @@ pub fn RegistryBuilder::build(self : RegistryBuilder) -> Registry {
     view_transition_classes=self.view_transition_classes,
     dependencies=self.dependencies,
     extra_tokens=self.extra_tokens,
+    tokens=self.tokens,
   )
 }
 
@@ -930,7 +940,12 @@ fn lower_themes(
       Some(index) => variable_sets[index]
       None => @ir.define_vars(scope, [])
     }
-    @ir.create_theme(authored_theme.name(), base, authored_theme.overrides())
+    @ir.create_theme(
+      authored_theme.name(),
+      base,
+      authored_theme.overrides(),
+      tokens=authored_theme.token_rules(),
+    )
   })
 }
 
@@ -946,6 +961,7 @@ pub fn registry_sheets(
   view_transition_classes~ : Array[ViewTransitionClassDefinition] = [],
   dependencies~ : Array[DependencyRef] = [],
   extra_tokens~ : Array[@values.VariableUse] = [],
+  tokens~ : Array[@ir.TokenRule] = [],
 ) -> Registry {
   let recipe_rules : Array[Rule] = []
   for authored_recipe in recipes {
@@ -958,6 +974,9 @@ pub fn registry_sheets(
     all_sheets.push(sheet("recipes", recipe_rules))
   }
   let variables = collect_variables(all_sheets, themes, extra_tokens)
+  for token in tokens {
+    add_variable_use(variables, token.variable)
+  }
   for transition in view_transition_classes {
     for variable in transition.variable_uses() {
       add_variable_use(variables, variable)
@@ -974,6 +993,7 @@ pub fn registry_sheets(
     }),
     contracts=contracts.map(contract => contract.to_ir()),
     variable_sets~,
+    tokens~,
     themes=lower_themes(themes, variable_sets),
     recipes=recipes.map(authored_recipe => authored_recipe.to_ir()),
     markers=markers.map(authored_marker => authored_marker.to_ir()),
@@ -996,6 +1016,7 @@ pub fn registry(
   view_transition_classes~ : Array[ViewTransitionClassDefinition] = [],
   dependencies~ : Array[DependencyRef] = [],
   extra_tokens~ : Array[@values.VariableUse] = [],
+  tokens~ : Array[@ir.TokenRule] = [],
 ) -> Registry {
   registry_sheets(
     module_name,
@@ -1008,5 +1029,14 @@ pub fn registry(
     view_transition_classes~,
     dependencies~,
     extra_tokens~,
+    tokens~,
   )
+}
+
+///|
+pub fn RegistryBuilder::token(
+  self : RegistryBuilder,
+  value : @ir.TokenRule,
+) -> RegistryBuilder {
+  { ..self, tokens: [..self.tokens, value], }
 }

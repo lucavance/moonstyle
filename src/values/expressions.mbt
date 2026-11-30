@@ -146,8 +146,12 @@ pub fn Expression::to_css(self : Expression) -> String {
 
 ///|
 pub fn Expression::identity(self : Expression) -> String {
-  let value : Json = [self.category, self.node.identity()]
-  value.stringify()
+  self.identity_json().stringify()
+}
+
+///|
+pub fn Expression::identity_json(self : Expression) -> Json {
+  [self.category, self.node.identity()]
 }
 
 ///|

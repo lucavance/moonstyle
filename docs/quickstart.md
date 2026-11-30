@@ -45,6 +45,12 @@ import { "lampclaw/moonstyle" }
 <!-- consumer-file: components/src/styles/styles.mbt -->
 ```moonbit
 ///|
+pub let brand : @moonstyle.ColorToken = @moonstyle.variable_scope("consumer").color_token("brand", @moonstyle.rgb(24, 80, 136))
+
+///|
+pub let button_fill : @moonstyle.ColorToken = @moonstyle.variable_scope("button").color_token("fill", @moonstyle.named_color("red"))
+
+///|
 pub fn width() -> @moonstyle.MathExpr[@moonstyle.Length] {
   let slot = @moonstyle.variable_scope("consumer").length_slot("offset", @moonstyle.px(10))
   @moonstyle.math_length(slot).add(@moonstyle.math_length(@moonstyle.px(100)))
@@ -74,6 +80,12 @@ pub fn tracks() -> @moonstyle.GridTrackList {
 ///|
 pub fn registry() -> @moonstyle.Registry {
   @moonstyle.registry("consumer/components", [@moonstyle.rule("base").width(width())],
+    tokens=[
+      @moonstyle.token_definition(brand, branches=[
+        @moonstyle.token_when(@moonstyle.prefers_color_scheme(ColorSchemeDark), @moonstyle.token_value(@moonstyle.rgb(120, 180, 240))),
+      ]),
+      @moonstyle.token_definition(button_fill, value=brand.as_token_value()),
+    ],
     contracts=[@moonstyle.style_contract("card")
       .allow_width(expressions=[width()])
       .allow_background_image(expressions=[picture()])
@@ -108,7 +120,8 @@ pub fn registry() -> @moonstyle.Registry {
       .width(@component.width())
       .background_image(@component.picture())
       .transform(@component.transform())
-      .grid_template_columns(@component.tracks())],
+      .grid_template_columns(@component.tracks()), @moonstyle.rule("button").background_color(@component.button_fill)],
+    themes=[@moonstyle.theme("rose", [@component.brand.with_value(@moonstyle.rgb(160, 48, 96))])],
     dependencies=[@moonstyle.dependency_ref("consumer/components", "__COMPONENT_DIGEST__")])
 }
 ```
@@ -132,7 +145,12 @@ pkgtype(kind: "executable")
 ///|
 fn main {
   let attrs = @css.attrs_or_abort(@component.card_styles(@styles.app(@moonstyle.px(20))))
-  @rabbita.new(fn() { @rabbita.Val::constant(@html.div(attrs~, [@html.text("Independent consumer")])) }).mount("app")
+  @rabbita.new(fn() { @rabbita.Val::constant(@html.div(attrs~, [
+    @html.div(attrs=@css.attrs(@styles.button), [@html.text("System theme")]),
+    @html.div(attrs=@css.attrs(@styles.rose), [
+      @html.div(attrs=@css.attrs(@styles.button), [@html.text("Rose theme")]),
+    ]),
+  ])) }).mount("app")
 }
 ```
 
@@ -173,4 +191,7 @@ The static site is `app/dist/`. Development serves the printed local URL and
 reloads only after successful rebuilds. `watch` provides extraction-only NDJSON
 events when a browser server is unnecessary. Re-extract outdated component
 bundles leaf-first; editing schema/digest fields cannot upgrade them.
+
+The system region follows the browser color scheme. The rose region overrides
+only the shared brand token. Both regions use the same component fill token.
 See [regeneration](regeneration.md) and [project tools](../tooling/README.md).

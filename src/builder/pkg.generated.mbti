@@ -158,7 +158,13 @@ pub fn supports(@ir.SupportsCondition) -> When
 
 pub fn supports_property(String, String) -> When
 
-pub fn theme(String, Array[@values.TokenOverride]) -> Theme
+pub fn theme(String, Array[@values.TokenOverride], tokens? : Array[@ir.TokenRule]) -> Theme
+
+pub fn[T] token_definition(@values.Token[T], value? : @values.TokenValue[T], branches? : Array[TokenBranch[T]]) -> @ir.TokenRule
+
+pub fn token_scope_class(String) -> String
+
+pub fn[T] token_when(When, @values.TokenValue[T]) -> TokenBranch[T]
 
 pub fn unsafe_at_rule(String) -> When
 
@@ -6069,9 +6075,11 @@ pub struct Theme {
   name : String
   variables : Array[@values.VariableUse]
   overrides : Array[@values.VarOverride]
+  tokens : Array[@ir.TokenRule]
 }
 pub fn Theme::name(Self) -> String
 pub fn Theme::overrides(Self) -> Array[@values.VarOverride]
+pub fn Theme::token_rules(Self) -> Array[@ir.TokenRule]
 pub fn Theme::variable_uses(Self) -> Array[@values.VariableUse]
 
 pub struct TimeFallbacks {
@@ -6105,6 +6113,11 @@ pub fn[T : TimelineScopeInput] TimelineScopeFallbacks::add(Self, T) -> Self
 pub fn TimelineScopeFallbacks::fallback_inputs(Self) -> Array[PropertyInput]
 pub fn TimelineScopeFallbacks::new() -> Self
 pub impl TimelineScopeInputFallbacks for TimelineScopeFallbacks
+
+pub struct TokenBranch[T] {
+  condition : When
+  value : @values.TokenValue[T]
+}
 
 pub struct TouchActionFallbacks {
   inputs : Array[PropertyInput]

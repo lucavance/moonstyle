@@ -1117,7 +1117,7 @@ fn validate_variable_set(variable_set : @ir.VariableSet) -> Diagnostic? {
 }
 
 ///|
-fn variable_value_css(
+pub fn variable_value_css(
   category : @values.ValueCategory,
   value : String,
 ) -> String {
@@ -1166,9 +1166,36 @@ pub fn theme_class_name(module_name : String, theme : @ir.Theme) -> String {
       item.name + ":" + variable_value_css(item.category, item.value_css)
     })
     .join(";")
+  let tokens = theme.tokens.copy()
+  tokens.sort_by((a, b) => {
+    a.variable.definition.name.compare(b.variable.definition.name)
+  })
+  let expressions : Array[Json] = tokens.map(rule => {
+    let branches : Array[Json] = rule.branches.map(branch => {
+      let conditions = token_conditions(branch.conditions).unwrap_or([])
+      [conditions, branch.expression.identity_json()]
+    })
+    [
+      rule.variable.definition.name,
+      rule.value.map(v => v.identity_json()),
+      branches,
+    ]
+  })
+  let suffix = if expressions.is_empty() {
+    ""
+  } else {
+    Json::array(expressions).stringify()
+  }
   "t" +
   hash(
-    module_name + ":" + theme.base.scope + ":" + theme.name + ":" + canonical,
+    module_name +
+    ":" +
+    theme.base.scope +
+    ":" +
+    theme.name +
+    ":" +
+    canonical +
+    suffix,
   )
 }
 
@@ -1191,7 +1218,7 @@ fn validate_theme(
       ),
     )
   }
-  if theme.overrides.is_empty() {
+  if theme.overrides.is_empty() && theme.tokens.is_empty() {
     return Some(
       error_diagnostic(
         "STYLE_THEME_EMPTY", "Theme must override at least one variable",
@@ -1410,7 +1437,10 @@ pub fn compile_registry_globals(
     if value_diagnostics.is_empty() {
       match validate_theme(theme, variable_sets) {
         Some(diagnostic) => diagnostics.push(diagnostic)
-        None => globals.push(theme_global(module_name, theme))
+        None =>
+          if !theme.overrides.is_empty() {
+            globals.push(theme_global(module_name, theme))
+          }
       }
     } else {
       for diagnostic in value_diagnostics {

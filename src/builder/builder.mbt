@@ -851,14 +851,21 @@ pub struct Theme {
   name : String
   variables : Array[@values.VariableUse]
   overrides : Array[@values.VarOverride]
+  tokens : Array[@ir.TokenRule]
 }
 
 ///|
-pub fn theme(name : String, values : Array[@values.TokenOverride]) -> Theme {
+pub fn theme(
+  name : String,
+  values : Array[@values.TokenOverride],
+  tokens~ : Array[@ir.TokenRule] = [],
+) -> Theme {
   {
     name,
-    variables: values.map(value => value.variable),
+    variables: values.map(value => value.variable) +
+    tokens.map(rule => rule.variable),
     overrides: values.map(value => value.override_),
+    tokens: tokens.copy(),
   }
 }
 
@@ -875,4 +882,9 @@ pub fn Theme::variable_uses(self : Theme) -> Array[@values.VariableUse] {
 ///|
 pub fn Theme::overrides(self : Theme) -> Array[@values.VarOverride] {
   self.overrides.copy()
+}
+
+///|
+pub fn Theme::token_rules(self : Theme) -> Array[@ir.TokenRule] {
+  self.tokens.copy()
 }

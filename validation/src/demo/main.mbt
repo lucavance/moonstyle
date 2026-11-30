@@ -218,6 +218,8 @@ fn view(emit : @rabbita.Emit[Message], model : Model) -> @rabbita.Html {
           ),
         ],
       ),
+      theme_preview("system", "System theme", false),
+      theme_preview("manual", "Component theme", model.active),
       div(
         id="keyframe-animation",
         attrs=@css.attrs(@styles.animated),
@@ -433,6 +435,33 @@ fn view(emit : @rabbita.Emit[Message], model : Model) -> @rabbita.Html {
           base=@html.Attrs::build().hidden(true),
         ),
         @html.nothing,
+      ),
+    ]),
+  ])
+}
+
+///|
+fn theme_preview(id : String, label : String, manual : Bool) -> @rabbita.Html {
+  let region = @html.Attrs::build()
+    .id("theme-" + id)
+    .style("container-type", "inline-size")
+  let scope = @html.Attrs::build().class(
+    @moonstyle.token_scope_class("palette"),
+  )
+  div(attrs=region, [
+    p([text(label)]),
+    div(attrs=scope, [
+      div(
+        attrs=@css.attrs_or_abort(
+          @moonstyle.style_list().when(manual, @styles.manual_brand),
+        ),
+        [
+          button(
+            id="theme-button-" + id,
+            attrs=@css.attrs(@styles.themeButton),
+            [text("Preview button")],
+          ),
+        ],
       ),
     ]),
   ])

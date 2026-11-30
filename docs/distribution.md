@@ -55,8 +55,8 @@ moonstyle dev --main-package src/demo
 source. The user owns `style.config.json`. See [project tools](../tooling/README.md).
 
 Component distribution includes CSS, nominal mappings, their `moon.pkg`, and the
-schema-v14 bundle. Commit these four outputs together. Consumers discover bundles
+schema-v15 bundle. Commit these four outputs together. Consumers discover bundles
 from configured dependency roots; they do not run dependency build scripts.
 Re-extract dependencies leaf-first after incompatible changes. See
-[regeneration](regeneration.md), [artifact schema](artifact-schema-v14.md) and
+[regeneration](regeneration.md), [artifact schema](artifact-schema-v15.md) and
 [release policy](release-policy.md).

@@ -68,8 +68,8 @@ creation remain maintainer actions; see [release policy](release-policy.md).
 Record two reviewed measurements with:
 
 ```bash
-moon run tools/benchmark.mbtx -- --output benchmarks/0.3.0-candidate-1.json
-moon run tools/benchmark.mbtx -- --output benchmarks/0.3.0-candidate-2.json
+moon run tools/benchmark.mbtx -- --output benchmarks/v15-candidate-1.json
+moon run tools/benchmark.mbtx -- --output benchmarks/v15-candidate-2.json
 moon run tools/dx-benchmark.mbtx
 moon run tools/release-audit.mbtx
 ```

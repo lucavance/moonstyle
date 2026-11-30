@@ -18,7 +18,7 @@ the inspector. Node, Vite and a package-manager installation are not required.
 | [src/demo](src/demo/) | Rabbita view and dynamic interactions |
 | [cmd/style_extract](cmd/style_extract/) | Native extractor bridge |
 | [style.config.json](style.config.json) | Four output paths and dependency roots |
-| [src/generated](src/generated/) | Generated CSS, nominal mappings and schema-v14 bundle |
+| [src/generated](src/generated/) | Generated CSS, nominal mappings and schema-v15 bundle |
 | [tests/dependency-fixtures](tests/dependency-fixtures/) | Synthetic component bundle graph |
 
 ```bash

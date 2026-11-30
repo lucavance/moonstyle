@@ -3,6 +3,7 @@ package "lampclaw/moonstyle/values"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -590,6 +591,10 @@ pub fn timeline_scope_all() -> TimelineScope
 
 pub fn timeline_scope_none() -> TimelineScope
 
+pub fn token_expression_from_json(@json.Json) -> Expression?
+
+pub fn[T : CssValue] token_value(T) -> TokenValue[T]
+
 pub fn touch_action(Array[TouchActionPart]) -> TouchAction raise ValueError
 
 pub fn touch_auto() -> TouchAction
@@ -892,6 +897,7 @@ pub struct ColorExpr {
 pub fn ColorExpr::expression(Self) -> Expression
 pub fn ColorExpr::gradient_color(Self) -> Expression
 pub fn ColorExpr::to_css(Self) -> String
+pub fn ColorExpr::token_value(Self) -> TokenValue[Color]
 pub impl GradientColorInput for ColorExpr
 
 pub struct ColorInterpolation {
@@ -1137,6 +1143,7 @@ pub struct Expression {
 }
 pub fn Expression::equal(Self, Self) -> Bool
 pub fn Expression::identity(Self) -> String
+pub fn Expression::identity_json(Self) -> @json.Json
 pub fn Expression::is_dynamic(Self) -> Bool
 pub fn Expression::issues(Self, String) -> Array[ValueIssue]
 pub fn Expression::not_equal(Self, Self) -> Bool
@@ -1736,6 +1743,7 @@ pub fn[T] MathExpr::subtract(Self[T], Self[T]) -> Self[T]
 pub fn MathExpr::time_math(Self[Time]) -> Self[Time]
 pub fn[T] MathExpr::to_css(Self[T]) -> String
 pub fn[T : @debug.Debug] MathExpr::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] MathExpr::token_value(Self[T]) -> TokenValue[T]
 #deprecated
 pub fn[T : BoxSizeDimension] MathExpr::value_expression(Self[T]) -> Expression
 pub impl AngleMathInput for MathExpr[Angle]
@@ -2234,6 +2242,7 @@ pub struct Token[T] {
   local_name : String
 }
 pub fn Token::angle_math(Self[Angle]) -> MathExpr[Angle]
+pub fn[T] Token::as_token_value(Self[T]) -> TokenValue[T]
 pub fn[T : BoxSizeDimension] Token::box_size_contract_expression(Self[T]) -> String
 pub fn[T] Token::definition(Self[T]) -> VarDefinition
 pub fn[T] Token::definition_use(Self[T]) -> VariableUse
@@ -2289,6 +2298,12 @@ pub(all) struct TokenOverride {
 pub fn TokenOverride::equal(Self, Self) -> Bool
 pub fn TokenOverride::not_equal(Self, Self) -> Bool
 pub fn TokenOverride::to_repr(Self) -> @debug.Repr
+
+pub struct TokenValue[T] {
+  expression : Expression
+  marker : T?
+}
+pub fn[T] TokenValue::expression(Self[T]) -> Expression
 
 #derive(Eq, @debug.Debug)
 pub struct TouchAction {
@@ -2371,6 +2386,7 @@ pub(all) enum ValueCategory {
   UrlCategory
 }
 pub fn ValueCategory::equal(Self, Self) -> Bool
+pub fn ValueCategory::from_name(String) -> Self?
 pub fn ValueCategory::name(Self) -> String
 pub fn ValueCategory::not_equal(Self, Self) -> Bool
 pub fn ValueCategory::to_repr(Self) -> @debug.Repr

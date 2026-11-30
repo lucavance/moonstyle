@@ -83,7 +83,7 @@ Tokens/Slots emit no `@property` rule.
 The extractor orders registrations before variable definitions and deduplicates
 identical registrations. Conflicting definitions fail extraction or dependency
 merging. Upgrade consumers with tooling from the same source revision and
-re-extract component dependencies before applications for artifact v14.
+re-extract component dependencies before applications for artifact v15.
 
 The [repository browser example](../validation/examples/styles/daily.mbt) and
 [browser tests](../verification/tests/e2e.mjs) exercise inheritance, invalid assignments and

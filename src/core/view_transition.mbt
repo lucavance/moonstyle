@@ -1,5 +1,5 @@
 ///|
-/// Canonical declaration blocks carried by schema v14 artifacts.
+/// Canonical declaration blocks carried by schema v15 artifacts.
 #derive(Eq, Debug)
 pub(all) struct ViewTransitionBlock {
   group : String

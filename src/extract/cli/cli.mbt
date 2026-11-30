@@ -547,13 +547,13 @@ pub fn run(registry : @ir.Registry) -> Unit {
                   abort_diagnostics(diagnostics)
                 }
                 println(
-                  "Verified lampclaw/moonstyle artifact schema v14 (outputs current)",
+                  "Verified lampclaw/moonstyle artifact schema v15 (outputs current)",
                 )
                 return
               }
               let changed = write_artifacts_if_changed(artifacts)
               println(
-                "Cache hit for lampclaw/moonstyle artifact schema v14" +
+                "Cache hit for lampclaw/moonstyle artifact schema v15" +
                 (if changed { "" } else { " (outputs unchanged)" }),
               )
               return
@@ -573,7 +573,8 @@ pub fn run(registry : @ir.Registry) -> Unit {
   if !local_bundle.diagnostics.is_empty() {
     abort_diagnostics(local_bundle.diagnostics)
   }
-  let bundle = if dependencies.is_empty() {
+  let bundle = if dependencies.is_empty() &&
+    registry.direct_dependencies.is_empty() {
     local_bundle
   } else {
     match @extract.merge_bundles(local_bundle, dependencies) {

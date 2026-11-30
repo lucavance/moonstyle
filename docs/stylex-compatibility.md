@@ -16,8 +16,8 @@ point does not imply support for every upstream option or CSS grammar.
 | `create` | `rule`, `sheet`, `registry` | Native extraction; [property tests](../tools/check-codegen.mbtx), [Rabbita example](../validation/examples/styles/styles.mbt) |
 | `props` | `compose`, checked dynamic mappings | Application-order composition; [runtime tests](../src/runtime/runtime_wbtest.mbt) |
 | `attrs` | Rabbita `attrs` / `try_attrs` | Rabbita is Tier-1; [adapter tests](../src/rabbita/rabbita_wbtest.mbt) |
-| `defineVars` | `VariableScope`, typed Token/Slot | Literal defaults; [expression tests](../src/expressions_test.mbt); conditional and derived defaults remain planned |
-| `createTheme` | `theme`, `Token::with_value` | Typed literal overrides; [theme tests](../src/theme_paint_test.mbt); conditional/derived overrides remain planned |
+| `defineVars` | `VariableScope`, `token_definition` | Typed defaults, aliases, computed values and ordered media, supports and container conditions. [Cross-package tests](../src/token_graph_test.mbt) |
+| `createTheme` | `theme`, `Token::with_value`, `tokens=` | Literal, computed and conditional overrides with scoped recomputation. [Three-browser example](../validation/examples/theme_button/button.mbt) |
 | `when.*` | Typed pseudo, media, supports, container and marker conditions | Reviewed selectors; [condition regressions](../src/upstream_regressions_test.mbt); arbitrary selector parity is not claimed |
 | `keyframes` | Typed `frame` / `keyframes` | [Animation and value examples](../src/common_values.mbt.md) |
 | `viewTransitionClass` | Stable identifiers and four pseudo style groups | [View-transition tests](../src/view_transition_test.mbt) |

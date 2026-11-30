@@ -65,7 +65,7 @@ User-owned `style.config.json` has exactly these keys:
 Paths remain inside the module, including through symlinks. Outputs are distinct
 and outside dependency roots/cache. Dependency bundles are discovered recursively
 in stable order. Components distribute all four outputs and re-extract leaf-first.
-See [regeneration](../docs/regeneration.md) and [artifact schema](../docs/artifact-schema-v14.md).
+See [regeneration](../docs/regeneration.md) and [artifact schema](../docs/artifact-schema-v15.md).
 
 ## Build and development
 

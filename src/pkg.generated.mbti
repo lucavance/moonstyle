@@ -544,11 +544,11 @@ pub fn recipe(String, Array[@builder.Rule]) -> @builder.Recipe
 
 pub fn recipe_rule() -> @builder.Rule
 
-pub fn registry(String, Array[@builder.Rule], export_name? : String, contracts? : Array[@builder.StyleContract], themes? : Array[@builder.Theme], recipes? : Array[@builder.Recipe], markers? : Array[@builder.MarkerDefinition], position_tries? : Array[@builder.PositionTryRule], view_transition_classes? : Array[@builder.ViewTransitionClassDefinition], dependencies? : Array[@ir.DependencyRef], extra_tokens? : Array[@values.VariableUse]) -> @ir.Registry
+pub fn registry(String, Array[@builder.Rule], export_name? : String, contracts? : Array[@builder.StyleContract], themes? : Array[@builder.Theme], recipes? : Array[@builder.Recipe], markers? : Array[@builder.MarkerDefinition], position_tries? : Array[@builder.PositionTryRule], view_transition_classes? : Array[@builder.ViewTransitionClassDefinition], dependencies? : Array[@ir.DependencyRef], extra_tokens? : Array[@values.VariableUse], tokens? : Array[@ir.TokenRule]) -> @ir.Registry
 
 pub fn registry_builder(String) -> RegistryBuilder
 
-pub fn registry_sheets(String, Array[StyleSheet], contracts? : Array[@builder.StyleContract], themes? : Array[@builder.Theme], recipes? : Array[@builder.Recipe], markers? : Array[@builder.MarkerDefinition], position_tries? : Array[@builder.PositionTryRule], view_transition_classes? : Array[@builder.ViewTransitionClassDefinition], dependencies? : Array[@ir.DependencyRef], extra_tokens? : Array[@values.VariableUse]) -> @ir.Registry
+pub fn registry_sheets(String, Array[StyleSheet], contracts? : Array[@builder.StyleContract], themes? : Array[@builder.Theme], recipes? : Array[@builder.Recipe], markers? : Array[@builder.MarkerDefinition], position_tries? : Array[@builder.PositionTryRule], view_transition_classes? : Array[@builder.ViewTransitionClassDefinition], dependencies? : Array[@ir.DependencyRef], extra_tokens? : Array[@values.VariableUse], tokens? : Array[@ir.TokenRule]) -> @ir.Registry
 
 pub fn rem(Double) -> @values.Length
 
@@ -647,7 +647,7 @@ pub fn svh(Double) -> @values.Length
 
 pub fn text_shadows(Array[@values.Shadow]) -> @values.TextShadowList
 
-pub fn theme(String, Array[@values.TokenOverride]) -> @builder.Theme
+pub fn theme(String, Array[@values.TokenOverride], tokens? : Array[@ir.TokenRule]) -> @builder.Theme
 
 pub fn time_slot(String, String, @values.Time) -> @values.DynamicSlot[@values.Time]
 
@@ -676,6 +676,14 @@ pub fn timeline_scope(Array[@values.TimelineName]) -> @values.TimelineScope
 pub fn timeline_scope_all() -> @values.TimelineScope
 
 pub fn timeline_scope_none() -> @values.TimelineScope
+
+pub fn[T] token_definition(@values.Token[T], value? : @values.TokenValue[T], branches? : Array[@builder.TokenBranch[T]]) -> @ir.TokenRule
+
+pub fn token_scope_class(String) -> String
+
+pub fn[T : @values.CssValue] token_value(T) -> @values.TokenValue[T]
+
+pub fn[T] token_when(@builder.When, @values.TokenValue[T]) -> @builder.TokenBranch[T]
 
 pub fn touch_action(Array[@values.TouchActionPart]) -> @values.TouchAction
 
@@ -777,6 +785,7 @@ pub struct RegistryBuilder {
   view_transition_classes : Array[@builder.ViewTransitionClassDefinition]
   dependencies : Array[@ir.DependencyRef]
   extra_tokens : Array[@values.VariableUse]
+  tokens : Array[@ir.TokenRule]
 }
 pub fn RegistryBuilder::build(Self) -> @ir.Registry
 pub fn RegistryBuilder::contract(Self, @builder.StyleContract) -> Self
@@ -787,6 +796,7 @@ pub fn RegistryBuilder::position_try(Self, @builder.PositionTryRule) -> Self
 pub fn RegistryBuilder::recipe(Self, @builder.Recipe) -> Self
 pub fn RegistryBuilder::rules(Self, Array[@builder.Rule], export_name? : String) -> Self
 pub fn RegistryBuilder::theme(Self, @builder.Theme) -> Self
+pub fn RegistryBuilder::token(Self, @ir.TokenRule) -> Self
 pub fn RegistryBuilder::view_transition_class(Self, @builder.ViewTransitionClassDefinition) -> Self
 
 pub struct StyleSheet {
@@ -1717,7 +1727,13 @@ pub using @values {type TimelineScroller}
 
 pub using @values {type Token}
 
+pub using @builder {type TokenBranch}
+
 pub using @values {type TokenOverride}
+
+pub using @ir {type TokenRule}
+
+pub using @values {type TokenValue}
 
 pub using @values {type TouchAction}
 

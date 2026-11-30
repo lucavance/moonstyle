@@ -363,6 +363,24 @@ pub fn registry() -> @moonstyle.Registry {
   .rules(coverage_rules())
   .rules(upstream_rules())
   .rules(daily_rules())
+  .rules([@themed_button.button()])
+  .theme(
+    @moonstyle.theme("manual-brand", [], tokens=[
+      @moonstyle.token_definition(
+        @palette.brand,
+        value=@moonstyle.token_value(@moonstyle.rgb(160, 48, 96)),
+        branches=[
+          @moonstyle.token_when(
+            @moonstyle.when_all([
+              @moonstyle.prefers_color_scheme(ColorSchemeDark),
+              @moonstyle.supports_property("display", "grid"),
+            ]),
+            @moonstyle.token_value(@moonstyle.rgb(196, 96, 144)),
+          ),
+        ],
+      ),
+    ]),
+  )
   .theme(dark_theme)
   .recipe(badge_recipe)
   .marker(demo_group_marker)
@@ -370,12 +388,12 @@ pub fn registry() -> @moonstyle.Registry {
   .view_transition_class(demo_transition)
   .dependency(
     @moonstyle.dependency_ref(
-      "fixture/component-a", "sha256:3a62d3953d615ba1f462d880611f07bf96eb473cff7e7bc7f0572e9eb4b3d14e",
+      "fixture/component-a", "sha256:9f916b678d9cd04492b3dae886705785b268d2ddf4006e87dd25a83e62284773",
     ),
   )
   .dependency(
     @moonstyle.dependency_ref(
-      "fixture/component-b", "sha256:e020927c24b02fb5a73fa5727646aa8b668e09aa9904cb6ae74ffb9fdb97184b",
+      "fixture/component-b", "sha256:6690a62859ee48960c43c891b990a3d72461e36db9c4fff58d91e34af7a1e1ec",
     ),
   )
   .build()

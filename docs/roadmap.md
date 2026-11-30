@@ -17,7 +17,7 @@ concepts from implemented subsets. These milestones assign no release date.
 - Exercise authoring, invalid input, artifact regeneration and consumption in
   repository examples and tests. Browser acceptance covers computed values,
   registration inheritance, invalid-value fallback and interpolation.
-- Align interfaces, API baseline, artifact v14, property metadata v18, source
+- Align interfaces, API baseline, artifact v15, property metadata v18, source
   versions and measured release reports. Apply the existing validation gates
   to each release; [current status](current-status.md) records implemented and
   published versions.
@@ -30,23 +30,21 @@ concepts from implemented subsets. These milestones assign no release date.
 - Node-free default validation with separate required extended standards, oracle and browser checks.
 - Schema v5 native cache measurements while preserving public library interfaces.
 
-## Next: themes and measured build quality
+## Themes and measured build quality
 
-Conditional defaults and overrides are the first theme priority: typed
-media/supports/container branches with explicit deterministic ordering. Follow
-with derived Token defaults and theme expressions, preserving variable identity
-and checking categories, missing dependencies and cycles. Neither capability is
-implemented by literal `with_value` or CSS `@property` registration.
+The Git source implements ordered media, supports and container branches on
+defaults and theme overrides. Aliases, math and color expressions retain typed
+references through leaf-first v15 extraction. A shared palette, a button package
+and a Rabbita application exercise local overrides and scoped recomputation.
+See [authoring](authoring.md#design-tokens) and the [artifact contract](artifact-schema-v15.md).
 
-Acceptance requires a shared component/application theme example, tests for
-nested conditions and dependency cycles, leaf-first regeneration, four backends
-and three browsers. Design the IR and artifact migration together before
-adding a parallel authoring path or widening `CssValue` to arbitrary strings.
+Regression coverage includes nested conditions, missing and cyclic dependencies,
+four backends, and computed colors and spacing in three browsers.
 
 Profile deduplication, sorting and invalidation before optimization. Existing
-performance gates already measure 100, 6,000 and 10,000-rule workloads. Add theme
-and dependency-fanout workloads to distinguish extraction CPU time from process
-startup and cache lookup. Change data structures or thresholds only with
+performance gates measure 100, 6,000 and 10,000-rule workloads and a 1,200-token
+fan-out workload. The latter records full extraction, cached extraction and a
+base-value edit with separate compile and extraction wall times. Change data structures only with
 equivalent-output tests and paired measurements showing an improvement.
 
 ## Later evaluation

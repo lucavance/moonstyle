@@ -72,23 +72,25 @@ pub async fn api_baseline(root : String, write~ : Bool = false) -> Unit {
     }
     modules[name] = Json::object(files)
   }
-  let version = if write {
-    manifest_field(@support.read(root + "/moon.mod"), "version").unwrap()
-  } else {
-    "0.2.0"
-  }
+  let version = manifest_field(@support.read(root + "/moon.mod"), "version").unwrap()
+  let schema = @support.get(
+    @support.json(root + "/validation/src/generated/styles.bundle.json"),
+    "schemaVersion",
+  )
   let document : Json = {
     "schemaVersion": 2,
     "version": version,
+    "artifactSchemaVersion": schema,
     "modules": Json::object(modules),
   }
-  let path = root + "/docs/api-baseline-" + version + ".json"
+  let path = root + "/docs/api-baseline-v" + schema.stringify() + ".json"
   if write {
     @support.write(path, document.stringify(indent=2) + "\n")
   } else {
     guard @support.json(path) == document else {
       @support.reject(
-        "STYLE_API", "Public API differs from the published 0.2.0 baseline",
+        "STYLE_API",
+        "Public API differs from the reviewed source baseline at " + path,
       )
     }
   }

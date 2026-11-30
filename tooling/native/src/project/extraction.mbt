@@ -225,9 +225,9 @@ pub async fn doctor(root : String, strict~ : Bool = false) -> Json {
     "/" +
     @support.text(@support.get(config, "outputs"), "bundle")
   if @fs.exists(bundle) &&
-    @support.get(@support.json(bundle), "schemaVersion") != Json(14) {
+    @support.get(@support.json(bundle), "schemaVersion") != Json(15) {
     diagnostics.push(
-      diagnostic("STYLE_PROJECT_OUTPUT_SCHEMA", "Expected artifact schema v14"),
+      diagnostic("STYLE_PROJECT_OUTPUT_SCHEMA", "Expected artifact schema v15"),
     )
   }
   if strict && diagnostics.is_empty() {

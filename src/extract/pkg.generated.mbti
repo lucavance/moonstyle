@@ -5,6 +5,7 @@ import {
   "lampclaw/moonstyle/core",
   "lampclaw/moonstyle/ir",
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -107,6 +108,12 @@ pub fn BundleRule::equal(Self, Self) -> Bool
 pub fn BundleRule::not_equal(Self, Self) -> Bool
 pub fn BundleRule::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+type BundleToken
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+type BundleTokenBranch
+
 #derive(Eq, @debug.Debug)
 type BundleViewTransitionClass
 pub fn BundleViewTransitionClass::equal(Self, Self) -> Bool
@@ -145,6 +152,7 @@ pub struct DependencyBundle {
   namespaces : Array[BundleNamespace]
   rules : Array[BundleRule]
   globals : Array[BundleGlobal]
+  tokens : Array[BundleToken]
   recipes : Array[BundleRecipe]
   markers : Array[BundleMarker]
   view_transition_classes : Array[BundleViewTransitionClass]

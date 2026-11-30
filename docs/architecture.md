@@ -42,13 +42,13 @@ typed MoonBit registry
   -> one atomic transaction: CSS + nominal mappings + moon.pkg + bundle JSON
 ```
 
-Artifact schema v14 includes exact value-source contracts, recipes, selector
+Artifact schema v15 includes exact value-source contracts, recipes, selector
 markers, view-transition classes, typed globals and semantic dependency digests.
 Mapping namespaces have distinct nominal types. A generated namespace implements
 an open component contract only when every declaration satisfies its policy.
 Dependency bundles are discovered deterministically and validated before output
 replacement. Re-extract component leaves before applications; the
-[artifact contract](artifact-schema-v14.md) defines the distribution boundary.
+[artifact contract](artifact-schema-v15.md) defines the distribution boundary.
 
 The validation consumer authors styles in `validation/examples/styles`, runs
 `validation/cmd/style_extract`, commits outputs in `validation/src/generated`,

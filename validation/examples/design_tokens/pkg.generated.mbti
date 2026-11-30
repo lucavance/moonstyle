@@ -1,0 +1,22 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lampclaw/moonstyle-validation/examples/design_tokens"
+
+import {
+  "lampclaw/moonstyle/ir",
+  "lampclaw/moonstyle/values",
+}
+
+// Values
+pub let brand : @values.Token[@values.Color]
+
+pub fn definitions() -> Array[@ir.TokenRule]
+
+pub let space : @values.Token[@values.Length]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

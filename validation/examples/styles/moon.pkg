@@ -1,3 +1,5 @@
 import {
   "lampclaw/moonstyle",
+  "lampclaw/moonstyle-validation/examples/design_tokens" @palette,
+  "lampclaw/moonstyle-validation/examples/theme_button" @themed_button,
 }

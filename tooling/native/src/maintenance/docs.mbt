@@ -216,7 +216,7 @@ pub async fn docs(root : String) -> Unit {
   for
     (name, value) in [
       ("Reviewed typed properties", property_count),
-      ("Artifact schema", "v14"),
+      ("Artifact schema", "v15"),
       ("Property generator schema", "v18"),
       ("Application-order semantic lock", "v4"),
     ] {
@@ -253,7 +253,7 @@ pub async fn docs(root : String) -> Unit {
     )
   }
   for field in @support.fields(artifact).keys() {
-    require_text("docs/artifact-schema-v14.md", "\"" + field + "\"")
+    require_text("docs/artifact-schema-v15.md", "\"" + field + "\"")
   }
   require_text(
     "docs/application-order-semantics.md",

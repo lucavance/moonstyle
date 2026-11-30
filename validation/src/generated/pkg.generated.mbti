@@ -120,6 +120,8 @@ pub let expressionSubgrid : ExpressionSubgridStyle
 
 pub fn fontWidthDynamic(@values.Percentage) -> Result[FontWidthDynamicStyle, Array[@runtime.DynamicValueError]]
 
+pub let manual_brand : @runtime.CompiledStyle
+
 pub let markerChild : MarkerChildStyle
 
 pub fn meter(@values.Length) -> Result[MeterStyle, Array[@runtime.DynamicValueError]]
@@ -153,6 +155,8 @@ pub let scalarTransition : ScalarTransitionStyle
 pub let scalarTransitionDuration : ScalarTransitionDurationStyle
 
 pub let scalarWidth : ScalarWidthStyle
+
+pub let themeButton : ThemeButtonStyle
 
 pub let title : TitleStyle
 
@@ -715,6 +719,14 @@ pub fn ScalarWidthStyle::append_to(Self, @runtime.StyleList) -> @runtime.StyleLi
 pub fn ScalarWidthStyle::to_compiled(Self) -> @runtime.CompiledStyle
 pub impl @runtime.StaticStyleInput for ScalarWidthStyle
 pub impl @runtime.StyleInput for ScalarWidthStyle
+
+pub struct ThemeButtonStyle {
+  compiled : @runtime.CompiledStyle
+}
+pub fn ThemeButtonStyle::append_to(Self, @runtime.StyleList) -> @runtime.StyleList
+pub fn ThemeButtonStyle::to_compiled(Self) -> @runtime.CompiledStyle
+pub impl @runtime.StaticStyleInput for ThemeButtonStyle
+pub impl @runtime.StyleInput for ThemeButtonStyle
 
 pub struct TitleStyle {
   compiled : @runtime.CompiledStyle

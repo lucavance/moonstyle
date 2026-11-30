@@ -21,6 +21,7 @@ fn main raise {
     "fixture/component-a",
     [@moonstyle.rule("badge").background_color(@moonstyle.rgb(210, 235, 220))],
     contracts=[contract],
+    tokens=@palette.definitions(),
   )
   let compiled = @extract.compile_registry(
     registry,
@@ -53,6 +54,23 @@ fn main raise {
   }
   fields["directDependencies"] = [dependency]
   fields["dependencyClosure"] = [dependency]
+  let component = @extract.compile_registry(
+    @moonstyle.registry(
+      "fixture/component-b",
+      [],
+      tokens=@button.definitions(),
+      dependencies=[
+        @moonstyle.dependency_ref("fixture/component-a", first_digest),
+      ],
+    ),
+  )
+  guard component.diagnostics.is_empty() else {
+    abort(@extract.render_diagnostics_text(component.diagnostics))
+  }
+  let parent = @extract.decode_bundle(first.stringify()).unwrap()
+  let merged = @extract.merge_bundles(component, [parent]).unwrap()
+  let linked = object(@json.parse(merged.manifest))
+  fields["tokens"] = linked["tokens"]
   let entries = @core.application_order_entries("borderStyle").map(entry => {
     Json::array([
       Json(entry.0),

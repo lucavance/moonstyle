@@ -11,7 +11,7 @@ also includes project tooling, generated mappings and a Rabbita browser example.
 | Library, optional Luna module, native tools (source) | 0.3.0 |
 | Published Mooncakes library | 0.3.0 |
 | Reviewed typed properties | 392 |
-| Artifact schema | v14 |
+| Artifact schema | v15 |
 | Property generator schema | v18 |
 | Application-order semantic lock | v4 |
 | Extraction cache pack | v4 |
@@ -21,6 +21,10 @@ The authoring API includes fluent rules, typed expressions, themes, dynamic
 slots, exact component contracts, recipes, registered globals, and recursive
 checked composition. Ordinary static CSS is extracted at build time. Runtime
 work merges classes and validates custom-property bindings.
+
+The reviewed Git source exports conditional and derived design tokens in v15
+bundles. Reproduce this feature from the same Git commit for the library and CLI.
+The registry release `lampclaw/moonstyle@0.3.0` predates the v15 authoring API.
 
 The `daily-css-v1` profile adds isolation, vertical alignment, white-space,
 text wrapping, will-change hints and variable-font axes. Color, Length and

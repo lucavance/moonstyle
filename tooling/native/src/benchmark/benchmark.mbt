@@ -98,6 +98,7 @@ fn workloads() -> Array[(String, Int32, Int32, Int32, Int32, String)] {
     ("small", 2, 100, 20, 100, "balanced-alternating-blocks"),
     ("medium", 60, 6000, 10, 20, "alternating-pairs"),
     ("large", 100, 10000, 10, 20, "alternating-pairs"),
+    ("theme-fanout", 12, 1200, 4, 12, "alternating-pairs"),
   ]
 }
 
@@ -183,17 +184,25 @@ async fn scenario(
       {
         "property": "color",
         "className": class_name,
-        "ltr": "." +
-        class_name +
-        "{color:rgb(" +
-        (index % 255).to_string() +
-        " 40 80)}",
+        "ltr": if name == "theme-fanout" {
+          "." +
+          class_name +
+          "{color:var(--bench-button-" +
+          (module_index * (rules / modules) + index).to_string() +
+          ")}"
+        } else {
+          "." +
+          class_name +
+          "{color:rgb(" +
+          (index % 255).to_string() +
+          " 40 80)}"
+        },
         "rtl": null,
         "priority100": 300000,
       }
     })
     let semantic : Json = {
-      "schemaVersion": 14,
+      "schemaVersion": 15,
       "module": dependency,
       "mappingsPackage": dependency + "/generated",
       "semantics": semantics,
@@ -203,6 +212,7 @@ async fn scenario(
       "namespaces": [],
       "rules": entries,
       "globals": [],
+      "tokens": [],
       "recipes": [],
       "markers": [],
       "viewTransitionClasses": [],
@@ -224,14 +234,30 @@ async fn scenario(
       ")",
     )
   }
-  @support.write(
-    root + "/styles/styles.mbt",
-    "pub fn registry() -> @moonstyle.Registry { @moonstyle.registry(" +
+  let theme_source = if name == "theme-fanout" {
+    "let scope = @moonstyle.variable_scope(\"bench\")\n" +
+    "let base = scope.color_token(\"brand\", @moonstyle.rgb(12, 34, 56))\n" +
+    "let tokens = [@moonstyle.token_definition(base)]\n" +
+    "for i in 0..<" +
+    rules.to_string() +
+    " { let button = scope.color_token(\"button-\" + i.to_string(), @moonstyle.named_color(\"red\")); tokens.push(@moonstyle.token_definition(button, value=base.as_token_value())) }\n"
+  } else {
+    ""
+  }
+  let source = "pub fn registry() -> @moonstyle.Registry {\n" +
+    theme_source +
+    "@moonstyle.registry(" +
     Json(module_name + "/app").stringify() +
-    ", [], dependencies=[" +
+    ", [], " +
+    (if name == "theme-fanout" {
+      "tokens~, themes=[@moonstyle.theme(\"night\", [base.with_value(@moonstyle.named_color(\"blue\"))])], "
+    } else {
+      ""
+    }) +
+    "dependencies=[" +
     references.join(",") +
-    "]) }\n",
-  )
+    "]) }\n"
+  @support.write(root + "/styles/styles.mbt", source)
   ignore(@project.initialize(root, extractor=Some("extractor")))
   let (paths, diagnostics) = @project.build(root, "extractor")
   guard paths is [executable] &&
@@ -310,6 +336,41 @@ async fn scenario(
   }
   let timings = paired(full, adaptive)
   let result = budget(name, timings)
+  let edit : Json = if name == "theme-fanout" {
+    let before = @support.read(root + "/generated/styles.bundle.json")
+    let start = @async.now()
+    @support.write(
+      root + "/styles/styles.mbt",
+      source.replace_all(old="12, 34, 56", new="34, 56, 78"),
+    )
+    let (_, rebuild_diagnostics) = @project.build(root, "extractor")
+    guard rebuild_diagnostics.all(item => {
+      @support.get(item, "severity") != Json("error")
+    }) else {
+      @support.reject("STYLE_BENCHMARK", Json(rebuild_diagnostics).stringify())
+    }
+    let rebuilt = @async.now()
+    // The executable identity changes along with the edited declaration.
+    environment["MOONSTYLE_CACHE_IDENTITY"] = @support.hash(source + ":edited")
+    ignore(run(false))
+    let finished = @async.now()
+    guard @support.read(root + "/generated/styles.bundle.json") != before &&
+      @support.read(root + "/generated/styles.css").contains(
+        "--bench-brand:rgb(34 56 78)",
+      ) else {
+      @support.reject(
+        "STYLE_BENCHMARK", "Changed base token did not invalidate generated outputs",
+      )
+    }
+    {
+      "dependents": rules,
+      "recompileMs": (rebuilt - start).to_double(),
+      "extractionMs": (finished - rebuilt).to_double(),
+      "changedOutputs": true,
+    }
+  } else {
+    Json::null()
+  }
   println(
     "Measured " +
     name +
@@ -335,6 +396,7 @@ async fn scenario(
     ),
     "budget": result,
     "budgetMet": @support.get(result, "met"),
+    "tokenEdit": edit,
   }
 }
 
@@ -391,8 +453,8 @@ pub async fn audit(root : String) -> Unit {
   let pinned = @support.get(@support.json(root + "/toolchain.json"), "tools")
   let expected_sizes = sizes(root)
   let reports = [
-    @support.json(root + "/benchmarks/0.3.0-candidate-1.json"),
-    @support.json(root + "/benchmarks/0.3.0-candidate-2.json"),
+    @support.json(root + "/benchmarks/v15-candidate-1.json"),
+    @support.json(root + "/benchmarks/v15-candidate-2.json"),
   ]
   let mut timestamp = ""
   for report in reports {
@@ -441,6 +503,22 @@ pub async fn audit(root : String) -> Unit {
     for configuration in workloads() {
       let (name, modules, rules, warmups, measured, ordering) = configuration
       let value = @support.get(@support.get(report, "scenarios"), name)
+      if name == "theme-fanout" {
+        guard @support.get(value, "tokenEdit")
+          is {
+            "dependents": Number(1200, ..),
+            "changedOutputs": True,
+            "extractionMs": Number(extraction, ..),
+            "recompileMs": Number(recompile, ..),
+            ..
+          } &&
+          extraction >= 0 &&
+          recompile >= 0 else {
+          @support.reject(
+            "STYLE_BENCHMARK", "Missing incremental token fan-out measurement",
+          )
+        }
+      }
       guard @support.get(value, "modules") == Json(modules) &&
         @support.get(value, "rules") == Json(rules) &&
         @support.get(value, "measurement") ==

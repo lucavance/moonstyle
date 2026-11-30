@@ -1,6 +1,7 @@
 # Artifact schema v14
 
-This is the complete current dependency and application bundle contract.
+This is the historical v14 dependency and application bundle contract.
+The current source uses [artifact schema v15](artifact-schema-v15.md).
 The [native encoder/decoder](../src/extract/bundle.mbt) and
 [public extraction interface](../src/extract/pkg.generated.mbti)
 implement it. The active reader rejects every other schema; compatibility

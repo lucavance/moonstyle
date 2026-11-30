@@ -41,6 +41,54 @@ fn field(value : Json, name : String) -> String raise {
 }
 
 ///|
+async fn registry_release(root : String, temporary : String) -> Json {
+  let release = @json.parse(@fs.read_file(root + "/release-status.json").text())
+  let version = field(release, "publishedLibraryVersion")
+  let module_name = "lampclaw/moonstyle"
+  let coordinate = module_name + "@" + version
+  let directory = temporary + "/published"
+  write(
+    directory + "/moon.mod",
+    "name = \"consumer/published\"\nimport { " +
+    Json(coordinate).stringify() +
+    " }\n",
+  )
+  write(directory + "/moon.work", "members = [\".\"]\n")
+  write(
+    directory + "/moon.pkg",
+    "import { \"lampclaw/moonstyle/runtime\", \"lampclaw/moonstyle/rabbita\" @css }\npkgtype(kind: \"executable\")\n",
+  )
+  write(
+    directory + "/main.mbt",
+    "fn main { ignore(@css.attrs(@runtime.compiled([]))) }\n",
+  )
+  ignore(command(directory, "moon", ["build", "--target", "js"]))
+  ignore(command(directory, "moon", ["fetch", "--no-update", coordinate]))
+  let fetched = directory + "/.repos/" + module_name + "/" + version
+  let build = @shell.Cmd(
+    "moon",
+    ["build", "src/rabbita", "--target", "js", "--output-json"],
+    cwd=fetched,
+  ).output()
+  let log = build.stdout() + "\n" + build.stderr()
+  guard build.exit_code() == 0 else { fail(log) }
+  let mut warnings = 0
+  for line in log.split("\n") {
+    let diagnostic = @json.parse(line) catch { _ => continue }
+    if diagnostic is { "level": "warning", .. } {
+      warnings += 1
+    }
+  }
+  {
+    "package": coordinate,
+    "target": "js",
+    "consumerBuild": "passed",
+    "adapterBuild": "passed",
+    "adapterWarnings": warnings,
+  }
+}
+
+///|
 fn snippets(markdown : String) -> Array[(String, String)] raise {
   let output = []
   let blocks = markdown.split("<!-- consumer-file: ").to_array()
@@ -226,7 +274,7 @@ async fn main {
   ignore(
     command(component, "git", [
       "-c", "user.name=Consumer validation", "-c", "user.email=validation@localhost",
-      "commit", "-qm", "Component source and exact v14 contracts",
+      "commit", "-qm", "Component source and v15 contracts",
     ]),
   )
   ignore(cli(cli_path, app, ["init"]))
@@ -253,11 +301,11 @@ async fn main {
     fail("init must be idempotent")
   }
   let before = formal_outputs(app)
-  for old_schema in [9, 10, 11, 12, 13] {
+  for old_schema in [9, 10, 11, 12, 13, 14] {
     @fs.write_file(
       app + "/dependencies/component.bundle.json",
       bundle_text.replace_all(
-        old="\"schemaVersion\":14",
+        old="\"schemaVersion\":15",
         new="\"schemaVersion\":" + old_schema.to_string(),
       ),
     )
@@ -272,6 +320,32 @@ async fn main {
     )
     assert_eq(formal_outputs(app), before)
   }
+  let app_source = app + "/src/styles/styles.mbt"
+  let original = @fs.read_file(app_source).text()
+  let invalid = original
+    .replace_all(
+      old="@component.brand.with_value(@moonstyle.rgb(160, 48, 96))",
+      new="",
+    )
+    .replace_all(
+      old="@moonstyle.theme(\"rose\", [])",
+      new="@moonstyle.theme(\"rose\", [], tokens=[@moonstyle.token_definition(@component.brand, value=@component.button_fill.as_token_value())])",
+    )
+  assert_true(invalid != original)
+  @fs.write_file(app + "/dependencies/component.bundle.json", bundle_text)
+  @fs.write_file(app_source, invalid)
+  let cycle = @shell.Cmd(
+    cli_path,
+    ["generate", "--root", app, "--json"],
+    cwd=app,
+  ).output()
+  assert_true(
+    cycle.exit_code() != 0 &&
+    (cycle.stdout() + cycle.stderr()).contains("STYLE_TOKEN_CYCLE"),
+    msg=cycle.stdout() + cycle.stderr(),
+  )
+  assert_eq(formal_outputs(app), before)
+  @fs.write_file(app_source, original)
   ignore(cli(cli_path, component, ["generate"]))
   @fs.write_file(
     app + "/dependencies/component.bundle.json",
@@ -285,18 +359,21 @@ async fn main {
   println("Building independent Rabbita application")
   ignore(cli(cli_path, app, ["build"]))
   assert_true(@fs.exists(app + "/dist/index.html"))
+  let published = registry_release(root, temporary)
   let report : Json = {
     "schemaVersion": 1,
     "revision": revision,
     "tree": tree,
     "snapshot": snapshot,
+    "registry": published,
     "passed": true,
     "componentDigest": digest,
     "checks": [
       "git-clone-exact-revision", "executable-quickstart", "moon-installed-native-cli",
       "component-committed-contract", "init-idempotence", "strict-resolution", "generate-check",
       "v9-rejected-without-writes", "v10-rejected-without-writes", "v11-rejected-without-writes",
-      "v12-rejected-without-writes", "v13-rejected-without-writes", "modern-colors-3d-exact-contract",
+      "v12-rejected-without-writes", "v13-rejected-without-writes", "v14-rejected-without-writes",
+      "modern-colors-3d-exact-contract", "cross-package-token-cycle-without-writes",
       "bottom-up-reextraction", "watch-recovery", "rabbita-production-build",
     ],
   }

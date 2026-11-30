@@ -332,6 +332,7 @@ pub(all) struct Theme {
   name : String
   base : VariableSet
   overrides : Array[@values.VarOverride]
+  tokens : Array[TokenRule]
 }
 
 ///|
@@ -440,6 +441,7 @@ pub(all) struct Registry {
   styles : Array[StyleSet]
   contracts : Array[StyleContract]
   variable_sets : Array[VariableSet]
+  tokens : Array[TokenRule]
   themes : Array[Theme]
   recipes : Array[Recipe]
   markers : Array[MarkerDefinition]
@@ -779,8 +781,9 @@ pub fn create_theme(
   name : String,
   base : VariableSet,
   overrides : Array[@values.VarOverride],
+  tokens~ : Array[TokenRule] = [],
 ) -> Theme {
-  { name, base, overrides, }
+  { name, base, overrides, tokens, }
 }
 
 ///|
@@ -789,6 +792,7 @@ pub fn registry(
   styles : Array[StyleSet],
   contracts~ : Array[StyleContract] = [],
   variable_sets~ : Array[VariableSet] = [],
+  tokens~ : Array[TokenRule] = [],
   themes~ : Array[Theme] = [],
   recipes~ : Array[Recipe] = [],
   markers~ : Array[MarkerDefinition] = [],
@@ -801,6 +805,7 @@ pub fn registry(
     styles,
     contracts,
     variable_sets,
+    tokens,
     themes,
     recipes,
     markers,

@@ -1,7 +1,8 @@
 # API Stability
 
 Source version is 0.3.0; the published library is `lampclaw/moonstyle@0.3.0`.
-The public library interfaces remain compatible with the published 0.2.0 baseline.
+The v15 Git source adds typed token rules to the existing literal authoring API.
+The reviewed interface snapshot is [the v15 API baseline](api-baseline-v15.json).
 
 The public module is `lampclaw/moonstyle`. Pin the library version or a reviewed
 source commit, keep tooling aligned, and regenerate component and application
@@ -22,7 +23,7 @@ experimental: its checked-in interface snapshot detects accidental changes but
 does not create a deprecation window, migration promise, or supported
 application target.
 
-The current implemented artifact boundary is schema v14. Typed math expressions,
+The current implemented artifact boundary is schema v15. Typed math expressions,
 gradients, background layers, extended Grid, exact expression contracts, typed conditions,
 ordered fallbacks, keyframes, semantic digests, typed themes, multi-value
 dynamic mappings, exact component contracts, recipes, selector markers,
@@ -38,7 +39,7 @@ re-extracted, dependency-first. Typed expression APIs are documented in
 [regeneration guide](regeneration.md) and
 [CSS coverage examples](../src/css_coverage.mbt.md).
 
-View-transition styles use [artifact v14](artifact-schema-v14.md). The four
+View-transition styles use [artifact v15](artifact-schema-v15.md). The four
 group setters define pseudo styles, while identifier-only definitions retain
 stable CSS names with no pseudo styles.
 
@@ -59,7 +60,7 @@ stable CSS names with no pseudo styles.
   constructors. The constructor name records the mapping encoding where it was
   introduced, not the active bundle schema. Application code should use
   generated nominal values.
-- Artifact schema v14 is version checked. An incompatible artifact change must
+- Artifact schema v15 is version checked. An incompatible artifact change must
   use a new schema version even before stable release.
 - Reviewed property API and generated property metadata use schema v18. This is
   an internal generation contract and is versioned independently from bundles.
@@ -84,7 +85,7 @@ stable CSS names with no pseudo styles.
   Existing unregistered variables keep their behavior. Initial values must be
   static colors, absolute lengths or finite numbers; relative defaults and
   derived/conditional theme values are outside this registration profile.
-  Artifact v14 adds canonical `property` globals; re-extract v13 dependencies.
+  Artifact v14 introduced canonical `property` globals. V15 adds ordered token expressions and their owners.
   Low-level `VarDefinition` construction now supplies `registration: None`
   for ordinary variables. Application authoring through Token/Slot constructors
   needs no change.
@@ -136,7 +137,7 @@ stable CSS names with no pseudo styles.
 - Recipes generate typed axes but return the existing immutable runtime list.
   Their declaration set is static/token-only, and their base, selected axes,
   and compounds compose in that fixed order. Generated recipe source is tied to
-  the owning v14 artifact and is regenerated on upgrade.
+  the owning v15 artifact and is regenerated on upgrade.
 - Selector markers and view-transition class definitions are opaque generated
   identities. Their stable CSS names are validated against module/name content;
   handcrafted substitutes are outside the supported artifact contract.
@@ -180,4 +181,4 @@ They also reject Clear in keyframes and invalid type-local value lifts.
 
 Public API replacements must follow the deprecation policy and include a
 migration note and compile-fail coverage. No compatibility shim may
-silently reinterpret an older artifact as schema v14.
+silently reinterpret an older artifact as schema v15.

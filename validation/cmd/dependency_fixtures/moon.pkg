@@ -2,6 +2,8 @@ import {
   "lampclaw/moonstyle",
   "lampclaw/moonstyle/extract",
   "lampclaw/moonstyle/core",
+  "lampclaw/moonstyle-validation/examples/design_tokens" @palette,
+  "lampclaw/moonstyle-validation/examples/theme_button" @button,
   "moonbitlang/core/json",
 }
 

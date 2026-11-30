@@ -70,7 +70,7 @@ test "property artifacts reject malformed registrations even when all hashes are
   }
   let valid = registered_dependency("registration/schema", "12px")
   let old = render_bundle_manifest(valid).replace_all(
-    old="\"schemaVersion\":14",
+    old="\"schemaVersion\":15",
     new="\"schemaVersion\":13",
   )
   match decode_bundle(old) {

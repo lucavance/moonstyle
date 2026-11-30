@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lampclaw/moonstyle-validation/examples/theme_button"
+
+import {
+  "lampclaw/moonstyle/builder",
+  "lampclaw/moonstyle/ir",
+}
+
+// Values
+pub fn button() -> @builder.Rule
+
+pub fn definitions() -> Array[@ir.TokenRule]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

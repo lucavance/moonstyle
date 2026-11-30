@@ -27,9 +27,9 @@ reviewed metadata and versioned artifacts define the implemented contracts.
 - [API stability and support tiers](api-stability.md)
 - [Application-order semantics](application-order-semantics.md)
 - [StyleX compatibility matrix](stylex-compatibility.md)
-- [Artifact schema v14](artifact-schema-v14.md)
+- [Artifact schema v15](artifact-schema-v15.md)
 - [Styling-system comparison](tailwindcss-vs-stylex.md)
-- [Current API baseline](api-baseline-0.2.0.json)
+- [Current API baseline](api-baseline-v15.json)
 
 ## Maintain and release
 

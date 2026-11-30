@@ -89,6 +89,7 @@ pub struct DependencyBundle {
   namespaces : Array[BundleNamespace]
   rules : Array[BundleRule]
   globals : Array[BundleGlobal]
+  tokens : Array[BundleToken]
   recipes : Array[BundleRecipe]
   markers : Array[BundleMarker]
   view_transition_classes : Array[BundleViewTransitionClass]
@@ -979,7 +980,7 @@ fn view_transition_class_json(value : BundleViewTransitionClass) -> Json {
 ///|
 fn semantic_json(bundle : DependencyBundle) -> Json {
   {
-    "schemaVersion": 14,
+    "schemaVersion": 15,
     "module": bundle.module_name,
     "mappingsPackage": bundle.mappings_package,
     "semantics": bundle_semantics_json(),
@@ -989,6 +990,7 @@ fn semantic_json(bundle : DependencyBundle) -> Json {
     "namespaces": bundle.namespaces.map(namespace_json_v3),
     "rules": bundle.rules.map(bundle_rule_json),
     "globals": bundle.globals.map(global_json_v3),
+    "tokens": Json(bundle.tokens),
     "recipes": bundle.recipes.map(recipe_json),
     "markers": bundle.markers.map(marker_json),
     "viewTransitionClasses": bundle.view_transition_classes.map(
@@ -1135,7 +1137,7 @@ fn render_bundle_manifest_v6(
 ///|
 fn render_bundle_manifest(bundle : DependencyBundle) -> String {
   let manifest : Json = {
-    "schemaVersion": 14,
+    "schemaVersion": 15,
     "module": bundle.module_name,
     "mappingsPackage": bundle.mappings_package,
     "semanticDigest": bundle.semantic_digest,
@@ -1146,6 +1148,7 @@ fn render_bundle_manifest(bundle : DependencyBundle) -> String {
     "namespaces": bundle.namespaces.map(namespace_json_v3),
     "rules": bundle.rules.map(bundle_rule_json),
     "globals": bundle.globals.map(global_json_v3),
+    "tokens": Json(bundle.tokens),
     "recipes": bundle.recipes.map(recipe_json),
     "markers": bundle.markers.map(marker_json),
     "viewTransitionClasses": bundle.view_transition_classes.map(
@@ -1208,13 +1211,28 @@ pub fn decode_bundle(
         ),
       ])
   }
+  if value
+    is {
+      "schemaVersion": Number(version, ..),
+      "mappingsPackage": String(_),
+      "viewTransitionClasses": _,
+      ..
+    } &&
+    version != 15.0 {
+    return Err([
+      bundle_diagnostic(
+        "STYLE_BUNDLE_SCHEMA", "Dependency bundle schemaVersion must be 15; re-extract dependencies from source before the application",
+      ),
+    ])
+  }
   guard value is Object(object) &&
     exact_fields(object, [
       "schemaVersion", "module", "mappingsPackage", "semanticDigest", "semantics",
       "directDependencies", "dependencyClosure", "contracts", "namespaces", "rules",
-      "globals", "recipes", "markers", "viewTransitionClasses",
+      "globals", "tokens", "recipes", "markers", "viewTransitionClasses",
     ]) &&
-    object.get("schemaVersion") is Some(Number(version, ..)) &&
+    object.get("schemaVersion") is Some(Number(15.0, ..)) &&
+    object.get("tokens") is Some(token_value) &&
     object.get("module") is Some(String(module_name)) &&
     object.get("mappingsPackage") is Some(String(mappings_package)) &&
     object.get("semanticDigest") is Some(String(digest)) &&
@@ -1234,12 +1252,9 @@ pub fn decode_bundle(
       ),
     ])
   }
-  if version != 14.0 {
-    return Err([
-      bundle_diagnostic(
-        "STYLE_BUNDLE_SCHEMA", "Dependency bundle schemaVersion must be 14; re-extract dependencies from source before the application",
-      ),
-    ])
+  let tokens = match decode_tokens(token_value) {
+    Ok(records) => records
+    Err(issue) => return Err([issue])
   }
   match decode_bundle_semantics(semantics_value) {
     Ok(_) => ()
@@ -1292,6 +1307,7 @@ pub fn decode_bundle(
     namespaces,
     rules,
     globals,
+    tokens,
     recipes,
     markers,
     view_transition_classes,
@@ -1448,7 +1464,7 @@ pub fn migrate_v4_to_v5(
       !validate_bundle(dependency).is_empty() {
       return Err([
         migration_diagnostic(
-          "Migrated dependencies must be unique, valid schema v14 bundles",
+          "Migrated dependencies must be unique, valid schema v15 bundles",
         ),
       ])
     }
@@ -1599,7 +1615,7 @@ pub fn migrate_v5_to_v6(
       !validate_bundle(dependency).is_empty() {
       return Err([
         migration_diagnostic(
-          "Migrated dependencies must be unique, valid schema v14 bundles",
+          "Migrated dependencies must be unique, valid schema v15 bundles",
         ),
       ])
     }
@@ -1756,7 +1772,7 @@ pub fn migrate_v6_to_v7(
       !validate_bundle(dependency).is_empty() {
       return Err([
         migration_diagnostic(
-          "Migrated dependencies must be unique, valid schema v14 bundles",
+          "Migrated dependencies must be unique, valid schema v15 bundles",
         ),
       ])
     }
@@ -1829,6 +1845,7 @@ pub fn migrate_v6_to_v7(
     recipes: [],
     markers: [],
     view_transition_classes: [],
+    tokens: [],
   }
   migrated = {
     ..migrated,
@@ -1919,6 +1936,7 @@ pub fn migrate_v7_to_v8(
     recipes: [],
     markers: [],
     view_transition_classes: [],
+    tokens: [],
   }
   if old_digest != semantic_digest(semantic_json_v7_bundle(legacy).stringify()) {
     return Err([
@@ -1933,7 +1951,7 @@ pub fn migrate_v7_to_v8(
       !validate_bundle(dependency).is_empty() {
       return Err([
         migration_diagnostic(
-          "Migrated dependencies must be unique, valid schema v14 bundles",
+          "Migrated dependencies must be unique, valid schema v15 bundles",
         ),
       ])
     }
@@ -2012,6 +2030,37 @@ pub fn migrate_v7_to_v8(
 ///|
 pub fn validate_bundle(bundle : DependencyBundle) -> Array[@core.Diagnostic] {
   let diagnostics : Array[@core.Diagnostic] = []
+  for token in bundle.tokens {
+    if token.owner != bundle.module_name &&
+      !bundle.dependency_closure.any(dep => dep.module_name == token.owner) {
+      diagnostics.push(
+        bundle_diagnostic(
+          "STYLE_TOKEN_OWNER",
+          "Unknown token owner " + token.owner,
+          module_name=bundle.module_name,
+        ),
+      )
+    }
+  }
+  match collect_token_records([bundle.tokens]) {
+    Err(issue) => diagnostics.push(issue)
+    Ok(records) => {
+      if records != bundle.tokens {
+        diagnostics.push(
+          bundle_diagnostic(
+            "STYLE_TOKEN_ORDER",
+            "Token definitions must be ordered by theme, name and owner",
+            module_name=bundle.module_name,
+          ),
+        )
+      }
+      let partial = bundle.dependency_closure.is_empty() &&
+        !bundle.direct_dependencies.is_empty()
+      if render_tokens(records, partial~) is Err(issue) {
+        diagnostics.push(issue)
+      }
+    }
+  }
   if bundle.module_name.trim().is_empty() {
     diagnostics.push(
       bundle_diagnostic(
@@ -3014,6 +3063,11 @@ pub fn merge_bundles(
     namespaces,
     rules,
     globals,
+    tokens: match
+      collect_token_records([..ordered.map(b => b.tokens), local_bundle.tokens]) {
+      Ok(records) => records
+      Err(issue) => return Err([issue])
+    },
     recipes,
     markers,
     view_transition_classes,
@@ -3027,18 +3081,28 @@ pub fn merge_bundles(
     return Err(merged_diagnostics)
   }
   let css_blocks = globals.map(global => global.css)
+  match render_tokens(merged.tokens) {
+    Ok(css) => if !css.is_empty() { css_blocks.push(css) }
+    Err(issue) => return Err([issue])
+  }
   let rule_css = rules.map(render_bundle_rule).join("\n")
   if !rule_css.is_empty() {
     css_blocks.push(rule_css)
   }
   Ok({
-    schema_version: 14,
+    schema_version: 15,
     module_name: merged.module_name,
     semantic_digest: merged.semantic_digest,
-    css: "/* Generated by lampclaw/moonstyle/extract schema v14. Do not edit. */\n" +
+    css: "/* Generated by lampclaw/moonstyle/extract schema v15. Do not edit. */\n" +
     css_blocks.join("\n") +
     "\n",
-    mappings: application.mappings,
+    mappings: application.mappings.replace_all(
+      old=render_bundle_ref(
+        application.module_name,
+        application.semantic_digest,
+      ),
+      new=render_bundle_ref(application.module_name, merged.semantic_digest),
+    ),
     mappings_manifest: application.mappings_manifest,
     manifest: render_bundle_manifest(merged),
     diagnostics: [],

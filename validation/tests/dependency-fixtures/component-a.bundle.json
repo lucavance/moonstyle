@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "module": "fixture/component-a",
   "mappingsPackage": "lampclaw/moonstyle-validation/tests/component_a_generated",
   "semantics": {
@@ -79,9 +79,77 @@
       "priority100": 300000
     }
   ],
-  "globals": [],
+  "globals": [
+    {
+      "kind": "variables",
+      "name": "v1a40tue",
+      "css": ":root{--palette-brand:rgb(24 80 136);--palette-space:4px}",
+      "digest": "sha256:0706765c7e9a0638c389a7a64e7e7ca41bf76a671015fdf55e7e6b7344ac8a15"
+    }
+  ],
+  "tokens": [
+    {
+      "owner": "fixture/component-a",
+      "scope": "palette",
+      "name": "--palette-brand",
+      "category": "color",
+      "theme": "",
+      "legacy": false,
+      "value": [
+        "color",
+        [
+          "literal",
+          "rgb(24 80 136)"
+        ]
+      ],
+      "branches": [
+        {
+          "conditions": [
+            "@media (prefers-color-scheme:dark)"
+          ],
+          "expression": [
+            "color",
+            [
+              "literal",
+              "rgb(120 180 240)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "fixture/component-a",
+      "scope": "palette",
+      "name": "--palette-space",
+      "category": "length",
+      "theme": "",
+      "legacy": false,
+      "value": [
+        "length",
+        [
+          "literal",
+          "4px"
+        ]
+      ],
+      "branches": [
+        {
+          "conditions": [
+            "@supports (display:grid)",
+            "@container (min-width:320px)"
+          ],
+          "expression": [
+            "length",
+            [
+              "literal",
+              "8px"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
   "recipes": [],
   "markers": [],
   "viewTransitionClasses": [],
-  "semanticDigest": "sha256:3a62d3953d615ba1f462d880611f07bf96eb473cff7e7bc7f0572e9eb4b3d14e"
+  "semanticDigest": "sha256:9f916b678d9cd04492b3dae886705785b268d2ddf4006e87dd25a83e62284773"
 }
