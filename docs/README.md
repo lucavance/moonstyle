@@ -34,7 +34,6 @@ reviewed metadata and versioned artifacts define the implemented contracts.
 ## Maintain and release
 
 - [0.4.0 release notes](releases/0.4.0.md)
-- [0.3.0 release notes](releases/0.3.0.md)
 - [Current status](current-status.md)
 - [Pinned toolchain](../toolchain.json)
 - [CSS data sources](data-sources.md)
